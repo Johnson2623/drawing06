@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nano Banana 3 遊戲角色立繪生成器 (免上傳模式)</title>
+    <title>Nano Banana 3 遊戲角色立繪控制台 (免上傳模式)</title>
     <style>
         :root {
             --primary: #4f46e5;
@@ -39,7 +39,7 @@
             margin-bottom: 24px;
         }
         h1 {
-            font-size: 22px;
+            font-size: 20px;
             margin: 0 0 8px 0;
             color: #e2e8f0;
             display: flex;
@@ -48,8 +48,8 @@
         }
         .badge {
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            font-size: 12px;
-            padding: 4px 10px;
+            font-size: 11px;
+            padding: 3px 8px;
             border-radius: 6px;
             font-weight: 600;
         }
@@ -76,7 +76,7 @@
             gap: 16px;
         }
         .panel-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             margin: 0;
             color: #38bdf8;
@@ -118,9 +118,9 @@
         }
         .range-value {
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--accent);
-            width: 80px;
+            width: 85px;
             text-align: right;
         }
         .btn {
@@ -133,7 +133,7 @@
             cursor: pointer;
             width: 100%;
             transition: background 0.2s;
-            font-size: 14px;
+            font-size: 13px;
         }
         .btn:hover {
             background: var(--primary-hover);
@@ -149,7 +149,7 @@
             border: 1px solid #1e293b;
             border-radius: 6px;
             padding: 14px;
-            font-family: "Courier New", Courier, monospace;
+            font-family: Consolas, "Courier New", monospace;
             font-size: 12px;
             line-height: 1.5;
             color: #38bdf8;
@@ -162,7 +162,7 @@
             border-left: 4px solid var(--primary);
             padding: 10px;
             border-radius: 0 6px 6px 0;
-            font-size: 13px;
+            font-size: 12px;
             color: #cbd5e1;
             line-height: 1.4;
         }
@@ -194,8 +194,8 @@
 <body>
     <div class="container">
         <header>
-            <h1>Nano Banana 3 遊戲角色立繪生成器 <span class="badge">免上傳圖檔模式</span></h1>
-            <p class="subtitle">依據 Nano Banana 3 高階美術指引，自動切換原型生成 3:4 全身精緻立繪控制 Prompt</p>
+            <h1>Nano Banana 3 遊戲角色立繪控制台 <span class="badge">免上傳模式</span></h1>
+            <p class="subtitle">依據 Nano Banana 3 高階美術指引，自動載入角色原型生成 3:4 全身立繪 Prompt</p>
         </header>
 
         <div class="grid">
@@ -203,7 +203,7 @@
                 <h2 class="panel-title">🛠️ 角色原型與規格設定</h2>
                 
                 <div class="form-group">
-                    <label for="preset-select">選擇預設角色原型</label>
+                    <label for="preset-select">選擇預設角色原型 (免上傳)</label>
                     <select id="preset-select">
                         <option value="scholar_mage">星軌學者 (Scholar Mage) - 圓框眼鏡/沉思手勢/紅衣藍紫風衣</option>
                         <option value="elven_guardian">林間守護者 (Elven Guardian) - 銀長髮/發光長弓/葉脈輕甲</option>
@@ -212,13 +212,11 @@
                     </select>
                 </div>
 
-                <div id="preset-desc" class="preset-info">
-                    載入中...
-                </div>
+                <div id="preset-desc" class="preset-info">載入中...</div>
 
                 <div class="form-group">
                     <label>風格融合比例</label>
-                    <div style="font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between;">
+                    <div style="font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between;">
                         <span>日系動漫 (線條/輪廓)</span>
                         <span>水彩插畫 (色彩/材質)</span>
                     </div>
@@ -230,22 +228,22 @@
 
                 <div class="form-group">
                     <label for="color-accent">配色與點綴規範</label>
-                    <input type="text" id="color-accent" value="藍紫主色調 (#1E1B4B, #3B2D54)，局部點綴溫暖亮金色 (#D4AF37) 與緋紅亮色">
+                    <input type="text" id="color-accent" value="藍紫主色調 (#1E1B4B, #3B2D54)，局部點綴溫暖亮金色 (#D4AF37) 與緋紅/深紅亮色">
                 </div>
 
                 <div class="form-group">
-                    <label for="custom-details">自訂細節 / 武器 / 氛圍附加描述 (可留空)</label>
-                    <textarea id="custom-details" rows="3" placeholder="例如：身邊環繞微光蝴蝶、手持星象羅盤、背景有晨曦微光等..."></textarea>
+                    <label for="custom-details">自訂特徵 / 武器 / 氛圍描述 (選填)</label>
+                    <textarea id="custom-details" rows="3" placeholder="例如：手持星軌羅盤、微光蝴蝶、背景古老石雕、清晨林間微光..."></textarea>
                 </div>
 
-                <button class="btn" id="btn-generate">✨ 依設計指引生成 Prompt</button>
+                <button class="btn" id="btn-generate">✨ 生成 Nano Banana 3 立繪 Prompt</button>
             </div>
 
             <div class="panel">
-                <h2 class="panel-title">📜 生成之 Prompt 指令（複製至繪圖工具）</h2>
+                <h2 class="panel-title">📜 生成之 Prompt 指令</h2>
                 <div class="preview-header">
                     <strong>規格：3:4 全身角色立繪 (Game Character Splash Art)</strong><br>
-                    層次分層：前景：光粒與植物 | 中景：全身角色 | 遠景：柔焦森林與遺跡
+                    層次：前景(光粒植物) ➔ 中景(全身角色) ➔ 遠景(柔焦森林與遺跡)
                 </div>
                 <div class="prompt-box" id="prompt-output">點擊左側生成按鈕取得 Prompt...</div>
                 <button class="btn btn-copy" id="btn-copy">📋 複製 Prompt 指令</button>
@@ -271,98 +269,4 @@
                 pose: "正面全身微側站姿，平視視角，左手持飾有發光晶體與金絲纏繞的長弓，右手自然垂於腰際箭袋旁，神情溫和警醒",
                 clothing: "藍紫漸層皮革輕甲、帶葉脈金邊紋樣的深藍斗篷、層疊水彩感淡藍襯衣、護臂與綁帶皮靴",
                 props: "藤蔓雕花箭袋、發光微粒、自然晶石配飾與發光長弓",
-                bg: "古老巨木森林、陽光穿透樹冠的微光步道、遠景柔焦古老林間石柱遺跡與淺藍紫暮色天空"
-            },
-            clockwork_mechanic: {
-                name: "發條工匠 / 冒險家",
-                desc: "充滿好奇心的年輕工匠，戴著護目鏡與金屬耳飾，綁著微亂的琥珀色馬尾。一手插腰，一手握著微型發條機關核心，身穿多口袋工具夾克與耐磨皮靴。",
-                pose: "全身站姿，平視視角，一手插腰，一手握著微型發條機關核心，身姿自信俐落，面帶自信微笑",
-                clothing: "藍紫拼色工作夾克與暗紅領巾、多口袋工具腰帶、附有金屬護膝的耐磨長褲與重工皮靴",
-                props: "機械齒輪吊墜、腰間發光工具袋、懸浮微型發條小機關與黃銅量具",
-                bg: "森林邊緣的發條工坊露台與遺跡廢墟、齒輪石雕、柔焦古樹與暮色藍紫天光"
-            },
-            celestial_knight: {
-                name: "蒼穹騎士",
-                desc: "身披藍紫與銀金輕量板甲的年輕騎士，手持星輝長劍，肩披深藍披風，神情堅定莊重。",
-                pose: "正面全身站立，平視視角，雙手拄著星輝長劍劍柄於身前，神情莊重堅毅，站姿筆挺英武",
-                clothing: "藍紫與暗銀色雕花輕量全身板甲、鑲金邊深藍天鵝絨披風、腰間裝飾佩帶與護脛鐵靴",
-                props: "星輝長劍（劍柄鑲嵌發光藍寶石）、星辰浮雕護盾或佩劍、黃金飾針",
-                bg: "林間神殿遺跡、石造神聖拱門、透光的古樹林蔭、遠方藍紫暮光與微光山脈"
-            }
-        };
-
-        const presetSelect = document.getElementById('preset-select');
-        const presetDesc = document.getElementById('preset-desc');
-        const styleRatio = document.getElementById('style-ratio');
-        const ratioVal = document.getElementById('ratio-val');
-        const colorAccent = document.getElementById('color-accent');
-        const customDetails = document.getElementById('custom-details');
-        const btnGenerate = document.getElementById('btn-generate');
-        const promptOutput = document.getElementById('prompt-output');
-        const btnCopy = document.getElementById('btn-copy');
-        const toast = document.getElementById('toast');
-
-        function updatePresetDesc() {
-            const key = presetSelect.value;
-            presetDesc.innerHTML = `<strong>當前預設：${presets[key].name}</strong><br>${presets[key].desc}`;
-        }
-
-        presetSelect.addEventListener('change', updatePresetDesc);
-        styleRatio.addEventListener('input', () => {
-            const anime = styleRatio.value;
-            const watercolor = 100 - anime;
-            ratioVal.textContent = `${anime}% : ${watercolor}%`;
-        });
-
-        function generatePrompt() {
-            const key = presetSelect.value;
-            const p = presets[key];
-            const animePct = styleRatio.value;
-            const wcPct = 100 - animePct;
-            const colors = colorAccent.value;
-            const custom = customDetails.value.trim();
-
-            const customStr = custom ? `\n- Additional Character Details: ${custom}` : "";
-
-            const prompt = `[Game Character Standing Art (角色立繪) - Nano Banana 3 Project]
-Aspect Ratio: 3:4 portrait framing, full-body shot from head to toe, eye-level camera view, centered composition.
-
-Art Style Integration (${animePct}% Japanese Anime + ${wcPct}% Watercolor Illustration):
-- Clean, refined anime lineart, precise character contouring, and expressive anime character design (${animePct}%).
-- Delicate watercolor illustration aesthetics, visible paper texture, soft translucent washes, natural watercolor edge bleeds, and painterly shading (${wcPct}%).
-- Seamless fusion, cohesive single-sheet game splash art illustration with zero collage effect.
-
-Subject & Character Concept:
-- Character Identity: ${p.desc}
-- Pose: ${p.pose}. Fully visible from head to toe, well-proportioned anatomy, natural grounding.
-- Costume & Attire: ${p.clothing}. Rich textures blending soft watercolor fabric folds with crisp anime tailoring.
-- Equipment & Accessories: ${p.props}.${customStr}
-
-Scene Layering & Composition:
-- Foreground: Sparse floating luminous golden and soft blue-purple light particles, gentle foliage, and stray wild leaves creating depth.
-- Midground: Centered full-body standing character grounded naturally on a paved stone path with accurate contact shadows.
-- Background: ${p.bg}. Dappled natural sunlight filtering through leaves, distant atmospheric mountains and misty sky in soft focus.
-
-Lighting, Colors, & Details:
-- Palette: Primary colors of ${colors}, low-saturation secondary tones, and warm glowing highlights.
-- Lighting: Soft natural daylight with warm golden-amber rim lighting highlighting hair, shoulders, and fabric edges, with soft subtle glow.
-- High detail, clear silhouette, harmonious color blending, completely edge-to-edge with no borders, no margins, no text, no watermarks, no UI overlays.`;
-
-            promptOutput.textContent = prompt;
-        }
-
-        btnGenerate.addEventListener('click', generatePrompt);
-
-        btnCopy.addEventListener('click', () => {
-            navigator.clipboard.writeText(promptOutput.textContent).then(() => {
-                toast.style.opacity = '1';
-                setTimeout(() => { toast.style.opacity = '0'; }, 2000);
-            });
-        });
-
-        // Init
-        updatePresetDesc();
-        generatePrompt();
-    </script>
-</body>
-</html>
+                bg: "古老巨木森林、陽光穿透樹冠的微光步道、
