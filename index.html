@@ -1,2038 +1,818 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c30">
-<title>Nano Banana 3 & ChatGPT 高階繪圖指令工作室 v3.6（純文字預設版）</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChatGPT 繪圖指令產生器</title>
 <style>
-:root{--bg:#0b1424;--surface:#14233a;--surface2:#1b2d47;--stroke:#334961;--text:#f2f6ff;--muted:#adc0d7;--accent:#76d1ff;--accent2:#b1a0ff;--good:#87e2b8;--warn:#f7cf80;--r:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -5%,#233f65 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.shell{max-width:1280px;margin:auto;padding:18px 20px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.top h1{font-size:clamp(21px,3vw,30px);margin:0}.top p{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{display:inline-flex;border:1px solid var(--stroke);padding:5px 10px;border-radius:99px;color:var(--accent);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.83fr);gap:18px;align-items:start}.panel{background:rgba(20,35,58,.93);border:1px solid var(--stroke);border-radius:var(--r);padding:17px;box-shadow:0 14px 40px #0002}.sticky{position:sticky;top:15px}
-.tabs-wrap{position:relative;margin-bottom:12px}
-.tabs-wrap::after{content:"";position:absolute;top:0;right:0;bottom:8px;width:28px;background:linear-gradient(90deg,transparent,rgba(20,35,58,.96));pointer-events:none;border-radius:0 10px 10px 0}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:8px;padding-right:24px;scrollbar-width:thin}.tab{color:var(--muted);background:var(--surface2);border:1px solid var(--stroke);padding:10px 13px;border-radius:10px;white-space:nowrap;font-size:14px}.tab[aria-selected="true"]{background:#255078;color:white;border-color:#82d5f9}
-.step{display:none}.step.active{display:block}.step h2,.panel h2{font-size:19px;margin:0 0 7px}.hint{font-size:13px;color:var(--muted);margin:3px 0 13px}.field{margin:12px 0}.field>label,.label{display:block;font-size:13px;color:#d6e5f7;font-weight:650;margin-bottom:6px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}input:not([type=checkbox]):not([type=range]):not([type=file]),select,textarea{width:100%;background:#0d1d31;color:var(--text);border:1px solid #40566d;border-radius:10px;padding:11px;outline:none;min-height:43px}textarea{resize:vertical;min-height:78px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}input[type=range]{width:100%;accent-color:var(--accent)}input[type=checkbox]{accent-color:#71cdf2;width:17px;height:17px}.choicebox{display:flex;flex-wrap:wrap;gap:8px}.choice{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;background:#1b304a;border:1px solid var(--stroke);border-radius:9px;font-size:13px}.choice:has(input:checked){border-color:#76d1ff;background:#23506b}.assetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.asset{min-width:0;background:#11243c;border:1px dashed #52708c;border-radius:12px;padding:10px}.asset label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}.asset small{display:block;color:var(--muted);font-size:11px;margin:5px 0}.asset input[type=file]{display:block;width:100%;font-size:11px;color:var(--muted)}.preview{margin-top:10px;aspect-ratio:4/3;background:#081728;border:1px solid var(--stroke);border-radius:9px;display:grid;place-items:center;overflow:hidden;position:relative}.preview img{width:100%;height:100%;object-fit:contain}.preview span{color:#8099b7;font-size:12px}.remove{margin-top:8px;background:transparent;border:1px solid #66809d;border-radius:8px;padding:5px 8px;color:#d9e7f5;font-size:12px}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}.mini{color:var(--muted);font-size:12px}.sliderrow{display:flex;align-items:center;gap:10px}.sliderrow output{min-width:60px;text-align:right;font-size:13px;color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid #54708b;background:#203650;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;font-size:13px}.btn.primary{background:linear-gradient(110deg,#60caee,#aba3ff);color:#0d1a2b;border:0}.btn.danger{border-color:#a46b80;color:#ffc2d2}.btn:hover{filter:brightness(1.12)}.card{padding:12px;background:#102138;border:1px solid var(--stroke);border-radius:12px;margin:10px 0}.card h3{font-size:15px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:5px 0}
-.prompt{width:100%;min-height:290px;max-height:42vh;font-size:13px;line-height:1.65;white-space:pre-wrap;border:1px solid #45617e;border-radius:12px;background:#091a2f;color:#eaf4ff;padding:14px;resize:vertical}
-.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:21px}.counter{font-size:12px;color:var(--accent)}.progress{background:#233951;height:9px;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#58d2cb,#9ae3a9);width:0;transition:width .2s}.qa-list{display:grid;gap:7px}.qa-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:9px;border:1px solid #40546b;border-radius:9px;background:#102138}.qa-item label{cursor:pointer}.qa-item input{flex-shrink:0}.foot{margin-top:14px;font-size:12px;color:var(--muted)}.righttitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.inlinehelp{background:#1d354d;padding:9px 12px;border-left:3px solid var(--accent);border-radius:7px;color:#d1e5f4;font-size:12px;margin:12px 0}.workflow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.workflow span{padding:6px 9px;background:#1a3349;border-radius:20px;font-size:11px;color:#d5eaff}hr{border:0;border-top:1px solid var(--stroke);margin:17px 0}details{border:1px solid var(--stroke);border-radius:10px;padding:11px;margin-top:10px}summary{cursor:pointer;color:#d7ecff;font-weight:650;font-size:13px}details p{font-size:12px;color:var(--muted);margin:8px 0 0}.hide{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#274960;color:white;border:1px solid #76d1ff;border-radius:100px;padding:10px 18px;z-index:20;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}@media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.assetgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:12px}.top{align-items:start}.prompt{max-height:none}}@media(max-width:560px){.panel{padding:12px}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.assetgrid{grid-template-columns:1fr}.asset{display:grid;grid-template-columns:1fr 115px;column-gap:12px;align-items:start}.asset label,.asset small,.asset input,.asset button{grid-column:1}.asset .preview{grid-column:2;grid-row:1/5;margin:0;aspect-ratio:1}.top h1{font-size:21px}.top .pill{display:none}.btn{flex:1 1 calc(50% - 4px);min-height:42px}.btn.danger{flex:1 1 100%;margin-top:2px}.prompt{min-height:260px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* v3.6 精修樣式 */
-.layout,.panel,.v2-block,.linked-bar,.step{min-width:0}
-.fileline input[type=file]{min-width:0}
-.linked-bar{margin:11px 0;padding:11px;border-radius:13px;background:#152c46;border:1px solid #456c90}
-.linked-bar h3{font-size:13px;margin:0 0 5px;color:#dff2ff}
-.linked-bar p{font-size:11px;color:var(--muted);margin:0 0 9px}
-.side-primary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.side-primary-grid .full-span{grid-column:1 / -1}
-.side-util-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
-.side-util-grid .btn{padding:8px 9px;font-size:12px;min-height:38px}
-.linked-actions{display:flex;flex-wrap:wrap;gap:8px}.linked-actions>*{flex:1 1 auto;text-align:center}
-.solid-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#eaf6ff;border:1px solid #6887a9;background:#193753;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:650;min-height:43px}
-.solid-link:hover{filter:brightness(1.1)}
-.page6-intro{border-left:3px solid var(--accent);background:#193149;border-radius:8px;padding:10px 12px;margin:10px 0 12px;font-size:13px;color:#e0efff}
-.quick-jump-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#0f2036;border:1px solid #355070;border-radius:11px;margin:10px 0 14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px #040c1888}
-.jump-pill{font-size:12px;background:#1a3552;border:1px solid #496e94;color:#e2f2ff;padding:6px 10px;border-radius:8px;font-weight:600}
-.jump-pill:hover{border-color:var(--accent);background:#234970}
-.v2-block{background:#11243b;border:1px solid #385676;border-radius:13px;padding:14px;margin:14px 0;scroll-margin-top:58px}.v2-block h3{font-size:16px;margin:0 0 9px}.v2-block p{font-size:13px;margin:6px 0;color:var(--muted)}
-.nb3-box{background:linear-gradient(145deg,#132b46,#182746);border:1px solid #4a78a8;border-radius:13px;padding:14px;margin:14px 0}
-.nb3-box h3{font-size:15px;margin:0 0 6px;color:#9be0ff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nb3-badge{font-size:11px;background:#204f75;color:#bfeaff;border:1px solid #5998c9;padding:2px 8px;border-radius:99px}
-.preset-box{background:#102138;border:1px solid #385473;border-radius:13px;padding:12px 14px;margin:10px 0 14px}
-.preset-box-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.preset-box-head strong{font-size:13px;color:#d9ecff}
-.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.preset-btn{text-align:left;background:#172f4a;border:1px solid #436486;color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px;transition:border-color .15s,background .15s}
-.preset-btn:hover{border-color:var(--accent);background:#1f3f63}
-.preset-btn strong{display:block;font-size:12px;color:#eaf6ff;margin-bottom:2px}
-.preset-btn span{display:block;font-size:11px;color:var(--muted)}
-.ratio-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-.ratio-chip{font-size:11px;background:#152a42;border:1px solid #3f5d7c;color:#cfe6ff;padding:4px 9px;border-radius:7px}
-.ratio-chip:hover,.ratio-chip.active{border-color:var(--accent);background:#234c70;color:#fff}
-.hex-row{display:flex;gap:8px;align-items:center}.hex-row input[type=color]{width:46px;height:43px;padding:3px;background:#0d1d31;border:1px solid #40566d;border-radius:9px;cursor:pointer;flex:0 0 auto}
-.fileline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.fileline input[type=file]{display:block;max-width:100%;font-size:13px;color:var(--muted)}
-.result-gallery{display:flex;gap:9px;overflow-x:auto;padding:9px 0;min-height:58px}.result-tile{min-width:93px;max-width:108px;background:#122f4c;border:1px solid #405a77;border-radius:10px;padding:6px;color:var(--text);display:grid;gap:5px;font-size:11px;overflow:hidden;position:relative}.result-tile.active{border-color:#84dafe;box-shadow:0 0 0 1px #84dafe}.result-tile img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#07182b}.result-tile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.compare-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare-card{min-width:0;background:#091a2e;border-radius:11px;border:1px solid #385a78;padding:9px}.compare-card strong{display:block;font-size:12px;margin-bottom:6px}.compare-card img{width:100%;height:230px;object-fit:contain;background:#061428;border-radius:7px}.empty-preview{height:230px;display:grid;place-items:center;color:#8aa8c4;font-size:12px;text-align:center;background:#081728;border-radius:7px;padding:14px}.compare-card img[hidden],.compare-card .empty-preview[hidden]{display:none}
-.compare-overlap{position:relative;overflow:hidden;border:1px solid #426280;background:#07182b;border-radius:12px;aspect-ratio:16/10;max-height:480px}.compare-overlap>img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.compare-overlap .new-image{clip-path:inset(0 0 0 var(--cut,50%));}.compare-guide{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;pointer-events:none;box-shadow:0 0 5px #000}.compare-overlap .compare-tag{position:absolute;z-index:2;bottom:10px;background:#0d213bdc;border:1px solid #47627d;border-radius:7px;padding:3px 7px;font-size:11px}.compare-overlap .lefttag{left:9px}.compare-overlap .righttag{right:9px}
-.status-inline{color:var(--muted);font-size:12px;min-height:18px;margin:7px 0}.rev-preview{width:100%;min-height:260px;max-height:none;resize:vertical;white-space:pre-wrap}.history-items{display:grid;gap:8px}.history-entry{background:#0b2037;border:1px solid #405a76;border-radius:10px;padding:10px}.history-entry-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.history-entry .small-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tinybtn{font-size:12px;background:#1b3753;border:1px solid #587594;color:var(--text);padding:7px 9px;border-radius:8px;min-height:35px}.tinybtn.danger{color:#f4bdc9;border-color:#8c5267}.history-entry-title{font-size:13px;font-weight:700;overflow-wrap:anywhere}.history-entry-date{font-size:11px;color:var(--muted)}
-.warn-banner{border-left:3px solid var(--warn);background:#332a18;color:#ffe6b3;padding:8px 12px;border-radius:7px;font-size:12px;margin:8px 0}
-.info-banner{border-left:3px solid var(--accent);background:#142f47;color:#d6f0ff;padding:8px 12px;border-radius:7px;font-size:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip-btn{font-size:12px;background:#193450;border:1px solid #486b8f;color:#d6ecff;padding:6px 10px;border-radius:99px}.chip-btn:hover{border-color:var(--accent);background:#214568}
-.order-steps{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0;font-size:11px;color:#cfe6ff}
-.order-steps span{background:#18334e;border:1px solid #3c5f82;padding:3px 8px;border-radius:6px}
-@media(max-width:720px){.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.preset-grid{grid-template-columns:1fr}.side-primary-grid{grid-template-columns:1fr}.side-util-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.side-util-grid .btn.danger{grid-column:1 / -1}.linked-actions{display:grid;grid-template-columns:1fr}.compare-card img,.empty-preview{height:160px}.compare-pair{gap:6px}.compare-card{padding:6px}.v2-block{padding:10px}.history-entry .small-actions{display:grid;grid-template-columns:1fr 1fr}.quick-jump-bar{position:static}.fileline .btn{min-height:38px;padding:8px 11px}}
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#10a37f;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c}}
+:root[data-theme="dark"]{--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.tabs{max-width:1040px;margin:0 auto;padding:12px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 6px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.host{display:none}.host.on{display:block}
+</style>
+<style>
+:root:root:root{--bg:#161615;--card:#222220;--tx:#eeede8;--mu:#9a9a95;--bd:#34332f;--ac:#ff7a45;--acx:#fff;color-scheme:dark}
+.tabs{max-width:1100px;padding:16px 12px 0;gap:10px}
+.tabs button{border-radius:14px;padding:18px 8px;font-size:16px;background:var(--card);border-color:var(--bd)}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 </style>
 </head>
-<body><main class="shell">
-<header class="top"><div><h1>🍌 Nano Banana 3 & 高階繪圖指令工作室</h1><p>整合架構 v3.6（純文字生圖預設版）· 預設「全新圖片」與「3:4 直式比例」· 无需上傳參考圖即可直接生圖</p></div><span class="pill">NB3 純文字預設版</span></header>
-<div class="layout"><section class="panel">
-<div class="tabs-wrap"><nav class="tabs" aria-label="製作設定分頁" id="tabs">
-<button class="tab" data-tab="0" aria-selected="true">① 專案與圖片</button><button class="tab" data-tab="1" aria-selected="false">② 角色與保留</button><button class="tab" data-tab="2" aria-selected="false">③ 風格融合</button><button class="tab" data-tab="3" aria-selected="false">④ 構圖色碼字體</button><button class="tab" data-tab="4" aria-selected="false">⑤ 輸出與圖層</button><button class="tab" data-tab="5" aria-selected="false">⑥ 成果與物件修正</button></nav></div>
-
-<div class="step active" data-step="0"><h2>專案設定與參考圖</h2><p class="hint">目前已預設為「全新圖片（純文字生圖）」與「3:4 直式比例」，無需上傳圖片即可直接複製指令生圖；若需參考圖融合亦可隨時切換模式。</p>
-
-<div class="preset-box" aria-label="常見用途與比例快速預設">
-  <div class="preset-box-head">
-    <strong>⚡ 一鍵套用常見用途與比例預設（不影響已上傳圖片）</strong>
-    <span class="mini">自動同步用途、融合模式、保留項目與比例</span>
-  </div>
-  <div class="preset-grid">
-    <button type="button" class="preset-btn" data-scene-preset="charPortrait">
-      <strong>🧍 遊戲角色立繪</strong>
-      <span>3:4 直式 · 全身正面 · 保留角色</span>
-    </button>
-    <button type="button" class="preset-btn" data-scene-preset="gameBg">
-      <strong>🏞️ 遊戲橫向背景</strong>
-      <span>16:9 橫式 · 純文字生圖 · 解除五官保留</span>
-    </button>
-    <button type="button" class="preset-btn" data-scene-preset="transparentAsset">
-      <strong>✨ 透明底獨立素材</strong>
-      <span>1:1 正方 · 透明去背 · 圖層分離</span>
-    </button>
-    <button type="button" class="preset-btn" data-scene-preset="posterSvg">
-      <strong>📰 品牌海報與排版</strong>
-      <span>4:5 直式 · 可編輯 SVG · 標題字體</span>
-    </button>
-    <button type="button" class="preset-btn" data-scene-preset="live2dSheet">
-      <strong>🎭 Live2D 原畫規劃</strong>
-      <span>3:4 正面 · 簡潔拆圖 · 單一畫風</span>
-    </button>
-    <button type="button" class="preset-btn" data-scene-preset="threeView">
-      <strong>📐 角色三視圖設定</strong>
-      <span>16:9 寬幅 · 正側背三視圖 · 正交</span>
-    </button>
-  </div>
-  <div class="ratio-bar" aria-label="快速切換畫面比例">
-    <span class="mini">畫面比例快選：</span>
-    <button type="button" class="ratio-chip" data-quick-aspect="1:1">1:1 正方</button>
-    <button type="button" class="ratio-chip active" data-quick-aspect="3:4">3:4 立繪</button>
-    <button type="button" class="ratio-chip" data-quick-aspect="4:5">4:5 貼文</button>
-    <button type="button" class="ratio-chip" data-quick-aspect="16:9">16:9 橫幅</button>
-    <button type="button" class="ratio-chip" data-quick-aspect="9:16">9:16 手機</button>
-    <button type="button" class="ratio-chip" data-quick-aspect="21:9">21:9 寬銀幕</button>
-  </div>
+<body>
+<div class="tabs" id="tabs"><button data-t="draw">🎨 繪圖指令產生器</button><button data-t="edit">🖌️ 修改圖檔指令產生器</button><button data-t="fusion">🧬 風格融合模式</button><button data-t="anim">🎬 動畫指令產生器</button></div>
+<div class="host" id="h_draw"></div>
+<div class="host" id="h_edit"></div>
+<div class="host" id="h_fusion"></div>
+<div class="host" id="h_anim"></div>
+<template id="t_draw"><style>:host{display:block}
+:host{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#10a37f;--acx:#fff;--chip:#efede6;box-sizing:border-box;}
+@media (prefers-color-scheme:dark){:host{--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}}
+:host([data-theme="dark"]){--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}
+*{box-sizing:border-box}
+.pane{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 18px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.g{margin-bottom:14px}.g label,.g .l{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.g small{color:var(--mu);font-weight:400}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 11px;font:inherit;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:var(--card);color:var(--tx);padding:6px 14px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--acx)}
+#out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:200px}
+.side{position:sticky;top:12px;align-self:start}
+.hint{color:var(--mu);font-size:12px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
+.tabs button{border:0;background:none;color:var(--mu);font:inherit;font-size:13px;padding:2px 8px;border-radius:6px;cursor:pointer}
+.tabs button.on{background:var(--chip);color:var(--tx);font-weight:600}
+.rf{border:1px dashed var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.ref{border:1px dashed var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.ref:hover,.rf:hover{border-color:var(--ac);color:var(--ac)}
+.rl{font-size:12px;color:var(--mu);margin-top:8px}
+</style><div class="pane">
+<div class="wrap">
+<h1>🎨 ChatGPT 繪圖指令產生器</h1>
+<p class="sub">選一選、填一填，自動組合出可直接貼進 ChatGPT,Gemini 的畫圖提示詞。</p>
+<div class="rl" style="margin:0 0 6px">✨ 快速主題（點一下套用整組設定）</div>
+<div class="row" id="presets"></div>
+<div class="grid">
+<div class="card" id="form">
+<div class="g"><label for="subj">① 主體／畫面內容 <small>（必填，越具體越好）</small></label>
+<textarea id="subj" rows="3" placeholder="例如：一隻戴著飛行員護目鏡的橘貓，坐在老式飛機的駕駛艙裡"></textarea>
+<div class="rl">💡 靈感提示（點一下帶入，可再修改）</div>
+<div class="tabs" id="subjTabs"></div><div class="chips" id="subjRef"></div></div>
+<div class="g"><label for="scene">② 場景／背景 <small>（選填）</small></label>
+<input type="text" id="scene" placeholder="例如：黃昏的雲海上方">
+<div class="rl">💡 場景靈感</div>
+<div class="chips" id="sceneRef" style="margin-top:6px"></div></div>
+<div id="groups"></div>
+<div class="g"><label for="extra">補充細節 <small>（選填：畫面上的文字、特定元素…）</small></label>
+<input type="text" id="extra" placeholder="例如：招牌上寫著「Hello Taipei」"></div>
+<div class="g"><label for="neg">避免出現 <small>（選填）</small></label>
+<input type="text" id="neg" placeholder="例如：多餘的手指、模糊、浮水印"></div>
+</div>
+<div class="side card">
+<div class="seg" id="lang"><button data-v="zh" class="on">中文指令</button><button data-v="en">English</button></div>
+<div id="out"></div>
+<div class="row" style="margin:12px 0 0">
+<button class="btn p" id="copy">複製指令</button>
+<button class="btn" id="rand">🎲 隨機靈感</button>
+<button class="btn" id="reset">清除</button></div>
+<div class="hint" id="msg">貼到 ChatGPT 對話框送出即可；不滿意可再說「改成更溫暖的色調」之類微調。</div>
+</div>
 </div>
 
-<div class="grid2"><div class="field"><label for="project">專案名稱</label><input id="project" value="我的高階繪圖專案"></div><div class="field"><label for="targetEngine">目標引擎架構</label><select id="targetEngine"><option value="nb3" selected>Nano Banana 3（支援物件隔離／圖層／SVG／8K）</option><option value="general">通用高階繪圖模型（ChatGPT / Gemini 圖像）</option></select></div></div>
-<div class="grid2"><div class="field"><label for="mode">製作模式</label><select id="mode"><option value="新圖生成" selected>全新圖片</option><option value="主圖局部修改">修改主要圖片</option><option value="主圖＋多風格融合">主圖＋多風格融合</option><option value="同角色系列設計">同角色系列設計</option><option value="遊戲美術資產">遊戲美術資產</option><option value="Live2D 原畫規劃">Live2D 原畫規劃</option></select></div><div class="field"><label for="purpose">用途（自動連動構圖與輸出內容）</label><select id="purpose"><option>角色立繪</option><option>插畫海報</option><option>遊戲背景</option><option>漫畫分鏡</option><option>遊戲道具</option><option>技能特效</option><option>角色表情設定</option><option>角色三視圖</option><option>Sprite Sheet</option><option>Live2D 原畫</option><option>品牌海報與可編輯排版</option></select></div></div>
-<div class="field"><label for="goal">製作目標與核心描述</label><textarea id="goal" rows="3">融合兩種畫風，創作風格一致、可用於遊戲設計的精緻角色插畫。</textarea></div>
-<div class="assetgrid"><div class="asset" id="asset-main"><label for="file-main">主圖（選填／內容基準）</label><input type="file" id="file-main" accept="image/*"><small>全新圖片模式下可留空</small><div class="preview" id="preview-main"><span>未選擇主圖</span></div><button class="remove" type="button" data-remove="main">清除圖片</button></div><div class="asset" id="asset-a"><label for="file-a">風格參考 A（選填）</label><input type="file" id="file-a" accept="image/*"><small>主要風格、線條或造型</small><div class="preview" id="preview-a"><span>未選擇風格圖 A</span></div><button class="remove" type="button" data-remove="a">清除圖片</button></div><div class="asset" id="asset-b"><label for="file-b">風格參考 B（選填）</label><input type="file" id="file-b" accept="image/*"><small>輔助風格、色彩或光影</small><div class="preview" id="preview-b"><span>未選擇風格圖 B</span></div><button class="remove" type="button" data-remove="b">清除圖片</button></div></div>
-<div id="mainUploadedTip" class="info-banner hide" role="note">
-  <span>🖼️ 已載入主圖！目前模式為「全新圖片」，若您希望以這張主圖為基準進行編輯或畫風融合，可一鍵切換：</span>
-  <div class="actions" style="flex:0 0 auto">
-    <button type="button" class="tinybtn" id="quickSwitchEditModeBtn">切為「主圖局部修改」</button>
-    <button type="button" class="tinybtn" id="quickSwitchOneStyleBtn">切為「主圖＋一種風格」</button>
-  </div>
-</div>
-<div id="assetWarning" class="warn-banner hide" role="alert"></div>
-<div class="inlinehelp">純文字生圖（全新圖片）無需上傳任何圖片，直接複製右側指令貼入 Gemini 或 ChatGPT 即可出圖；若切換為「主圖」相關模式，請依序上傳 1.主圖 → 2.風格 A → 3.風格 B。</div></div>
-
-<div class="step" data-step="1"><h2>角色 DNA 與硬性保留條件</h2><p class="hint">盡量具體地描述畫面主體與細節特徵。若為純風景或無人物場景，可勾選下方「無人物場景」自動排除五官保留。</p>
-<div class="field">
-  <label class="choice"><input id="noCharacterScene" type="checkbox">無人物／純場景模式（自動隱藏人物五官保留衝突，改以構圖與透視為準）</label>
-</div>
-<div class="field"><label for="character" id="characterLabel">角色身份與固定視覺設定</label><textarea id="character" rows="4" placeholder="例如：銀白色及腰長髮、藍色眼睛、右側蝴蝶結、深藍色洋裝、黑色短靴">銀白色長髮、藍色眼睛、固定臉型、服裝剪裁與專屬配件</textarea></div>
-<div class="field"><span class="label">必須保留（可多選）</span><div class="choicebox" id="preserve"></div></div>
-<div class="field"><label for="changes">允許修改的內容</label><textarea id="changes" rows="3">線條風格、上色質感、光影及背景氣氛</textarea></div>
-<div class="field"><label for="forbid">禁止事項（負面約束）</label><textarea id="forbid" rows="3">不可增加人物，不可擅自改變五官、髮型與服裝結構；避免多餘手指、錯誤肢體、不自然透視及拼貼感。</textarea></div>
-<div class="field"><label for="priority">指令優先順序</label><select id="priority"><option>硬性保留 ＞ 內容正確 ＞ 風格表現 ＞ 裝飾細節</option><option>角色辨識 ＞ 美術風格 ＞ 光影特效</option><option>構圖與場景 ＞ 角色細節 ＞ 特效</option></select></div></div>
-
-<div class="step" data-step="2"><h2>多風格融合與參考圖分工</h2><p class="hint">目前已預設為「純文字風格融合（無風格圖）」，可透過文字指定雙畫風比例與分工，無需上傳風格參考圖。</p>
-<div class="field"><label for="fusionMode">融合設定</label><select id="fusionMode"><option value="one">主圖＋一種風格</option><option value="two">主圖＋兩種風格</option><option value="text" selected>純文字風格融合（無風格圖）</option></select></div>
-<div class="grid2">
-  <div class="field">
-    <label for="styleA">畫風 A</label>
-    <select id="styleA"><option>日系動漫</option><option>精緻漫畫線稿</option><option>水彩插畫</option><option>寫實插畫</option><option>3D 卡通</option><option>像素藝術</option><option>油畫</option><option>水墨</option><option>哥德藝術</option><option>童話插畫</option><option>自訂畫風</option></select>
-    <div class="field hide" id="customStyleAWrap" style="margin-top:8px"><label for="customStyleA">自訂畫風 A 名稱與特徵</label><input id="customStyleA" placeholder="例如：趙無極抽象水墨暈染、新海誠光影厚塗"></div>
-  </div>
-  <div class="field" id="styleBField">
-    <label for="styleB">畫風 B</label>
-    <select id="styleB"><option>水彩插畫</option><option>日系動漫</option><option>精緻漫畫線稿</option><option>寫實插畫</option><option>3D 卡通</option><option>像素藝術</option><option>油畫</option><option>水墨</option><option>哥德藝術</option><option>童話插畫</option><option>自訂畫風</option></select>
-    <div class="field hide" id="customStyleBWrap" style="margin-top:8px"><label for="customStyleB">自訂畫風 B 名稱與特徵</label><input id="customStyleB" placeholder="例如：賽博龐克霓虹質感、吉卜力手繪水粉背景"></div>
-  </div>
-</div>
-<div id="customStyleWarn" class="warn-banner hide" role="note">⚠️ 已選擇「自訂畫風」，建議在上方欄位填寫具體畫風名稱或筆觸描述，讓 AI 更準確執行。</div>
-<div class="field" id="blendField"><label for="blend">A 與 B 的相對風格比例</label><div class="sliderrow"><input id="blend" type="range" min="10" max="90" step="5" value="65"><output id="blendOutput">65% / 35%</output></div></div>
-<div class="grid2"><div class="field"><label for="roleA">風格 A 負責</label><select id="roleA"><option>線條、輪廓與造型</option><option>色彩與上色</option><option>材質與筆觸</option><option>光影與氛圍</option><option>整體視覺風格</option></select></div><div class="field" id="roleBField"><label for="roleB">風格 B 負責</label><select id="roleB"><option>色彩、光影與材質</option><option>線條、輪廓與造型</option><option>背景與氛圍</option><option>筆觸與紋理</option><option>整體視覺風格</option></select></div></div>
-<div class="field"><label for="blendNote">融合補充說明</label><textarea id="blendNote" rows="3">讓主體與背景共用相同視覺語言；融合自然，不做分割拼貼，避免畫風互相衝突。</textarea></div></div>
-
-<div class="step" data-step="3"><h2>鏡頭、光影與精準色碼／字體控制</h2><div class="grid2"><div class="field"><label for="composition">構圖／景別</label><select id="composition"><option>全身正面</option><option>半身特寫</option><option>正側背三視圖</option><option>全景</option><option>動態斜角構圖</option><option>2×3 表情設定表</option><option>逐格動作設定表</option></select></div><div class="field"><label for="angle">鏡頭視角</label><select id="angle"><option>平視</option><option>低角度仰視</option><option>高角度俯視</option><option>側面</option><option>3/4 視角</option><option>正交視圖</option></select></div><div class="field"><label for="light">主光</label><select id="light"><option>柔和自然光</option><option>黃昏暖光</option><option>逆光</option><option>電影級聚光</option><option>霓虹光</option><option>均勻棚拍光</option></select></div><div class="field"><label for="fill">補光／輪廓光</label><select id="fill"><option>柔和補光與淡邊緣光</option><option>強烈冷色輪廓光</option><option>暖色反射光</option><option>無額外補光</option></select></div><div class="field"><label for="palette">整體配色基調</label><input id="palette" value="藍紫主色、低飽和輔色、局部金色點綴"></div><div class="field"><label for="material">材質</label><input id="material" value="柔和布料、細緻髮絲、金屬小配件"></div></div>
-
-<div class="nb3-box">
-  <h3>🍌 Nano Banana 3 精準 HEX 色碼與文字字體控制 <span class="nb3-badge">NB3 專屬</span></h3>
-  <p class="mini">填寫 #RRGGBB 色碼可同步左側色盤，也可附註色碼對應部位；文字與字體欄位僅在需要渲染畫面文字時填寫。</p>
-  <div class="grid2">
-    <div class="field"><label for="hexPrimary">主色調 HEX 色碼（選填）</label><div class="hex-row"><input type="color" id="hexPrimaryPicker" value="#3b6ea5" aria-label="選擇主色調色碼"><input id="hexPrimary" placeholder="例如：#3B6EA5（服裝主布料）"></div></div>
-    <div class="field"><label for="hexAccent">點綴色 HEX 色碼（選填）</label><div class="hex-row"><input type="color" id="hexAccentPicker" value="#e5b869" aria-label="選擇點綴色碼"><input id="hexAccent" placeholder="例如：#E5B869（金屬飾邊與瞳孔高光）"></div></div>
-  </div>
-  <div class="grid2">
-    <div class="field"><label for="textContent">畫面內嵌文字內容（選填，無文字請留空）</label><input id="textContent" placeholder="例如：CHRONICLES OF AETHER"></div>
-    <div class="field"><label for="fontSpec">指定字體名稱與質感（選填）</label><input id="fontSpec" placeholder="例如：Cinzel 襯線體、金屬浮雕質感、自然貼合背景光影"></div>
-  </div>
 </div>
 
-<div class="field"><label for="layers">場景分層規劃</label><textarea id="layers" rows="3">前景：少量裝飾與光粒；中景：角色；遠景：柔焦森林及天空。</textarea></div>
-<div class="field"><label for="effects">特效細節</label><input id="effects" value="柔和粒子、輕微空氣透視、控制發光強度"></div>
-<div class="field"><label for="detail">細節程度</label><select id="detail"><option>高細節，畫面清晰但不過度繁複</option><option>簡潔線條，易於拆圖</option><option>高反差像素藝術</option><option>電影感細膩材質</option><option>適合動畫逐格一致性</option></select></div></div>
-
-<div class="step" data-step="4"><h2>輸出規格、圖層拆分與品質驗收</h2>
-<div class="chip-row" aria-label="Nano Banana 雙階段工作流快捷切換">
-  <button type="button" class="chip-btn" id="quickDraftBtn">⚡ 階段一：NB2 初稿構圖測試（精簡指令／1K）</button>
-  <button type="button" class="chip-btn" id="quickRedoProBtn">🍌 階段二：Redo with Pro 精修（完整質感／2K）</button>
-  <button type="button" class="chip-btn" id="quickFinalBtn">✨ 最終定稿：4K 超清升頻輸出</button>
+</div></template>
+<template id="t_edit"><style>:host{display:block}
+:host{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#10a37f;--acx:#fff;--chip:#efede6;box-sizing:border-box;}
+@media (prefers-color-scheme:dark){:host{--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}}
+:host([data-theme="dark"]){--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}
+*{box-sizing:border-box}
+.pane{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 16px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.side{position:sticky;top:12px;align-self:start}
+.l{display:block;font-weight:600;font-size:13px;margin-bottom:6px}.l small,.hint{color:var(--mu);font-weight:400}
+.hint{font-size:12px;margin-top:8px}
+input[type=text]{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 11px;font:inherit}
+input[type=file]{width:100%;color:var(--tx);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#pv{display:none;max-width:100%;max-height:220px;border-radius:10px;margin-top:10px;object-fit:contain}
+.op{border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;background:var(--bg)}
+.oh{width:100%;text-align:left;border:0;background:none;color:var(--tx);font:inherit;font-weight:600;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between}
+.op.on{border-color:var(--ac)}.op.on .oh{color:var(--ac)}
+.ob{display:none;padding:0 12px 12px}.op.on .ob{display:block}
+.fl{font-size:12.5px;margin:8px 0 0;color:var(--mu)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:var(--card);color:var(--tx);padding:6px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:var(--acx)}
+#out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:200px}
+.frow{display:flex;align-items:center;gap:10px}.frow input{flex:1;accent-color:var(--ac)}
+</style><div class="pane">
+<div class="wrap">
+<h1>🖌️ ChatGPT 修改圖檔指令產生器</h1>
+<p class="sub">先上傳要修改的圖，再勾選想做的修改，自動組合出可貼進 ChatGPT 的編輯指令。</p>
+<div class="grid">
+<div>
+<div class="card">
+<span class="l">① 上傳要修改的原圖 <small>（只在你的瀏覽器預覽，不會上傳）</small></span>
+<input type="file" id="fi" accept="image/*"><img id="pv" alt="原圖預覽">
+<div class="hint">到 ChatGPT 時，請把同一張圖附加上去，再貼上右側指令。</div>
 </div>
-<div class="grid2"><div class="field"><label for="aspect">畫面比例</label><select id="aspect"><option>1:1</option><option selected>3:4</option><option>4:5</option><option>16:9</option><option>9:16</option><option>21:9</option></select></div><div class="field"><label for="background">背景輸出</label><select id="background"><option>保留原背景並調和畫風</option><option>透明背景（獨立去背素材）</option><option>純白背景</option><option>完整場景背景</option></select></div><div class="field"><label for="batch">輸出內容</label><select id="batch"><option>單張完成圖片</option><option>三視圖設定表</option><option>六表情設定表</option><option>四格動作參考表</option><option>背景分層示意圖</option></select></div><div class="field"><label for="stage">製作階段</label><select id="stage"><option>第一版：只確認造型與構圖</option><option>第二版：確定色彩與光影</option><option selected>最終版：整合與精修</option><option>檢查版：只分析問題不修改</option></select></div></div>
-
-<div class="field">
-  <label class="choice"><input id="includeSummary" type="checkbox" checked>在指令最上方附加「自然語言核心執行摘要」（推薦：讓 Nano Banana 快速抓準主次與角色鎖定）</label>
+<div class="card">
+<span class="l">✨ 快速範本 <small>（點一下套用）</small></span>
+<div class="row" id="pre"></div>
 </div>
-
-<div id="inspectNotice" class="warn-banner hide" role="note">🔍 目前為「檢查版：只分析問題不修改」：主指令已自動省略解析度升頻與出圖格式要求，避免與「先分析不繪圖」產生指令衝突。</div>
-
-<div class="nb3-box" id="nb3OutputBox">
-  <h3>🍌 Nano Banana 3 解析度檔位、圖層拆分與可編輯格式 <span class="nb3-badge">NB3 專屬</span></h3>
-  <div class="grid2">
-    <div class="field"><label for="resolutionTier">目標解析度檔位</label><select id="resolutionTier"><option value="1K">1K（1024px 級｜快速草稿與試色）</option><option value="2K" selected>2K（2048px 級｜原生高畫質標準）</option><option value="4K">4K（4096px 級｜印刷與高清立繪升頻）</option><option value="8K">8K（7680px 級｜超精細大圖升頻）</option></select></div>
-    <div class="field"><label for="outputFormat">輸出格式與可編輯性</label><select id="outputFormat"><option value="raster">標準點陣圖（PNG / WebP 高品質輸出）</option><option value="transparent_png">去背透明底 PNG 素材（獨立主體）</option><option value="layered_svg">圖層化可編輯 SVG（含獨立文字與自適應陰影／倒影）</option></select></div>
-  </div>
-  <div class="field"><span class="label">圖層與結構拆分請求（可複選）</span><div class="choicebox">
-    <label class="choice"><input id="nb3SplitLayers" type="checkbox">請求拆分為獨立圖層（背景／主體／文字分離）</label>
-    <label class="choice"><input id="nb3AdaptiveEffect" type="checkbox">啟用自適應場景效果（陰影、倒影與曲面透視自動貼合）</label>
-  </div></div>
-  <p class="mini" id="nb3CostHint">💡 提示：2K 為原生推薦畫質；4K／8K 與圖層拆分適合最終定稿階段使用。</p>
+<div class="card">
+<span class="l">② 選擇要做的修改 <small>（可同時選多項，點標題展開）</small></span>
+<div id="ops"></div>
 </div>
-
-<div class="field"><label for="tech">後製與技術要求</label><textarea id="tech" rows="3">若用於 Live2D，請先提供拆圖清單；若用於遊戲，請考慮縮放辨識度及圖像邊界。若請求圖層化輸出，請明確區分前景、主體與背景結構。</textarea></div>
-<hr><div class="bar"><h2>驗收清單</h2><span class="counter" id="qaCounter">0 / 10</span></div><div class="progress"><div id="qaProgress"></div></div><p class="hint">檢查完生成圖片後再勾選。未勾選項目可一鍵帶入第 6 步轉換為下一輪局部修正指令。</p><div class="qa-list" id="qaList"></div><div class="actions" style="margin-top:12px"><button class="btn" type="button" id="qaClear">全部取消勾選</button><button class="btn" type="button" id="qaPrompt">複製驗收修正指令</button><button class="btn primary" type="button" id="qaToFixBtn">🛠️ 未勾選項目轉修正指令</button></div></div>
-
-<div class="step" data-step="5" id="chatGPTWorkflow">
-  <h2>成果對照、物件隔離局部修正與版本管理</h2>
-  <p class="hint">在 App 產生／複製指令並貼入繪圖工具；生成圖片後儲存至裝置，再匯入此頁進行多輪對照與精準物件隔離修正。</p>
-
-  <nav class="quick-jump-bar" aria-label="第 6 步快速區塊導覽">
-    <button type="button" class="jump-pill" data-jump-target="sec-import-compare">🖼️ 成果匯入與比對</button>
-    <button type="button" class="jump-pill" data-jump-target="sec-object-fix">🍌 物件隔離修正</button>
-    <button type="button" class="jump-pill" data-jump-target="sec-history-log">🗂️ 版本紀錄（<span id="v2HistoryCountPill">0</span>）</button>
-    <button type="button" class="jump-pill" id="v2BackToSetupBtn">↩ 修改角色／風格</button>
-  </nav>
-
-  <div class="page6-intro"><strong>隱私與防跑偏提示：</strong>圖片僅在本機預覽；若在 AI 對話中連續修改超過 3～4 輪導致畫質累積走樣，建議點選下方「將目前成果設為對照原圖」，重新開新對話並上傳該圖作為新基準。</div>
-
-  <div class="v2-block" id="sec-import-compare"><h3>🖼️ 繪圖成果匯入與前後對照</h3>
-    <div class="field"><label for="v2ResultFiles">選擇下載的生成圖片（可多張）</label><div class="fileline"><input id="v2ResultFiles" type="file" accept="image/*" multiple><button class="btn" id="v2ClearResults" type="button">清空成果圖</button><button class="btn" id="v2PromoteToOldBtn" type="button" disabled>🔁 將目前成果設為對照原圖</button></div></div>
-    <p>支援一次選取多張圖片，點縮圖切換對照；雙擊縮圖可移除單張並釋放記憶體。比對時建議使用相同比例圖片。</p>
-    <div class="result-gallery" id="v2Gallery" aria-label="已匯入的成果圖"><span class="mini">尚未匯入成果圖片</span></div>
-    <div class="grid2">
-      <div class="field"><label for="v2OriginalFiles">另外指定對照原圖（選填）</label><div class="fileline"><input id="v2OriginalFiles" type="file" accept="image/*"><button class="btn" id="v2ClearCustomOld" type="button" hidden>清除自訂原圖</button></div><p class="mini" id="v2OldSourceHint">目前對照來源：第 1 頁主圖</p></div>
-      <div class="field"><label for="v2CompareMode">比較模式</label><select id="v2CompareMode"><option value="side">原圖／成果並排</option><option value="slider">滑動分割比較（需同時有原圖與成果圖）</option></select></div>
-    </div>
-    <div id="v2CompareHint" class="warn-banner hide"></div>
-    <div class="compare-pair" id="v2SideCompare">
-      <div class="compare-card"><strong>對照基準圖（原圖）</strong><img id="v2OldImg" alt="對照基準圖預覽" hidden><div class="empty-preview" id="v2OldEmpty">請先上傳主圖<br>或指定對照原圖</div></div>
-      <div class="compare-card"><strong>AI 生成成果</strong><img id="v2NewImg" alt="生成成果預覽" hidden><div class="empty-preview" id="v2NewEmpty">請匯入一張生成圖片</div></div>
-    </div>
-    <div id="v2SliderCompare" class="hide">
-      <div id="v2CompareBoard" class="compare-overlap" style="--cut:50%"><img id="v2SliderOld" alt="對照用原圖"><img id="v2SliderNew" class="new-image" alt="生成成果圖"><span class="compare-guide" aria-hidden="true"></span><span class="compare-tag lefttag">原圖</span><span class="compare-tag righttag">生成圖</span></div>
-      <div class="field"><label for="v2CompareRange">拖曳比較分界線（左側顯示原圖，右側顯示生成圖）</label><input id="v2CompareRange" type="range" min="5" max="95" value="50"></div>
-    </div>
-    <p class="status-inline" id="v2ImageStatus" role="status" aria-live="polite">尚未載入圖片</p>
-  </div>
-
-  <div class="v2-block" id="sec-object-fix"><h3>🍌 Nano Banana 3 物件隔離與下一輪局部修正指令</h3>
-    <div class="chip-row" aria-label="常見修正情境一鍵填入">
-      <button type="button" class="chip-btn" data-fix-preset="removeBgObj">🧹 移除雜物並補全背景</button>
-      <button type="button" class="chip-btn" data-fix-preset="fixHands">✋ 修正手指與肢體結構</button>
-      <button type="button" class="chip-btn" data-fix-preset="recolorOutfit">🎨 保留臉型只改服裝配色</button>
-      <button type="button" class="chip-btn" id="v2FillUncheckedQaBtn">📋 帶入未勾選驗收項目</button>
-    </div>
-    <div class="field"><label for="nb3TargetObject">鎖定隔離的目標物件／區域（Object Isolation，選填）</label><input id="nb3TargetObject" placeholder="例如：角色右手拿的魔法書、背景左側的路燈、海報上方標題文字"></div>
-    <div class="grid2">
-      <div class="field"><label for="nb3SelectMethod">物件選取方式</label><select id="nb3SelectMethod"><option value="text">純文字語意鎖定目標物件</option><option value="click">搭配畫面點擊選取（Click Selection）</option><option value="brush">搭配局部塗畫遮罩（Brush Mask）</option></select></div>
-      <div class="field"><label for="nb3InpaintMode">編輯動作與背景補全</label><select id="nb3InpaintMode"><option value="modify">僅修改該物件屬性（色彩／材質／形狀）</option><option value="replace">替換為新物件（自動匹配周圍光影）</option><option value="remove">完全移除該物件，並自動重建被遮擋的背景區域</option></select></div>
-    </div>
-    <div class="field">
-      <div class="bar"><label for="v2Issue" style="margin:0">具體修改內容與問題描述</label><button type="button" class="tinybtn" id="v2ClearIssueBtn">清空本輪描述</button></div>
-      <textarea rows="3" id="v2Issue" style="margin-top:6px" placeholder="例如：將角色右手的魔法書改為發光的藍色水晶球，或移除背景路燈並自然補全後方櫻花樹與天空。"></textarea>
-    </div>
-    <div class="grid2"><div class="field"><label for="v2Area">修改範圍</label><select id="v2Area"><option>只修改隔離鎖定的目標物件</option><option>只修改臉部與五官</option><option>只修改服裝及飾品</option><option>只修改髮型與髮色</option><option>只修改背景與光影</option><option>只修改色彩與材質</option><option>重新整理整體風格但保留主體</option></select></div><div class="field"><label for="v2Strength">修改幅度</label><select id="v2Strength"><option>最小修正（優先保留原圖像素與構圖）</option><option>適度修正（兼顧一致與改善）</option><option>明顯調整（仍保留硬性限制）</option></select></div></div>
-    <label class="choice"><input id="v2KeepPassed" type="checkbox" checked>鎖定非目標區域：已正確的五官、姿勢、服裝、背景與光影保持原狀</label>
-    <div class="actions" style="margin-top:11px"><button id="v2BuildFix" class="btn primary" type="button">生成局部修正指令</button><button id="v2CopyFix" class="btn" type="button" disabled>複製修正指令</button><button id="v2FixOpen" class="btn" type="button" disabled>複製修正指令＋開啟平台</button><button id="v2JumpQaBtn" class="btn" type="button">📋 前往驗收清單（<span id="v2QaMiniCount">0/10</span>）</button></div>
-    <div class="field"><label for="v2FixOutput">修正指令預覽</label><textarea id="v2FixOutput" class="prompt rev-preview" readonly placeholder="請輸入目標物件或修改描述，然後按「生成局部修正指令」。"></textarea></div>
-  </div>
-
-  <div class="v2-block" id="sec-history-log"><h3>🗂️ 指令歷史與版本記錄</h3>
-    <div class="field"><label for="v2VersionName">本次版本名稱（選填，留空將自動帶入輪次編號）</label><input id="v2VersionName" placeholder="例如：NB3 角色立繪 4K 透明底 v03"></div>
-    <div class="actions"><button id="v2SaveMain" type="button" class="btn primary">儲存目前完整指令</button><button id="v2SaveFix" type="button" class="btn">儲存修正指令</button><button id="v2ExportHistory" type="button" class="btn">↓ 匯出歷史 JSON</button><button id="v2ClearHistory" type="button" class="btn danger">清空歷史</button></div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="field" style="margin:0"><label for="v2HistorySearch">搜尋歷史版本（名稱或指令關鍵字）</label><input id="v2HistorySearch" placeholder="輸入關鍵字篩選..."></div>
-      <div class="field" style="margin:0"><label for="v2HistoryFilter">類型篩選</label><select id="v2HistoryFilter"><option value="all">全部類型</option><option value="完整指令">僅完整指令</option><option value="修正指令">僅修正指令</option></select></div>
-    </div>
-    <div class="field" id="v2HistoryPreviewWrap" hidden><label for="v2HistoryPreview">選取版本指令預覽</label><textarea id="v2HistoryPreview" class="prompt" rows="6" readonly style="min-height:170px"></textarea></div>
-    <div id="v2HistoryList" class="history-items" style="margin-top:10px"><span class="mini">尚無保存的指令版本</span></div>
-  </div>
+<div class="card">
+<span class="l">③ 請保持不變 <small>（可複選）</small></span>
+<div class="chips" id="kp" style="margin:0 0 12px"></div>
+<span class="l">④ 修改幅度 <small id="sv">50</small></span>
+<div class="frow"><small>輕微微調</small><input type="range" id="sl" min="10" max="100" value="50"><small>大幅改造</small></div>
+<span class="l" style="margin-top:12px">補充要求 <small>（選填）</small></span>
+<input type="text" id="ex" placeholder="例如：保持原圖的溫暖氣氛">
+<span class="l" style="margin-top:12px">避免出現 <small>（選填）</small></span>
+<input type="text" id="ng" placeholder="例如：模糊、變形的手、多餘文字">
+</div>
+</div>
+<div class="side card">
+<div class="seg" id="lg"><button data-v="zh" class="on">中文指令</button><button data-v="en">English</button></div>
+<div id="out"></div>
+<div class="row" style="margin-top:12px"><button class="btn p" id="cp">複製指令</button><button class="btn" id="rs">清除全部</button></div>
+<div class="hint" id="ms"><b>步驟：</b>① 在 ChatGPT 上傳原圖 → ② 貼上指令送出 → ③ 不滿意可追加「再自然一點」「改動小一點」微調。</div>
+</div>
+</div>
 </div>
 
-<div class="bar" style="margin-top:14px"><button class="btn" id="prev" type="button">← 上一步</button><span class="mini" id="stepNum">第 1 / 6 步</span><button class="btn primary" id="next" type="button">下一步 →</button></div></section>
-<aside class="panel sticky"><div class="righttitle"><h2>📋 即時完整指令</h2><span class="counter" id="charCount">0 字</span></div><p class="hint">修改左側欄位時，預覽區會自動捲動至對應段落方便核對。</p>
-<div class="order-steps" aria-label="建議操作順序"><span>1️⃣ 填寫規格</span><span>→</span><span>2️⃣ 複製指令</span><span>→</span><span>3️⃣ 貼至 Gemini／ChatGPT</span><span>→</span><span>4️⃣ Redo with Pro</span></div>
-<textarea id="output" class="prompt" readonly aria-label="生成的完整繪圖指令"></textarea>
-
-<div class="linked-bar">
-  <h3>🚀 一鍵複製並傳送</h3>
-  <p>複製上方完整指令並開啟對應平台（純文字生圖無需上傳參考圖，貼上即可生成）。</p>
-  <div class="side-primary-grid">
-    <button class="btn primary full-span" id="copy" type="button">📋 僅複製完整指令</button>
-    <button class="btn" type="button" id="nb3SideCopyGemini">🍌 複製＋開 Gemini</button>
-    <button class="btn" type="button" id="v2SideCopyOpen">💬 複製＋開 ChatGPT</button>
-  </div>
+</div></template>
+<template id="t_fusion"><style>:host{display:block}
+:host{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#10a37f;--acx:#fff;--chip:#efede6;box-sizing:border-box;}
+@media (prefers-color-scheme:dark){:host{--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}}
+:host([data-theme="dark"]){--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}
+*{box-sizing:border-box}
+.pane{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 18px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.g{margin-bottom:14px}.g label,.g .l{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.g small{color:var(--mu);font-weight:400}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 11px;font:inherit;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:var(--card);color:var(--tx);padding:6px 14px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--acx)}
+#out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:200px}
+.side{position:sticky;top:12px;align-self:start}
+.hint{color:var(--mu);font-size:12px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
+.tabs button{border:0;background:none;color:var(--mu);font:inherit;font-size:13px;padding:2px 8px;border-radius:6px;cursor:pointer}
+.tabs button.on{background:var(--chip);color:var(--tx);font-weight:600}
+.rf{border:1px dashed var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.ref{border:1px dashed var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.ref:hover,.rf:hover{border-color:var(--ac);color:var(--ac)}
+.rl{font-size:12px;color:var(--mu);margin-top:8px}
+</style><div class="pane"><div class="wrap"><div class="card" id="fuse" style="margin-top:16px">
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+@media(max-width:780px){.fgrid{grid-template-columns:1fr}}
+.slot{border:1px dashed var(--bd);border-radius:12px;padding:10px;background:var(--bg)}
+.slot b{font-size:13px}.slot img{display:none;width:100%;height:150px;object-fit:cover;border-radius:8px;margin:8px 0 4px}
+.slot input[type=file]{width:100%;font-size:12px;margin:6px 0 4px;color:var(--tx)}
+.fc{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.fc.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.fout{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:120px}
+.frow{display:flex;align-items:center;gap:10px}.frow input[type=range]{flex:1;accent-color:var(--ac)}
+</style>
+<h2 style="font-size:18px;margin:0 0 2px">🧬 風格融合模式</h2>
+<p class="sub" style="margin:0">上傳「主圖」＋ 1～2 張「風格圖」，產生給 ChatGPT 的融合指令。圖片只在你的瀏覽器預覽，不會被上傳。</p>
+<div class="fgrid">
+<div class="slot"><b>① 主圖 *</b><br><input type="file" accept="image/*" id="fM"><img id="fMp" alt="主圖預覽"><div class="hint">保留的主體與構圖</div></div>
+<div class="slot"><b>② 風格圖 A *</b><br><input type="file" accept="image/*" id="fA"><img id="fAp" alt="風格圖A預覽"><input type="text" id="fAn" placeholder="風格名稱（選填，例如：吉卜力水彩）"></div>
+<div class="slot"><b>③ 風格圖 B <small>（選填）</small></b><br><input type="file" accept="image/*" id="fB"><img id="fBp" alt="風格圖B預覽"><input type="text" id="fBn" placeholder="風格名稱（選填，例如：賽博龐克）"></div>
+</div>
+<div class="grid">
+<div>
+<div class="g"><span class="l">學習風格圖的哪些特徵 <small>（可複選）</small></span><div class="chips" id="fAs"></div></div>
+<div class="g"><span class="l">風格化強度 <small id="fSv">60</small></span><div class="frow"><small>輕微</small><input type="range" id="fS" min="10" max="200" value="60"><small>極致</small></div></div>
+<div class="g" id="fBw" style="display:none"><span class="l">風格 A 比例 <small id="fRv">50% A ／ 50% B</small></span><div class="frow"><small>偏 B</small><input type="range" id="fRt" min="10" max="90" value="50"><small>偏 A</small></div></div>
+<div class="g"><label for="fR2">圖片比例</label><select id="fR2" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit"><option value="">不指定（跡隨主圖）</option><option>1:1</option><option>2:3</option><option>3:2</option><option>9:16</option><option>16:9</option></select></div>
+<div class="g"><label for="fX">補充要求 <small>（選填）</small></label><input type="text" id="fX" placeholder="例如：人物表情保持不變、背景更夢幻"></div>
+<div class="g"><label for="fN">避免出現 <small>（選填）</small></label><input type="text" id="fN" placeholder="例如：模糊、文字、多餘手指"></div>
+</div>
+<div>
+<div class="seg" id="fL"><button data-v="zh" class="on">中文指令</button><button data-v="en">English</button></div>
+<div class="fout" id="fO"></div>
+<div class="row" style="margin:12px 0 0"><button class="btn p" id="fCopy">複製融合指令</button></div>
+<div class="hint" id="fMsg"><b>使用步驟：</b>① 在 ChatGPT 對話框按鐘形附件，依序上傳「主圖 → 風格圖 A → 風格圖 B」（順序要跟指令一致）；② 貼上指令送出；③ 不滿意可再說「風格再強一點」或「更保留主圖」。</div>
+</div>
 </div>
 
-<div class="side-util-grid" aria-label="檔案與設定管理">
-  <button class="btn" type="button" id="v2ToResults">🖼️ 成果修正</button>
-  <button class="btn" id="txt" type="button">↓ 下載 TXT</button>
-  <button class="btn" id="json" type="button">↓ 匯出 JSON</button>
-  <button class="btn" id="save" type="button">💾 儲存本機</button>
-  <button class="btn" id="load" type="button">📂 載入設定</button>
-  <button class="btn" id="import" type="button">📥 匯入 JSON</button>
-  <button class="btn danger" id="reset" type="button" style="grid-column:1 / -1">🗑️ 重設全部欄位與預覽圖</button>
+</div></div></div></template>
+<template id="t_anim"><style>:host{display:block}
+:host{--bg:#f7f6f2;--card:#fff;--tx:#1f1f1c;--mu:#6b6a63;--bd:#e2e0d8;--ac:#10a37f;--acx:#fff;--chip:#efede6;box-sizing:border-box;}
+@media (prefers-color-scheme:dark){:host{--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}}
+:host([data-theme="dark"]){--bg:#171716;--card:#222220;--tx:#eeede8;--mu:#a09f96;--bd:#37362f;--ac:#19c37d;--acx:#06281c;--chip:#2c2b27}
+*{box-sizing:border-box}
+.pane{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 16px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.side{position:sticky;top:12px;align-self:start}
+.l{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}.l:first-child{margin-top:0}.l small,.hint{color:var(--mu);font-weight:400}
+.hint{font-size:12px;margin-top:8px}
+textarea,input[type=text],select{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px 11px;font:inherit}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:var(--chip);color:var(--tx);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fm button{text-align:left;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:9px 11px;font:inherit;cursor:pointer}
+.fm button b{display:block;font-size:14px}.fm button span{font-size:12px;color:var(--mu)}
+.fm button.on{border-color:var(--ac);outline:2px solid var(--ac)}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.frow{display:flex;align-items:center;gap:10px}.frow input{flex:1;accent-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:var(--card);color:var(--tx);padding:6px 14px;font:inherit;cursor:pointer}.seg button.on{background:var(--ac);color:var(--acx)}
+#out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:220px}
+label.ck{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;margin-right:12px;cursor:pointer}
+</style><div class="pane">
+<div class="wrap">
+<h1>🎬 ChatGPT 設計動畫指令產生器</h1>
+<p class="sub">選擇想請 ChatGPT,Gemini 做什麼（分鏡、影片提示詞、序列幀圖、程式動畫、角色設定），自動組合出可直接貼上的指令。</p>
+<div class="card"><span class="l">✨ 快速範本 <small>（點一下套用）</small></span><div class="row" id="pre"></div></div>
+<div class="grid">
+<div>
+<div class="card">
+<span class="l">① 動畫主題／內容 <small>（必填）</small></span>
+<textarea id="tp" rows="3" placeholder="例如：一隻小貓追著蝴蝶跑過花田"></textarea>
+<div class="chips" id="tpc" style="margin-top:8px"></div>
+<span class="l">② 要 ChatGPT 產出什麼？</span>
+<div class="fm" id="fm"></div>
+<div id="tw" style="display:none"><span class="l">程式動畫技術</span><div class="chips" id="tc"></div></div>
 </div>
-<input id="importFile" type="file" accept="application/json,.json" hidden>
-<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="card">
+<span class="l">③ 動畫風格</span><div class="chips" id="g_style"></div>
+<span class="l">④ 畫面比例</span><div class="chips" id="g_ratio"></div>
+<div class="two">
+<div><span class="l">⑤ 長度 <small id="dv">10 秒</small></span><input type="range" id="du" min="2" max="60" value="10" style="width:100%;accent-color:var(--ac)"></div>
+<div><span class="l">幀率</span><select id="fp"><option>12</option><option selected>24</option><option>30</option><option>60</option></select></div>
+</div>
+<div id="sw"><span class="l"><span id="sl">鏡頭數</span> <small id="sv">6</small></span><input type="range" id="sc" min="3" max="16" value="6" style="width:100%;accent-color:var(--ac)"></div>
+</div>
+<div class="card">
+<span class="l">⑥ 鏡頭運動 <small>（可複選）</small></span><div class="chips" id="g_cam"></div>
+<span class="l">⑦ 動作節奏 <small>（可複選）</small></span><div class="chips" id="g_mot"></div>
+<span class="l">⑧ 氛圍 <small>（可複選）</small></span><div class="chips" id="g_mood"></div>
+<div style="margin-top:12px"><label class="ck"><input type="checkbox" id="lp"> 無縫循環</label><label class="ck"><input type="checkbox" id="au"> 含音效／配樂建議</label><label class="ck" id="imw"><input type="checkbox" id="im"> 同時畫出每格分鏡圖</label></div>
+<span class="l">補充要求 <small>（選填）</small></span><input type="text" id="ex" placeholder="例如：主角是穿紅色雨衣的小女孩">
+<span class="l">避免出現 <small>（選填）</small></span><input type="text" id="ng" placeholder="例如：血腥暴力、文字、浮水印">
+</div>
+</div>
+<div class="side card">
+<div class="seg" id="lg"><button data-v="zh" class="on">中文指令</button><button data-v="en">English</button></div>
+<div id="out"></div>
+<div class="row" style="margin-top:12px"><button class="btn p" id="cp">複製指令</button><button class="btn" id="rd">🎲 隨機靈感</button><button class="btn" id="rs">清除</button></div>
+<div class="hint" id="ms">小提醒：ChatGPT 本身不直接輸出影片檔。「影片提示詞」可貼到 Sora 等影片工具；「序列幀圖」可做成 GIF；「程式動畫」可直接用瀏覽器開啟。</div>
+</div>
+</div>
+</div>
 
-<details><summary>Nano Banana 雙階段工作流與操作說明</summary><p>1. <strong>純文字生圖（免傳圖）：</strong>預設已設定為「全新圖片」與「3:4 直式」，直接複製指令貼進 Gemini 或 ChatGPT 即可生圖。<br>2. <strong>先快後精（NB2 → Redo with Pro）：</strong>第一輪先以「階段一：NB2 初稿構圖測試」確認站位與比例；滿意後於 Gemini 圖片右上角選單點擊「Redo with Pro」，或切換為「階段二：Redo with Pro 精修」強化細節。<br>3. <strong>防累積跑偏：</strong>連續修改 3～4 輪後若細節開始走樣，建議在第 6 步將目前成果設為「對照原圖」，重開新對話並上傳該圖繼續微調。</p></details><p class="foot">資料隱私：參考圖與生成成果只做本機預覽，重新整理頁面會消失；設定及文字歷史統一儲存在本機瀏覽器。</p></aside></div>
-</main><div class="toast" id="toast" role="status"></div>
+</div></template>
 <script>
-(() => {
-  'use strict';
-
-  const $ = id => document.getElementById(id);
-
-  const STORAGE_KEYS = {
-    SETTINGS: 'highArtStudioSettingsV3_6_text',
-    HISTORY: 'highArtStudioHistoryV3_6_text',
-    LEGACY_SETTINGS: ['highArtStudioSettingsV3_6', 'highArtStudioSettingsV3_5', 'highArtStudioSettingsV3_4', 'highArtStudioSettingsV3_3', 'highArtStudioSettingsV3_2', 'highArtStudioSettingsV3_1', 'highArtStudioSettingsV3_0', 'highArtStudioSettingsV2_1', 'highArtStudioSettingsV1'],
-    LEGACY_HISTORY: ['highArtStudioHistoryV3_6', 'highArtStudioHistoryV3_5', 'highArtStudioHistoryV3_4', 'highArtStudioHistoryV3_3', 'highArtStudioHistoryV3_2', 'highArtStudioHistoryV3_1', 'highArtStudioHistoryV3_0', 'highArtStudioHistoryV2_1', 'highArtStudioV2History']
-  };
-  const RESULTS_LIMIT = 15;
-  const HISTORY_LIMIT = 25;
-  const LARGE_FILE_BYTES = 15 * 1024 * 1024;
-  const SCROLL_COOLDOWN_MS = 1200;
-
-  const FORM_FIELDS = [
-    'project', 'targetEngine', 'mode', 'purpose', 'goal',
-    'character', 'changes', 'forbid', 'priority',
-    'fusionMode', 'styleA', 'customStyleA', 'styleB', 'customStyleB', 'blend', 'roleA', 'roleB', 'blendNote',
-    'composition', 'angle', 'light', 'fill', 'palette', 'material',
-    'hexPrimary', 'hexAccent', 'textContent', 'fontSpec',
-    'layers', 'effects', 'detail',
-    'aspect', 'background', 'batch', 'stage',
-    'resolutionTier', 'outputFormat', 'tech'
-  ];
-
-  const CHECKBOX_IDS = ['noCharacterScene', 'includeSummary', 'nb3SplitLayers', 'nb3AdaptiveEffect', 'v2KeepPassed'];
-
-  const PERSON_KEEP_OPTIONS = ['臉型與五官', '眼睛與瞳色', '髮型與髮色', '身體比例', '服裝剪裁', '姿勢與動作', '重要配件', '人物數量'];
-  const SCENE_KEEP_OPTIONS = ['畫面構圖', '背景物件'];
-  const KEEP_OPTIONS = [
-    '臉型與五官', '眼睛與瞳色', '髮型與髮色', '身體比例', '服裝剪裁',
-    '姿勢與動作', '重要配件', '畫面構圖', '背景物件', '人物數量'
-  ];
-
-  const QA_OPTIONS = [
-    '角色辨識特徵與主圖一致', '人物與道具數量正確', '手指、肢體與人體比例合理',
-    '服裝剪裁與配件未遺漏', '指定 HEX 色碼與文字字體準確無誤', '主光、補光、陰影與自適應倒影合理',
-    '線條、材質與配色協調', '背景層次與遮擋補全自然無破綻', '透明背景邊緣或圖層結構清晰',
-    '最終解析度（1K~8K）與輸出格式符合需求'
-  ];
-
-  const PURPOSE_LINK_MAP = {
-    '角色三視圖': {
-      batch: '三視圖設定表',
-      composition: '正側背三視圖',
-      angle: '正交視圖',
-      aspect: '16:9',
-      noCharacter: false
-    },
-    '角色表情設定': {
-      batch: '六表情設定表',
-      composition: '2×3 表情設定表',
-      angle: '正面',
-      noCharacter: false
-    },
-    'Sprite Sheet': {
-      batch: '四格動作參考表',
-      composition: '逐格動作設定表',
-      noCharacter: false
-    },
-    '遊戲背景': {
-      batch: '背景分層示意圖',
-      composition: '全景',
-      aspect: '16:9',
-      noCharacter: true
-    },
-    'Live2D 原畫': {
-      batch: '單張完成圖片',
-      composition: '全身正面',
-      angle: '正面',
-      noCharacter: false
-    },
-    '角色立繪': {
-      batch: '單張完成圖片',
-      noCharacter: false
-    },
-    '插畫海報': {
-      batch: '單張完成圖片'
-    },
-    '品牌海報與可編輯排版': {
-      batch: '單張完成圖片',
-      outputFormat: 'layered_svg'
-    }
-  };
-
-  const FIELD_SECTION_ANCHORS = {
-    project: '【',
-    targetEngine: '【',
-    mode: '一、任務與用途',
-    purpose: '一、任務與用途',
-    goal: '一、任務與用途',
-    character: '三、',
-    changes: '三、',
-    forbid: '八、禁止事項',
-    priority: '三、',
-    fusionMode: '四、風格與參考圖分工',
-    styleA: '四、風格與參考圖分工',
-    customStyleA: '四、風格與參考圖分工',
-    styleB: '四、風格與參考圖分工',
-    customStyleB: '四、風格與參考圖分工',
-    blend: '四、風格與參考圖分工',
-    roleA: '四、風格與參考圖分工',
-    roleB: '四、風格與參考圖分工',
-    blendNote: '四、風格與參考圖分工',
-    composition: '五、鏡頭與構圖',
-    angle: '五、鏡頭與構圖',
-    light: '六、色彩、光影',
-    fill: '六、色彩、光影',
-    palette: '六、色彩、光影',
-    material: '六、色彩、光影',
-    hexPrimary: '精準色碼控制（HEX）',
-    hexAccent: '精準色碼控制（HEX）',
-    textContent: '畫面文字與字體渲染',
-    fontSpec: '字體',
-    layers: '五、鏡頭與構圖',
-    effects: '六、色彩、光影',
-    detail: '六、色彩、光影',
-    aspect: '七、輸出規格',
-    background: '七、輸出規格',
-    batch: '七、輸出規格',
-    stage: '七、輸出規格',
-    resolutionTier: '七、輸出規格',
-    outputFormat: '七、輸出規格',
-    tech: '七、輸出規格'
-  };
-
-  const SCENE_PRESETS = {
-    charPortrait: {
-      label: '遊戲角色立繪（3:4）',
-      noCharacter: false,
-      fields: {
-        project: '遊戲角色立繪專案',
-        mode: '新圖生成',
-        purpose: '角色立繪',
-        goal: '融合兩種畫風，繪製全身完整、光影立體的精緻遊戲角色立繪。',
-        fusionMode: 'text',
-        composition: '全身正面',
-        angle: '平視',
-        aspect: '3:4',
-        background: '保留原背景並調和畫風',
-        batch: '單張完成圖片',
-        detail: '高細節，畫面清晰但不過度繁複',
-        outputFormat: 'raster'
-      },
-      checkboxes: { nb3SplitLayers: false, nb3AdaptiveEffect: true }
-    },
-    gameBg: {
-      label: '遊戲橫向背景（16:9）',
-      noCharacter: true,
-      fields: {
-        project: '遊戲橫向關卡背景',
-        mode: '新圖生成',
-        purpose: '遊戲背景',
-        goal: '繪製具有清晰前中遠景深層次的 2D 遊戲橫向場景背景，中景保留角色活動空間。',
-        character: '無人物，以場景建築、地貌與光影氛圍為主體',
-        fusionMode: 'text',
-        composition: '全景',
-        angle: '平視',
-        aspect: '16:9',
-        background: '完整場景背景',
-        batch: '背景分層示意圖',
-        detail: '高細節，畫面清晰但不過度繁複',
-        outputFormat: 'raster'
-      },
-      checkboxes: { nb3SplitLayers: true, nb3AdaptiveEffect: true }
-    },
-    transparentAsset: {
-      label: '透明底獨立素材（1:1）',
-      noCharacter: false,
-      fields: {
-        project: '透明去背獨立素材',
-        mode: '新圖生成',
-        purpose: '遊戲道具',
-        goal: '生成邊緣乾淨俐落、無白邊雜訊的獨立去背透明底素材，可直接用於遊戲與排版合成。',
-        fusionMode: 'text',
-        composition: '全身正面',
-        angle: '3/4 視角',
-        aspect: '1:1',
-        background: '透明背景（獨立去背素材）',
-        batch: '單張完成圖片',
-        detail: '簡潔線條，易於拆圖',
-        outputFormat: 'transparent_png'
-      },
-      checkboxes: { nb3SplitLayers: true, nb3AdaptiveEffect: false }
-    },
-    posterSvg: {
-      label: '品牌海報與排版（4:5 SVG）',
-      noCharacter: false,
-      fields: {
-        project: '品牌視覺海報設計',
-        mode: '新圖生成',
-        purpose: '品牌海報與可編輯排版',
-        goal: '製作主視覺與標題文字結構分離的品牌海報，確保文字拼寫準確並自然融入光影透視。',
-        fusionMode: 'text',
-        composition: '動態斜角構圖',
-        angle: '平視',
-        aspect: '4:5',
-        background: '完整場景背景',
-        batch: '單張完成圖片',
-        outputFormat: 'layered_svg'
-      },
-      checkboxes: { nb3SplitLayers: true, nb3AdaptiveEffect: true }
-    },
-    live2dSheet: {
-      label: 'Live2D 原畫規劃（3:4）',
-      noCharacter: false,
-      fields: {
-        project: 'Live2D 角色拆圖原畫',
-        mode: 'Live2D 原畫規劃',
-        purpose: 'Live2D 原畫',
-        goal: '繪製正面對稱站姿、四肢與髮絲分區清晰、便於後續 Live2D 拆圖綁定的角色原畫。',
-        fusionMode: 'text',
-        composition: '全身正面',
-        angle: '正面',
-        aspect: '3:4',
-        background: '透明背景（獨立去背素材）',
-        batch: '單張完成圖片',
-        detail: '簡潔線條，易於拆圖',
-        outputFormat: 'transparent_png'
-      },
-      checkboxes: { nb3SplitLayers: true, nb3AdaptiveEffect: false }
-    },
-    threeView: {
-      label: '角色三視圖設定（16:9）',
-      noCharacter: false,
-      fields: {
-        project: '角色三視圖設定表',
-        mode: '同角色系列設計',
-        purpose: '角色三視圖',
-        goal: '同一張橫幅畫面中並列呈現角色正面、側面、背面完整全身三視圖，保持身高比例與服裝細節完全一致。',
-        fusionMode: 'text',
-        composition: '正側背三視圖',
-        angle: '正交視圖',
-        aspect: '16:9',
-        background: '純白背景',
-        batch: '三視圖設定表',
-        detail: '簡潔線條，易於拆圖',
-        outputFormat: 'raster'
-      },
-      checkboxes: { nb3SplitLayers: false, nb3AdaptiveEffect: false }
-    }
-  };
-
-  const FIX_PRESETS = {
-    removeBgObj: {
-      targetObject: '背景中多餘的雜物與路人',
-      selectMethod: 'text',
-      inpaintMode: 'remove',
-      issue: '請完全移除隔離鎖定的背景雜物，並依據周圍透視與光影無縫重建被遮擋的背景環境。',
-      area: '只修改隔離鎖定的目標物件',
-      strength: '最小修正（優先保留原圖像素與構圖）'
-    },
-    fixHands: {
-      targetObject: '角色的手指、手掌與握持物件姿態',
-      selectMethod: 'text',
-      inpaintMode: 'modify',
-      issue: '修正手指數量與關節比例，使手部自然抓握道具，不改變臉部表情、服裝與背景。',
-      area: '只修改隔離鎖定的目標物件',
-      strength: '最小修正（優先保留原圖像素與構圖）'
-    },
-    recolorOutfit: {
-      targetObject: '角色主要服裝布料配色',
-      selectMethod: 'text',
-      inpaintMode: 'modify',
-      issue: '保持原服裝剪裁、皺摺與角色臉型髮型完全不變，僅調整服裝配色與材質光澤。',
-      area: '只修改服裝及飾品',
-      strength: '適度修正（兼顧一致與改善）'
-    }
-  };
-
-  const state = {
-    activeTab: 0,
-    defaults: {},
-    previews: { main: null, a: null, b: null },
-    customOld: null,
-    results: [],
-    activeResultIndex: -1,
-    revisionText: '',
-    history: [],
-    lastScrollAnchor: '',
-    lastScrollTime: 0
-  };
-
-  let toastTimer = null;
-  function notify(message, type = 'info') {
-    const statusEl = $('status');
-    const toastEl = $('toast');
-    if (statusEl) {
-      statusEl.textContent = message;
-      statusEl.style.color = type === 'warn' ? 'var(--warn)' : type === 'good' ? 'var(--good)' : 'var(--muted)';
-    }
-    if (toastEl) {
-      toastEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
-    }
-  }
-
-  function setInlineNote(message) {
-    const el = $('v2ImageStatus');
-    if (el) el.textContent = message;
-  }
-
-  function revokeBlobUrl(item) {
-    if (item && item.url) URL.revokeObjectURL(item.url);
-  }
-
-  function clearRevisionPreview() {
-    state.revisionText = '';
-    $('v2FixOutput').value = '';
-    $('v2CopyFix').disabled = true;
-    $('v2FixOpen').disabled = true;
-  }
-
-  function initOptionsAndDefaults() {
-    $('preserve').innerHTML = KEEP_OPTIONS.map((x, i) =>
-      `<label class="choice"><input data-group="keep" type="checkbox" value="${x}" ${i < 7 || i === 9 ? 'checked' : ''}>${x}</label>`
-    ).join('');
-
-    $('qaList').innerHTML = QA_OPTIONS.map((x, i) =>
-      `<div class="qa-item"><input type="checkbox" id="q${i}" data-group="qa" value="${x}"><label for="q${i}">${i + 1}. ${x}</label></div>`
-    ).join('');
-
-    FORM_FIELDS.forEach(id => { state.defaults[id] = $(id).value; });
-    CHECKBOX_IDS.forEach(id => { state.defaults[id] = $(id).checked; });
-    state.defaults.keep = getChecked('keep');
-    state.defaults.qa = [];
-  }
-
-  function val(id) {
-    return $(id) ? $(id).value : '';
-  }
-
-  function getChecked(group) {
-    return Array.from(document.querySelectorAll(`[data-group="${group}"]:checked`)).map(x => x.value);
-  }
-
-  function getUncheckedQA() {
-    return Array.from(document.querySelectorAll('[data-group="qa"]:not(:checked)')).map(x => x.value);
-  }
-
-  function buildCopySummaryTag(text) {
-    const charLen = text.length;
-    const isInspect = val('stage').startsWith('檢查版');
-    if (isInspect) {
-      return `已複製 ${charLen} 字指令（檢查分析模式）`;
-    }
-    const aspect = val('aspect');
-    const res = val('resolutionTier');
-    const fmt = val('outputFormat');
-    const extras = [aspect, res];
-    if (fmt === 'transparent_png') extras.push('透明去背');
-    else if (fmt === 'layered_svg') extras.push('可編輯 SVG');
-    if ($('nb3SplitLayers').checked) extras.push('圖層拆分');
-    return `已複製 ${charLen} 字指令（${extras.join('／')}）`;
-  }
-
-  function goToTab(index) {
-    state.activeTab = Math.min(5, Math.max(0, Number(index) || 0));
-    document.querySelectorAll('.step').forEach((el, idx) => {
-      el.classList.toggle('active', idx === state.activeTab);
-    });
-    document.querySelectorAll('.tab').forEach((btn, idx) => {
-      btn.setAttribute('aria-selected', String(idx === state.activeTab));
-    });
-    $('stepNum').textContent = `第 ${state.activeTab + 1} / 6 步`;
-    $('prev').disabled = state.activeTab === 0;
-    $('next').disabled = state.activeTab === 5;
-    const activeTabBtn = document.querySelector(`.tab[data-tab="${state.activeTab}"]`);
-    if (activeTabBtn) activeTabBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-
-  function resolveStyleLabel(selectId, customInputId) {
-    const selected = val(selectId);
-    if (selected === '自訂畫風') {
-      const customText = val(customInputId).trim();
-      return customText ? `自訂畫風（${customText}）` : '自訂畫風（請依下方融合補充說明）';
-    }
-    return selected;
-  }
-
-  function applyNoCharacterMode(isNoChar) {
-    $('noCharacterScene').checked = isNoChar;
-    $('characterLabel').textContent = isNoChar ? '場景與環境核心設定' : '角色身份與固定視覺設定';
-    document.querySelectorAll('[data-group="keep"]').forEach(cb => {
-      if (PERSON_KEEP_OPTIONS.includes(cb.value)) {
-        if (isNoChar) cb.checked = false;
-        cb.disabled = isNoChar;
-      } else if (SCENE_KEEP_OPTIONS.includes(cb.value) && isNoChar) {
-        cb.checked = true;
-      }
-    });
-  }
-
-  function syncPurposeLinks(purposeVal) {
-    const rule = PURPOSE_LINK_MAP[purposeVal];
-    if (!rule) return '';
-
-    const syncedLabels = [];
-    if (rule.batch && $('batch').value !== rule.batch) {
-      $('batch').value = rule.batch;
-      syncedLabels.push(`輸出內容：${rule.batch}`);
-    }
-    if (rule.composition && $('composition').value !== rule.composition) {
-      $('composition').value = rule.composition;
-      syncedLabels.push(`構圖：${rule.composition}`);
-    }
-    if (rule.angle && $('angle').value !== rule.angle) {
-      $('angle').value = rule.angle;
-    }
-    if (rule.aspect && $('aspect').value !== rule.aspect) {
-      $('aspect').value = rule.aspect;
-      syncedLabels.push(`比例：${rule.aspect}`);
-    }
-    if (rule.outputFormat && !val('stage').startsWith('檢查版') && $('outputFormat').value !== rule.outputFormat) {
-      $('outputFormat').value = rule.outputFormat;
-      syncedLabels.push('格式：可編輯 SVG');
-    }
-    if (typeof rule.noCharacter === 'boolean' && $('noCharacterScene').checked !== rule.noCharacter) {
-      applyNoCharacterMode(rule.noCharacter);
-      if (rule.noCharacter && val('character').includes('銀白色長髮')) {
-        $('character').value = '無人物，以場景建築、地貌與光影氛圍為主體';
-      } else if (!rule.noCharacter && val('character').startsWith('無人物')) {
-        $('character').value = state.defaults.character;
-      }
-    }
-    return syncedLabels.length ? `已依用途「${purposeVal}」自動同步（${syncedLabels.join('、')}）` : '';
-  }
-
-  function buildNaturalSummary() {
-    const mode = val('mode');
-    const purpose = val('purpose');
-    const goal = val('goal').trim() || '依指定規格創作高品質視覺作品';
-    const fm = val('fusionMode');
-    const styleA = resolveStyleLabel('styleA', 'customStyleA');
-    const styleB = resolveStyleLabel('styleB', 'customStyleB');
-    const isNoChar = $('noCharacterScene').checked;
-    const isInspect = val('stage').startsWith('檢查版');
-
-    if (isInspect) {
-      return `【核心執行摘要（檢查模式）】\n請先針對提供之圖片與「${purpose}」需求進行逐項視覺品質分析，列出問題與具體修正建議，暫不生成新圖。`;
-    }
-
-    let actionDesc = '';
-    if (mode === '新圖生成') {
-      actionDesc = `請以純文字描述創作一張「${purpose}」（比例 ${val('aspect')}），核心內容為：${goal}`;
-    } else if (mode === '主圖局部修改') {
-      actionDesc = `請以第 1 張上傳圖片作為基準主圖，針對「${purpose}」需求進行精準修改（比例 ${val('aspect')}）：${goal}`;
-    } else {
-      actionDesc = `請以第 1 張上傳圖片作為主體與構圖基準，創作為「${purpose}」（比例 ${val('aspect')}）：${goal}`;
-    }
-
-    let styleDesc = '';
-    if (fm === 'one') {
-      styleDesc = mode === '新圖生成'
-        ? `整體視覺採用「${styleA}」表現。`
-        : `參考第 2 張圖片的「${styleA}」畫風表現（負責${val('roleA')}），僅遷移畫風與筆觸，嚴格保留第 1 張主圖的主體身分與結構。`;
-    } else if (fm === 'two') {
-      const blendA = Number(val('blend')) || 65;
-      styleDesc = mode === '新圖生成'
-        ? `融合「${styleA}」（約 ${blendA}%，負責${val('roleA')}）與「${styleB}」（約 ${100 - blendA}%，負責${val('roleB')}）兩種畫風。`
-        : `結合第 2 張圖片的「${styleA}」（約 ${blendA}%，負責${val('roleA')}）與第 3 張圖片的「${styleB}」（約 ${100 - blendA}%，負責${val('roleB')}），僅遷移畫風特徵，不替換主圖主體外貌。`;
-    } else {
-      const blendA = Number(val('blend')) || 65;
-      styleDesc = `以純文字融合「${styleA}」（約 ${blendA}%，負責${val('roleA')}）與「${styleB}」（約 ${100 - blendA}%，負責${val('roleB')}）形成統一畫風。`;
-    }
-
-    const anchorDesc = isNoChar
-      ? `重點鎖定場景構圖、透視比例與「${val('background')}」氛圍。`
-      : `硬性鎖定角色設定（${val('character') || '依主圖特徵'}），保留「${getChecked('keep').join('、') || '核心辨識特徵'}」。`;
-
-    return `【Nano Banana 核心執行摘要】\n${actionDesc}\n${styleDesc}${anchorDesc}`;
-  }
-
-  function buildMainPrompt() {
-    const engine = val('targetEngine');
-    const isNB3 = engine === 'nb3';
-    const mode = val('mode');
-    const fm = val('fusionMode');
-    const isNewMode = mode === '新圖生成';
-    const isOneStyle = fm === 'one';
-    const isTextFusion = fm === 'text';
-    const isInspectStage = val('stage').startsWith('檢查版');
-    const isNoChar = $('noCharacterScene').checked;
-
-    const sections = [];
-    const headerTitle = isNB3 ? 'Nano Banana 3 高階美術與精準控制指令' : 'ChatGPT / 通用高階美術製作指令';
-    sections.push(`【${val('project') || '高階繪圖專案'}｜${headerTitle}】`);
-
-    if ($('includeSummary').checked) {
-      sections.push(`\n${buildNaturalSummary()}`);
-    }
-
-    sections.push(`\n一、任務與用途\n模式：${mode}。\n用途：${val('purpose')}。\n核心目標：${val('goal') || '依指定需求創作高品質圖片'}。`);
-
-    if (!isNewMode) {
-      let refDesc = '第一張圖片作為主圖，負責主體身分、姿勢與構圖。';
-      if (isTextFusion) {
-        refDesc += '不使用額外風格參考圖；僅依下述文字畫風進行融合。';
-      } else if (isOneStyle) {
-        refDesc += '第二張圖片作為風格 A 參考（只取畫風表現，不替換主圖主體外貌）。';
-      } else {
-        refDesc += '第二張圖片作為風格 A 參考；第三張圖片作為風格 B 參考（只取畫風表現，不替換主圖主體外貌）。';
-      }
-      sections.push(`\n二、主圖與參考圖片\n${refDesc}\n建議先依順序上傳參考圖片，再貼上本指令。若對話中未附上所述圖片，請先以文字設定為準，不要聲稱已看到不存在的圖片。`);
-    } else {
-      sections.push('\n二、主圖來源\n本任務以純文字設定生成全新圖片；若另外提供參考圖片，僅作為構圖或畫風靈感，不強制複製原圖物件。');
-    }
-
-    const activeKeep = getChecked('keep').filter(k => !isNoChar || !PERSON_KEEP_OPTIONS.includes(k));
-    const section3Title = isNoChar ? '三、場景結構與硬性保留' : '三、角色與畫面硬性保留';
-    const subjectLabel = isNoChar ? '場景核心設定' : '角色設定';
-    sections.push(`\n${section3Title}\n${subjectLabel}：${val('character') || '以主圖設定為準'}。\n必須保留：${activeKeep.join('、') || (isNoChar ? '畫面構圖、透視比例與主要地貌' : '主圖核心辨識特徵')}。\n允許修改：${val('changes') || '未明確指定的可調整內容'}。\n優先順序：${val('priority')}。`);
-
-    const styleALabel = resolveStyleLabel('styleA', 'customStyleA');
-    const styleBLabel = resolveStyleLabel('styleB', 'customStyleB');
-    let styleBlock = `\n四、風格與參考圖分工\n風格 A：${styleALabel}，負責${val('roleA')}。`;
-    if (!isOneStyle) {
-      const blendA = Number(val('blend')) || 65;
-      styleBlock += `\n風格 B：${styleBLabel}，負責${val('roleB')}。\n融合方向：A 約 ${blendA}%，B 約 ${100 - blendA}%。此比例為視覺傾向，不是精確運算權重。`;
-    }
-    styleBlock += `\n融合要求：${val('blendNote')}。`;
-    sections.push(styleBlock);
-
-    sections.push(`\n五、鏡頭與構圖\n構圖：${val('composition')}；視角：${val('angle')}。\n場景分層：${val('layers')}。`);
-
-    let colorTextBlock = `\n六、色彩、光影、材質與文字排版\n配色基調：${val('palette')}。`;
-    const hexP = val('hexPrimary').trim();
-    const hexA = val('hexAccent').trim();
-    if (hexP || hexA) {
-      const hexSpecs = [];
-      if (hexP) hexSpecs.push(`主色調精準指定為 ${hexP}`);
-      if (hexA) hexSpecs.push(`點綴色精準指定為 ${hexA}`);
-      colorTextBlock += `\n精準色碼控制（HEX）：${hexSpecs.join('；')}，請嚴格遵守色值不偏移。`;
-    }
-    const txtContent = val('textContent').trim();
-    const fontSpec = val('fontSpec').trim();
-    if (txtContent) {
-      colorTextBlock += `\n畫面文字與字體渲染：請在畫面中準確呈現文字「${txtContent}」${fontSpec ? `，字體與樣式指定為：${fontSpec}` : ''}，確保拼寫完全正確且自然融入透視與光影。`;
-    } else if (fontSpec) {
-      colorTextBlock += `\n字體風格設定：${fontSpec}。`;
-    }
-    colorTextBlock += `\n主光：${val('light')}；補光與輪廓光：${val('fill')}。\n材質：${val('material')}。\n特效：${val('effects')}。\n細節規範：${val('detail')}。`;
-    sections.push(colorTextBlock);
-
-    if (isInspectStage) {
-      sections.push(`\n七、輸出規格與製作階段\n畫面比例：${val('aspect')}；背景規劃：${val('background')}；目標內容：${val('batch')}。\n製作階段：${val('stage')}。\n技術評估重點：${val('tech')}。`);
-    } else {
-      const resTier = val('resolutionTier');
-      const outFmt = val('outputFormat');
-      const splitLayers = $('nb3SplitLayers').checked;
-      const adaptiveFx = $('nb3AdaptiveEffect').checked;
-
-      const fmtMap = {
-        raster: '標準高品質點陣圖（PNG / WebP）',
-        transparent_png: '透明背景去背素材（Alpha 通道獨立主體，邊緣乾淨無白邊）',
-        layered_svg: '圖層化可編輯 SVG 結構（包含可編輯文字元素與獨立向量／圖層群組）'
-      };
-
-      let outputBlock = `\n七、輸出規格與圖層結構\n畫面比例：${val('aspect')}；目標解析度檔位：${resTier}。\n背景設定：${val('background')}。\n輸出形式與格式：${val('batch')}｜${fmtMap[outFmt] || outFmt}。`;
-      if (splitLayers) {
-        outputBlock += `\n圖層拆分要求：請依「背景層、主體層、前景／文字層」進行清晰結構分離，方便後續獨立編輯與去背。`;
-      }
-      if (adaptiveFx) {
-        outputBlock += `\n自適應場景效果：開啟接觸陰影、環境反射倒影與曲面透視貼合，確保主體與文字自然融入場景光影。`;
-      }
-      outputBlock += `\n製作階段：${val('stage')}。\n技術需求：${val('tech')}。`;
-      sections.push(outputBlock);
-    }
-
-    sections.push(`\n八、禁止事項與品質驗收\n禁止：${val('forbid')}\n驗收標準：${QA_OPTIONS.join('；')}。\n${isInspectStage ? '【重要】目前為「檢查版」，請先逐項分析畫面問題並列出可執行修正建議，不要立即生成或修改圖片。' : '請直接依上述規格生成高品質圖片。'}`);
-
-    return sections.join('\n');
-  }
-
-  function updateAssetWarnings() {
-    const mode = val('mode');
-    const fm = val('fusionMode');
-    const hasMain = Boolean(state.previews.main);
-    const hasA = Boolean(state.previews.a);
-    const hasB = Boolean(state.previews.b);
-    const warnEl = $('assetWarning');
-    const tipEl = $('mainUploadedTip');
-
-    const showQuickModeTip = hasMain && (mode === '新圖生成' || (mode === '主圖＋多風格融合' && !hasA && !hasB));
-    tipEl.classList.toggle('hide', !showQuickModeTip);
-
-    const warnings = [];
-    if (mode !== '新圖生成' && !hasMain) {
-      warnings.push('目前模式需要「主圖」作為內容基準，建議上傳主圖以便後續對照。');
-    }
-    if (mode === '主圖局部修改' && fm !== 'one' && fm !== 'text') {
-      warnings.push('目前為「主圖局部修改」，建議將第 3 步融合設定改為「主圖＋一種風格」或「純文字風格融合」，避免模型要求多張風格圖。');
-    }
-    if (fm === 'text' && (hasA || hasB)) {
-      warnings.push('目前融合設定為「純文字風格融合」，指令將忽略風格圖 A/B。');
-    }
-    if (fm === 'one' && !hasA && mode !== '新圖生成') {
-      warnings.push('已選「主圖＋一種風格」，上傳時請將風格圖 A 放在主圖之後。');
-    }
-    if (fm === 'two' && (!hasA || !hasB) && mode !== '新圖生成') {
-      warnings.push('已選「主圖＋兩種風格」，請依序上傳：1.主圖 → 2.風格 A → 3.風格 B。');
-    }
-
-    if (warnings.length) {
-      warnEl.textContent = '⚠️ 提醒：' + warnings.join(' ');
-      warnEl.classList.remove('hide');
-    } else {
-      warnEl.classList.add('hide');
-    }
-  }
-
-  function syncHexPickerFromInput(textInputId, pickerId) {
-    const match = val(textInputId).trim().match(/^#([0-9A-Fa-f]{6})\b/);
-    if (match) {
-      $(pickerId).value = `#${match[1].toLowerCase()}`;
-    }
-  }
-
-  function scrollPromptToAnchor(anchorText) {
-    const area = $('output');
-    if (!area || !anchorText) return;
-    const now = Date.now();
-    if (state.lastScrollAnchor === anchorText && (now - state.lastScrollTime) < SCROLL_COOLDOWN_MS) {
-      return;
-    }
-    const text = area.value;
-    const idx = text.indexOf(anchorText);
-    if (idx < 0) return;
-
-    state.lastScrollAnchor = anchorText;
-    state.lastScrollTime = now;
-
-    const linesBefore = text.slice(0, idx).split('\n').length - 1;
-    const totalLines = Math.max(1, text.split('\n').length);
-    const ratio = linesBefore / totalLines;
-    const targetScroll = Math.max(0, ratio * area.scrollHeight - 40);
-    area.scrollTo({ top: targetScroll, behavior: 'smooth' });
-  }
-
-  function syncUI(changedFieldId = null) {
-    if (changedFieldId === 'noCharacterScene' || changedFieldId === null) {
-      applyNoCharacterMode($('noCharacterScene').checked);
-    }
-
-    const promptText = buildMainPrompt();
-    $('output').value = promptText;
-    $('charCount').textContent = `${promptText.length} 字`;
-
-    const blendVal = Number(val('blend')) || 65;
-    $('blendOutput').textContent = `${blendVal}% / ${100 - blendVal}%`;
-
-    const isOneStyle = val('fusionMode') === 'one';
-    $('styleBField').classList.toggle('hide', isOneStyle);
-    $('roleBField').classList.toggle('hide', isOneStyle);
-    $('blendField').classList.toggle('hide', isOneStyle);
-    $('blend').disabled = isOneStyle;
-
-    const isCustomA = val('styleA') === '自訂畫風';
-    const isCustomB = !isOneStyle && val('styleB') === '自訂畫風';
-    $('customStyleAWrap').classList.toggle('hide', !isCustomA);
-    $('customStyleBWrap').classList.toggle('hide', !isCustomB);
-
-    const missingCustomText = (isCustomA && !val('customStyleA').trim()) || (isCustomB && !val('customStyleB').trim());
-    $('customStyleWarn').classList.toggle('hide', !missingCustomText);
-
-    syncHexPickerFromInput('hexPrimary', 'hexPrimaryPicker');
-    syncHexPickerFromInput('hexAccent', 'hexAccentPicker');
-
-    const currentAspect = val('aspect');
-    document.querySelectorAll('[data-quick-aspect]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.quickAspect === currentAspect);
-    });
-
-    const isInspectStage = val('stage').startsWith('檢查版');
-    $('inspectNotice').classList.toggle('hide', !isInspectStage);
-    $('resolutionTier').disabled = isInspectStage;
-    $('outputFormat').disabled = isInspectStage;
-    $('nb3SplitLayers').disabled = isInspectStage;
-    $('nb3AdaptiveEffect').disabled = isInspectStage;
-
-    const resTier = val('resolutionTier');
-    const outFmt = val('outputFormat');
-    const costHint = $('nb3CostHint');
-    if (isInspectStage) {
-      costHint.textContent = '🔍 檢查版已鎖定出圖規格，切換回第一版／第二版／最終版後即可調整解析度與圖層輸出。';
-    } else if (resTier === '8K' || resTier === '4K') {
-      costHint.textContent = `⚡ 已選擇 ${resTier} 超高解析度升頻檔位：建議在構圖與色碼確認後於最終版使用，可獲得最細膩紋理。`;
-    } else if (outFmt === 'layered_svg') {
-      costHint.textContent = '📐 已選擇圖層化可編輯 SVG：最適合海報標題、Logo 排版與需要後續修改文字／圖層的設計流程。';
-    } else {
-      costHint.textContent = '💡 提示：2K 為原生推薦畫質；4K／8K 與圖層拆分適合最終定稿階段使用。';
-    }
-
-    const qaCount = getChecked('qa').length;
-    $('qaCounter').textContent = `${qaCount} / ${QA_OPTIONS.length}`;
-    $('qaProgress').style.width = `${(qaCount / QA_OPTIONS.length) * 100}%`;
-    const miniQaEl = $('v2QaMiniCount');
-    if (miniQaEl) miniQaEl.textContent = `${qaCount}/${QA_OPTIONS.length}`;
-
-    updateAssetWarnings();
-    syncCompareView();
-
-    if (changedFieldId && FIELD_SECTION_ANCHORS[changedFieldId]) {
-      scrollPromptToAnchor(FIELD_SECTION_ANCHORS[changedFieldId]);
-    }
-  }
-
-  function applyScenePreset(presetKey) {
-    const preset = SCENE_PRESETS[presetKey];
-    if (!preset) return;
-
-    applyNoCharacterMode(Boolean(preset.noCharacter));
-
-    if (preset.fields) {
-      Object.entries(preset.fields).forEach(([id, value]) => {
-        const el = $(id);
-        if (!el) return;
-        if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === value)) return;
-        el.value = value;
-      });
-    }
-
-    if (preset.checkboxes) {
-      Object.entries(preset.checkboxes).forEach(([id, checked]) => {
-        if ($(id)) $(id).checked = checked;
-      });
-    }
-
-    syncUI('purpose');
-    notify(`已套用「${preset.label}」場景預設`, 'good');
-  }
-
-  function setPreview(key, file) {
-    if (!file || !file.type.startsWith('image/')) {
-      notify('請選擇有效的圖片檔案', 'warn');
-      return;
-    }
-    if (file.size > LARGE_FILE_BYTES) {
-      notify(`檔案較大（${(file.size / (1024 * 1024)).toFixed(1)} MB），本機預覽可能較慢`, 'warn');
-    }
-    revokeBlobUrl(state.previews[key]);
-    const url = URL.createObjectURL(file);
-    state.previews[key] = { url, name: file.name };
-
-    const img = document.createElement('img');
-    img.src = url;
-    img.alt = `${key} 預覽圖片`;
-    $(`preview-${key}`).replaceChildren(img);
-
-    if (key === 'main' && state.customOld && state.customOld.ownsUrl === false) {
-      notify('已載入新主圖（目前第 6 步仍使用「成果基準」作為對照原圖，可隨時清除切換）', 'good');
-    } else {
-      notify(`已載入${key === 'main' ? '主圖' : `風格圖 ${key.toUpperCase()}`}本機預覽`, 'good');
-    }
-    syncUI();
-  }
-
-  function removePreview(key, silent = false) {
-    revokeBlobUrl(state.previews[key]);
-    state.previews[key] = null;
-    $(`file-${key}`).value = '';
-    $(`preview-${key}`).innerHTML = `<span>未選擇${key === 'main' ? '主圖' : `風格圖 ${key.toUpperCase()}`}</span>`;
-    if (!silent) notify('已清除圖片預覽');
-    syncUI();
-  }
-
-  function getEffectiveOldImage() {
-    if (state.customOld && state.customOld.url) {
-      return { url: state.customOld.url, sourceLabel: `自訂對照原圖（${state.customOld.name}）` };
-    }
-    if (state.previews.main && state.previews.main.url) {
-      return { url: state.previews.main.url, sourceLabel: `第 1 頁主圖（${state.previews.main.name}）` };
-    }
-    return { url: null, sourceLabel: '第 1 頁主圖（尚未上傳）' };
-  }
-
-  function setImgSlot(imgId, emptyId, url) {
-    const imgEl = $(imgId);
-    const emptyEl = $(emptyId);
-    if (url) {
-      imgEl.src = url;
-      imgEl.hidden = false;
-      emptyEl.hidden = true;
-    } else {
-      imgEl.hidden = true;
-      imgEl.removeAttribute('src');
-      emptyEl.hidden = false;
-    }
-  }
-
-  function syncCompareView() {
-    const oldInfo = getEffectiveOldImage();
-    const activeResult = state.activeResultIndex >= 0 ? state.results[state.activeResultIndex] : null;
-    const freshUrl = activeResult ? activeResult.url : null;
-    const hasBoth = Boolean(oldInfo.url && freshUrl);
-
-    $('v2OldSourceHint').textContent = `目前對照來源：${oldInfo.sourceLabel}`;
-    $('v2ClearCustomOld').hidden = !state.customOld;
-    $('v2PromoteToOldBtn').disabled = !activeResult;
-
-    setImgSlot('v2OldImg', 'v2OldEmpty', oldInfo.url);
-    setImgSlot('v2NewImg', 'v2NewEmpty', freshUrl);
-
-    const modeSelect = $('v2CompareMode');
-    const hintEl = $('v2CompareHint');
-    const sliderOption = modeSelect.querySelector('option[value="slider"]');
-    if (sliderOption) sliderOption.disabled = !hasBoth;
-
-    if (!hasBoth && modeSelect.value === 'slider') {
-      modeSelect.value = 'side';
-      hintEl.textContent = '⚠️ 滑動分割比較需要同時具備「原圖」與「生成成果圖」，已自動切換為並排檢視。';
-      hintEl.classList.remove('hide');
-    } else if (!hasBoth && (oldInfo.url || freshUrl)) {
-      hintEl.textContent = !oldInfo.url
-        ? '提示：尚無原圖，請於第 1 頁上傳主圖或在此指定對照原圖以啟用滑動比較。'
-        : '提示：已載入原圖，匯入生成成果圖後即可啟用滑動比較。';
-      hintEl.classList.remove('hide');
-    } else {
-      hintEl.classList.add('hide');
-    }
-
-    const showSlider = hasBoth && modeSelect.value === 'slider';
-    $('v2SideCompare').classList.toggle('hide', showSlider);
-    $('v2SliderCompare').classList.toggle('hide', !showSlider);
-
-    if (hasBoth) {
-      $('v2SliderOld').src = oldInfo.url;
-      $('v2SliderNew').src = freshUrl;
-    } else {
-      $('v2SliderOld').removeAttribute('src');
-      $('v2SliderNew').removeAttribute('src');
-    }
-
-    setInlineNote(
-      activeResult
-        ? `目前成果：${activeResult.name} ｜ ${activeResult.width || '?'} × ${activeResult.height || '?'} 像素 ｜ 圖片僅在本機預覽。`
-        : '尚未載入成果圖片；請先下載生成圖片再匯入。'
-    );
-  }
-
-  function promoteActiveResultToOld() {
-    const activeResult = state.activeResultIndex >= 0 ? state.results[state.activeResultIndex] : null;
-    if (!activeResult) {
-      notify('請先選取一張成果圖', 'warn');
-      return;
-    }
-    if (state.customOld && state.customOld.ownsUrl !== false) {
-      revokeBlobUrl(state.customOld);
-    }
-    state.customOld = {
-      url: activeResult.url,
-      name: `成果基準：${activeResult.name}`,
-      ownsUrl: false
-    };
-    $('v2OriginalFiles').value = '';
-    syncCompareView();
-    notify(`已將「${activeResult.name}」設為下一輪對照原圖（建議開新對話並上傳此圖防跑偏）`, 'good');
-  }
-
-  function renderGallery() {
-    const root = $('v2Gallery');
-    root.replaceChildren();
-
-    if (!state.results.length) {
-      const span = document.createElement('span');
-      span.className = 'mini';
-      span.textContent = '尚未匯入成果圖片';
-      root.append(span);
-    } else {
-      state.results.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'result-tile' + (idx === state.activeResultIndex ? ' active' : '');
-        btn.setAttribute('aria-pressed', String(idx === state.activeResultIndex));
-        btn.title = `點擊切換對照：${item.name}（雙擊移除此張）`;
-
-        const img = document.createElement('img');
-        img.src = item.url;
-        img.alt = `生成成果縮圖 ${idx + 1}`;
-
-        const name = document.createElement('span');
-        name.textContent = `${idx + 1}. ${item.name}`;
-
-        btn.append(img, name);
-        btn.addEventListener('click', () => {
-          state.activeResultIndex = idx;
-          renderGallery();
-        });
-        btn.addEventListener('dblclick', () => removeSingleResult(idx));
-        root.append(btn);
-      });
-    }
-    syncCompareView();
-  }
-
-  function removeSingleResult(index) {
-    const target = state.results[index];
-    if (!target) return;
-    const wasPromoted = Boolean(state.customOld && state.customOld.url === target.url);
-    if (wasPromoted) {
-      state.customOld = null;
-    }
-    revokeBlobUrl(target);
-    state.results.splice(index, 1);
-    if (!state.results.length) {
-      state.activeResultIndex = -1;
-    } else if (state.activeResultIndex >= state.results.length) {
-      state.activeResultIndex = state.results.length - 1;
-    }
-    renderGallery();
-    notify(
-      wasPromoted
-        ? `已移除成果圖「${target.name}」，對照基準已退回第 1 頁主圖`
-        : `已移除成果圖：${target.name}`
-    );
-  }
-
-  function clearAllResults(silent = false) {
-    const hadPromoted = Boolean(state.customOld && state.customOld.ownsUrl === false);
-    if (hadPromoted) {
-      state.customOld = null;
-    }
-    state.results.forEach(revokeBlobUrl);
-    state.results = [];
-    state.activeResultIndex = -1;
-    $('v2ResultFiles').value = '';
-    renderGallery();
-    if (!silent) {
-      notify(
-        hadPromoted
-          ? '已清空成果圖預覽，對照基準已退回第 1 頁主圖'
-          : '已清空所有成果圖預覽並釋放記憶體'
-      );
-    }
-  }
-
-  function readImageDimensions(file) {
-    return new Promise(resolve => {
-      const tempUrl = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        const dims = { width: img.naturalWidth, height: img.naturalHeight };
-        URL.revokeObjectURL(tempUrl);
-        resolve(dims);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(tempUrl);
-        resolve({ width: 0, height: 0 });
-      };
-      img.src = tempUrl;
-    });
-  }
-
-  function buildRevisionPrompt() {
-    const issue = val('v2Issue').trim();
-    const targetObj = val('nb3TargetObject').trim();
-    const selectMethod = val('nb3SelectMethod');
-    const inpaintMode = val('nb3InpaintMode');
-    const keepList = getChecked('keep').filter(k => !$('noCharacterScene').checked || !PERSON_KEEP_OPTIONS.includes(k));
-    const project = val('project').trim() || '繪圖專案';
-    const strength = val('v2Strength');
-    const region = val('v2Area');
-
-    const methodMap = {
-      text: '透過純文字語意精準隔離目標物件',
-      click: '依據畫面點擊選取（Click Selection）鎖定目標物件輪廓',
-      brush: '依據局部塗畫遮罩（Brush Mask）範圍進行隔離編輯'
-    };
-
-    const actionMap = {
-      modify: '僅調整該隔離物件的外觀屬性（色彩、材質、細節），維持周圍環境不變',
-      replace: '將該隔離物件替換為指定新物件，並自動匹配原本的光源方向、接觸陰影與透視比例',
-      remove: '完全移除該隔離物件，並自動推論與無縫重建後方被遮擋的背景紋理與光影結構'
-    };
-
-    const isolationBlock = targetObj
-      ? `\n一、物件隔離與遮罩鎖定（Object Isolation）\n目標物件／區域：「${targetObj}」。\n選取方式：${methodMap[selectMethod] || selectMethod}。\n編輯動作：${actionMap[inpaintMode] || inpaintMode}。`
-      : `\n一、局部編輯範圍鎖定\n編輯動作：${actionMap[inpaintMode] || inpaintMode}。`;
-
-    return [
-      `【${project}｜Nano Banana 3 物件隔離與精準修正指令】`,
-      `請以目前對話中最近生成的圖片作為「待修改基準圖」。若在新的對話使用，請先上傳待修改基準圖；必要時再附上最初主圖作為外貌對照。`,
-      isolationBlock,
-      `\n二、具體修正要求\n${issue || '依上述物件隔離與移除／替換規則執行精準編輯。'}`,
-      `\n三、修改範圍與幅度\n範圍：${region}。\n幅度：${strength}。`,
-      `\n四、非目標區域與硬性保留\n核心基準設定：${val('character') || '沿用目前設定'}。\n硬性保留：${keepList.join('、') || '所有未指定修改的原有內容'}。\n${$('v2KeepPassed').checked ? '嚴格鎖定非目標區域像素：未選取的五官、姿勢、服裝、背景與光影完全保持原狀，嚴禁全面重繪。' : '在符合本次修正目標的前提下，可微調受影響的相鄰過渡區域。'}`,
-      `\n五、品質檢核\n確保修改邊緣無接縫殘影、無多餘手指或畸變，保持線條、色彩與光影一致。請直接生成修正後的圖片。`
-    ].join('\n');
-  }
-
-  function generateRevision() {
-    const issue = val('v2Issue').trim();
-    const targetObj = val('nb3TargetObject').trim();
-    if (!issue && !targetObj) {
-      $('nb3TargetObject').focus();
-      setInlineNote('請先輸入要隔離鎖定的目標物件，或具體修改描述。');
-      notify('請輸入目標物件或修改描述', 'warn');
-      return false;
-    }
-    state.revisionText = buildRevisionPrompt();
-    $('v2FixOutput').value = state.revisionText;
-    $('v2CopyFix').disabled = false;
-    $('v2FixOpen').disabled = false;
-    setInlineNote('NB3 物件隔離修正指令已產生，可複製到原對話繼續精修。');
-    notify('局部修正指令已產生', 'good');
-    return true;
-  }
-
-  function applyUncheckedQAAsRevision(switchToTab5 = false) {
-    const unchecked = getUncheckedQA();
-    if (!unchecked.length) {
-      notify('10 項驗收標準皆已勾選，目前無需轉換為修正指令', 'good');
-      return;
-    }
-    $('v2Issue').value = '請針對以下未達標驗收項目進行精準修正：\n' +
-      unchecked.map((item, idx) => `${idx + 1}. 改善「${item}」`).join('\n');
-    $('v2Area').value = '只修改隔離鎖定的目標物件';
-    $('v2Strength').value = '適度修正（兼顧一致與改善）';
-    generateRevision();
-    if (switchToTab5) {
-      goToTab(5);
-      $('sec-object-fix').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    const targetInput = $('nb3TargetObject');
-    if (targetInput && !targetInput.value.trim()) {
-      targetInput.focus();
-      notify(`已將 ${unchecked.length} 項驗收項目轉為修正指令（可於上方補充具體物件名稱）`, 'good');
-    } else {
-      notify(`已將 ${unchecked.length} 項未勾選驗收標準轉為局部修正指令`, 'good');
-    }
-  }
-
-  async function copyToClipboard(text, fallbackTextareaId = 'output', customSuccessMsg = null) {
-    if (!text || !text.trim()) {
-      notify('目前沒有可複製的指令內容', 'warn');
-      return false;
-    }
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.cssText = 'position:fixed;top:0;left:0;opacity:0;z-index:-1';
-        document.body.appendChild(temp);
-        temp.focus();
-        temp.select();
-        const ok = document.execCommand('copy');
-        temp.remove();
-        if (!ok) throw new Error('execCommand failed');
-      }
-      notify(customSuccessMsg || `已複製 ${text.length} 字指令到剪貼簿`, 'good');
-      return true;
-    } catch (_) {
-      const targetArea = $(fallbackTextareaId);
-      if (targetArea) {
-        targetArea.focus();
-        targetArea.select();
-      }
-      notify('瀏覽器限制自動複製，已全選文字，請按 Ctrl+C / ⌘+C 複製', 'warn');
-      return false;
-    }
-  }
-
-  async function copyAndLaunchUrl(text, url, platformName, fallbackTextareaId = 'output', customSuccessMsg = null) {
-    const copied = await copyToClipboard(text, fallbackTextareaId, customSuccessMsg);
-    const win = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!win) {
-      setInlineNote(`瀏覽器阻擋彈出新分頁；請手動開啟 ${platformName} 並貼上指令。`);
-      notify(`彈出視窗被阻擋，請手動開啟 ${platformName}`, 'warn');
-    } else {
-      setInlineNote(
-        copied
-          ? `${customSuccessMsg || '指令已複製'}並開啟 ${platformName}。請貼上指令送出即可生成圖片。`
-          : `已開啟 ${platformName}；請手動複製指令後貼上。`
-      );
-    }
-  }
-
-  function createSnapshot() {
-    return {
-      app: 'Nano Banana 3 & 高階繪圖指令工作室（純文字預設版）',
-      version: '3.6-text',
-      savedAt: new Date().toISOString(),
-      fields: Object.fromEntries(FORM_FIELDS.map(id => [id, val(id)])),
-      checkboxes: Object.fromEntries(CHECKBOX_IDS.map(id => [id, $(id).checked])),
-      keep: getChecked('keep'),
-      qa: getChecked('qa'),
-      revision: {
-        targetObject: val('nb3TargetObject'),
-        selectMethod: val('nb3SelectMethod'),
-        inpaintMode: val('nb3InpaintMode'),
-        issue: val('v2Issue'),
-        area: val('v2Area'),
-        strength: val('v2Strength'),
-        keepPassed: $('v2KeepPassed').checked
-      }
-    };
-  }
-
-  function applySnapshot(snapshot, targetTab = null, clearFixOut = false) {
-    if (!snapshot || typeof snapshot !== 'object' || !snapshot.fields || typeof snapshot.fields !== 'object') {
-      throw new Error('設定檔格式不正確');
-    }
-
-    FORM_FIELDS.forEach(id => {
-      if (!Object.prototype.hasOwnProperty.call(snapshot.fields, id)) return;
-      const rawItem = snapshot.fields[id];
-      if (rawItem === null || typeof rawItem === 'object') return;
-      const rawVal = String(rawItem);
-      const el = $(id);
-      if (!el) return;
-      if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === rawVal)) return;
-      if (id === 'blend') {
-        el.value = String(Math.max(10, Math.min(90, Number(rawVal) || 65)));
-      } else {
-        el.value = rawVal;
-      }
-    });
-
-    if (snapshot.checkboxes && typeof snapshot.checkboxes === 'object') {
-      CHECKBOX_IDS.forEach(id => {
-        if (typeof snapshot.checkboxes[id] === 'boolean' && $(id)) {
-          $(id).checked = snapshot.checkboxes[id];
-        }
-      });
-    }
-
-    ['keep', 'qa'].forEach(group => {
-      if (Array.isArray(snapshot[group])) {
-        document.querySelectorAll(`[data-group="${group}"]`).forEach(cb => {
-          cb.checked = snapshot[group].includes(cb.value);
-        });
-      }
-    });
-
-    if (snapshot.revision && typeof snapshot.revision === 'object') {
-      if (typeof snapshot.revision.targetObject === 'string') $('nb3TargetObject').value = snapshot.revision.targetObject;
-      if (typeof snapshot.revision.selectMethod === 'string') $('nb3SelectMethod').value = snapshot.revision.selectMethod;
-      if (typeof snapshot.revision.inpaintMode === 'string') $('nb3InpaintMode').value = snapshot.revision.inpaintMode;
-      if (typeof snapshot.revision.issue === 'string') $('v2Issue').value = snapshot.revision.issue;
-      if (typeof snapshot.revision.area === 'string') $('v2Area').value = snapshot.revision.area;
-      if (typeof snapshot.revision.strength === 'string') $('v2Strength').value = snapshot.revision.strength;
-      if (typeof snapshot.revision.keepPassed === 'boolean') $('v2KeepPassed').checked = snapshot.revision.keepPassed;
-    }
-
-    if (clearFixOut) clearRevisionPreview();
-    if (typeof targetTab === 'number') goToTab(targetTab);
-    syncUI();
-  }
-
-  function getSafeFilename() {
-    return (val('project') || '高階繪圖專案').replace(/[\\/:*?"<>|]/g, '_').slice(0, 50);
-  }
-
-  function downloadFile(filename, content, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2500);
-    notify(`已下載 ${filename}`, 'good');
-  }
-
-  function persistHistory() {
-    try {
-      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function loadStoredHistory() {
-    try {
-      let raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
-      if (!raw) {
-        for (const legacyKey of STORAGE_KEYS.LEGACY_HISTORY) {
-          raw = localStorage.getItem(legacyKey);
-          if (raw) break;
-        }
-      }
-      const parsed = JSON.parse(raw || '[]');
-      if (Array.isArray(parsed)) {
-        state.history = parsed
-          .slice(0, HISTORY_LIMIT)
-          .filter(x => x && typeof x === 'object' && typeof x.prompt === 'string');
-      }
-    } catch (_) {
-      state.history = [];
-    }
-  }
-
-  function saveHistoryRecord(kind) {
-    const promptText = kind === '修正指令' ? val('v2FixOutput') : val('output');
-    if (!promptText.trim()) {
-      notify('尚未產生可儲存的指令內容', 'warn');
-      return;
-    }
-    const snap = createSnapshot();
-    const baseProj = val('project').trim() || '未命名專案';
-    const sameKindCount = state.history.filter(x => x.kind === kind && (x.name || '').startsWith(baseProj)).length;
-    const autoTitle = `${baseProj}・${kind} #${sameKindCount + 1}`;
-    const label = val('v2VersionName').trim() || autoTitle;
-
-    state.history.unshift({
-      id: `${Date.now()}-${Math.floor(Math.random() * 100000)}`,
-      name: label,
-      kind,
-      purpose: snap.fields?.purpose || '',
-      resolution: snap.fields?.resolutionTier || '',
-      prompt: promptText,
-      when: new Date().toISOString(),
-      snapshot: snap
-    });
-    state.history = state.history.slice(0, HISTORY_LIMIT);
-
-    const saved = persistHistory();
-    renderHistory();
-    notify(
-      saved ? `已保存「${label}」至本機瀏覽器` : '本機儲存受限，已暫存於目前分頁（建議匯出 JSON 備份）',
-      saved ? 'good' : 'warn'
-    );
-  }
-
-  function renderHistory() {
-    const root = $('v2HistoryList');
-    const previewWrap = $('v2HistoryPreviewWrap');
-    const previewArea = $('v2HistoryPreview');
-    const countPill = $('v2HistoryCountPill');
-    if (countPill) countPill.textContent = String(state.history.length);
-
-    const keyword = val('v2HistorySearch').trim().toLowerCase();
-    const kindFilter = val('v2HistoryFilter');
-    root.replaceChildren();
-
-    const filtered = state.history.filter(item => {
-      const matchKind = kindFilter === 'all' || item.kind === kindFilter;
-      const matchText = !keyword ||
-        (item.name || '').toLowerCase().includes(keyword) ||
-        (item.prompt || '').toLowerCase().includes(keyword);
-      return matchKind && matchText;
-    });
-
-    if (!filtered.length) {
-      if (!state.history.length) {
-        previewWrap.hidden = true;
-        previewArea.value = '';
-      }
-      const empty = document.createElement('span');
-      empty.className = 'mini';
-      empty.textContent = state.history.length ? '沒有符合篩選條件的歷史版本' : '尚無保存的指令版本';
-      root.append(empty);
-      return;
-    }
-
-    filtered.forEach((item, index) => {
-      const row = document.createElement('div');
-      row.className = 'history-entry';
-
-      const head = document.createElement('div');
-      head.className = 'history-entry-head';
-
-      const title = document.createElement('div');
-      title.className = 'history-entry-title';
-      title.textContent = `${index + 1}. ${item.name}`;
-
-      const date = document.createElement('span');
-      date.className = 'history-entry-date';
-      date.textContent = (item.when || '').replace('T', ' ').slice(0, 16);
-
-      head.append(title, date);
-      row.append(head);
-
-      const metaParts = [item.kind];
-      if (item.purpose) metaParts.push(item.purpose);
-      if (item.resolution) metaParts.push(item.resolution);
-      metaParts.push(`${item.prompt.length} 字`);
-
-      const meta = document.createElement('div');
-      meta.className = 'mini';
-      meta.textContent = metaParts.join(' · ');
-      row.append(meta);
-
-      const actions = document.createElement('div');
-      actions.className = 'small-actions';
-
-      const addBtn = (label, handler, extraClass = '') => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'tinybtn ' + extraClass;
-        b.textContent = label;
-        b.addEventListener('click', handler);
-        actions.append(b);
-      };
-
-      addBtn('複製', () => copyToClipboard(item.prompt, 'v2HistoryPreview', `已複製歷史版本「${item.name}」（${item.prompt.length} 字）`));
-      addBtn('檢視', () => {
-        previewWrap.hidden = false;
-        previewArea.value = item.prompt;
-        previewWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-      addBtn('還原設定', () => {
-        if (!item.snapshot) {
-          notify('此筆舊版本未包含欄位快照', 'warn');
-          return;
-        }
-        applySnapshot(item.snapshot, 0, true);
-        notify('已還原此版本的文字設定，並清空舊修正指令預覽（圖片需重新選取）', 'good');
-      });
-      addBtn('刪除', () => {
-        if (!previewWrap.hidden && previewArea.value === item.prompt) {
-          previewWrap.hidden = true;
-          previewArea.value = '';
-        }
-        state.history = state.history.filter(x => x.id !== item.id);
-        persistHistory();
-        renderHistory();
-        notify('已刪除該筆歷史版本');
-      }, 'danger');
-
-      row.append(actions);
-      root.append(row);
-    });
-  }
-
-  function resetAllState() {
-    if (!confirm('確定要重設所有欄位、參考圖、成果比對與局部修正內容嗎？（已保存的歷史版本不會刪除）')) return;
-
-    FORM_FIELDS.forEach(id => { $(id).value = state.defaults[id]; });
-    CHECKBOX_IDS.forEach(id => { $(id).checked = state.defaults[id]; });
-    document.querySelectorAll('[data-group="keep"]').forEach(cb => {
-      cb.disabled = false;
-      cb.checked = state.defaults.keep.includes(cb.value);
-    });
-    document.querySelectorAll('[data-group="qa"]').forEach(cb => {
-      cb.checked = false;
-    });
-
-    ['main', 'a', 'b'].forEach(key => removePreview(key, true));
-
-    if (state.customOld) {
-      if (state.customOld.ownsUrl !== false) revokeBlobUrl(state.customOld);
-      state.customOld = null;
-    }
-    $('v2OriginalFiles').value = '';
-    clearAllResults(true);
-
-    $('v2CompareMode').value = 'side';
-    $('v2CompareRange').value = '50';
-    $('v2CompareBoard').style.setProperty('--cut', '50%');
-
-    $('nb3TargetObject').value = '';
-    $('nb3SelectMethod').selectedIndex = 0;
-    $('nb3InpaintMode').selectedIndex = 0;
-    $('v2Issue').value = '';
-    $('v2Area').selectedIndex = 0;
-    $('v2Strength').selectedIndex = 0;
-    clearRevisionPreview();
-
-    $('v2VersionName').value = '';
-    $('v2HistorySearch').value = '';
-    $('v2HistoryFilter').value = 'all';
-    $('v2HistoryPreviewWrap').hidden = true;
-    $('v2HistoryPreview').value = '';
-    renderHistory();
-
-    goToTab(0);
-    syncUI();
-    notify('已完整重設為「全新圖片」與「3:4 直式」預設狀態', 'good');
-  }
-
-  function bindEvents() {
-    FORM_FIELDS.forEach(id => {
-      if (id === 'purpose') return;
-      $(id).addEventListener('input', () => syncUI(id));
-      $(id).addEventListener('change', () => syncUI(id));
-    });
-
-    $('purpose').addEventListener('change', e => {
-      const linkMsg = syncPurposeLinks(e.target.value);
-      syncUI('purpose');
-      if (linkMsg) notify(linkMsg, 'good');
-    });
-
-    CHECKBOX_IDS.forEach(id => {
-      $(id).addEventListener('change', () => syncUI(id));
-    });
-
-    $('quickSwitchEditModeBtn').addEventListener('click', () => {
-      $('mode').value = '主圖局部修改';
-      $('fusionMode').value = 'text';
-      if ($('noCharacterScene').checked) {
-        applyNoCharacterMode(false);
-        if (val('character').startsWith('無人物')) {
-          $('character').value = state.defaults.character;
-        }
-      }
-      syncUI('mode');
-      notify('已切換為「主圖局部修改」模式', 'good');
-    });
-    $('quickSwitchOneStyleBtn').addEventListener('click', () => {
-      $('mode').value = '主圖＋多風格融合';
-      $('fusionMode').value = 'one';
-      if ($('noCharacterScene').checked) {
-        applyNoCharacterMode(false);
-        if (val('character').startsWith('無人物')) {
-          $('character').value = state.defaults.character;
-        }
-      }
-      syncUI('fusionMode');
-      notify('已切換為「主圖＋一種風格」融合模式', 'good');
-    });
-
-    document.querySelectorAll('[data-scene-preset]').forEach(btn => {
-      btn.addEventListener('click', () => applyScenePreset(btn.dataset.scenePreset));
-    });
-    document.querySelectorAll('[data-quick-aspect]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $('aspect').value = btn.dataset.quickAspect;
-        syncUI('aspect');
-        notify(`已將畫面比例切換為 ${btn.dataset.quickAspect}`, 'good');
-      });
-    });
-
-    document.querySelectorAll('[data-jump-target]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = $(btn.dataset.jumpTarget);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-    $('v2BackToSetupBtn').addEventListener('click', () => {
-      goToTab(1);
-      notify('已返回「角色與保留」設定分頁');
-    });
-
-    $('hexPrimaryPicker').addEventListener('input', e => {
-      const hex = e.target.value.toUpperCase();
-      const current = val('hexPrimary').trim();
-      const notePart = current.replace(/^#[0-9A-Fa-f]{3,8}\s*/, '');
-      $('hexPrimary').value = notePart ? `${hex} ${notePart}` : hex;
-      syncUI('hexPrimary');
-    });
-    $('hexAccentPicker').addEventListener('input', e => {
-      const hex = e.target.value.toUpperCase();
-      const current = val('hexAccent').trim();
-      const notePart = current.replace(/^#[0-9A-Fa-f]{3,8}\s*/, '');
-      $('hexAccent').value = notePart ? `${hex} ${notePart}` : hex;
-      syncUI('hexAccent');
-    });
-
-    $('background').addEventListener('change', e => {
-      if (!val('stage').startsWith('檢查版') && e.target.value.includes('透明背景') && val('outputFormat') === 'raster') {
-        $('outputFormat').value = 'transparent_png';
-        syncUI('outputFormat');
-      }
-    });
-
-    $('quickDraftBtn').addEventListener('click', () => {
-      $('stage').value = '第一版：只確認造型與構圖';
-      $('resolutionTier').value = '1K';
-      $('detail').value = '簡潔線條，易於拆圖';
-      syncUI('stage');
-      notify('已切換為「階段一：NB2 初稿構圖測試（1K）」', 'good');
-    });
-    $('quickRedoProBtn').addEventListener('click', () => {
-      $('stage').value = '第二版：確定色彩與光影';
-      $('resolutionTier').value = '2K';
-      $('detail').value = '高細節，畫面清晰但不過度繁複';
-      syncUI('stage');
-      notify('已切換為「階段二：Redo with Pro 精修（2K）」', 'good');
-    });
-    $('quickFinalBtn').addEventListener('click', () => {
-      $('stage').value = '最終版：整合與精修';
-      $('resolutionTier').value = '4K';
-      $('detail').value = '高細節，畫面清晰但不過度繁複';
-      syncUI('stage');
-      notify('已切換為「最終定稿：4K 超清升頻輸出」', 'good');
-    });
-
-    document.querySelectorAll('[data-group]').forEach(cb => cb.addEventListener('change', () => syncUI()));
-    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => goToTab(btn.dataset.tab)));
-
-    $('prev').addEventListener('click', () => goToTab(state.activeTab - 1));
-    $('next').addEventListener('click', () => goToTab(state.activeTab + 1));
-
-    $('copy').addEventListener('click', () => {
-      const txt = val('output');
-      copyToClipboard(txt, 'output', buildCopySummaryTag(txt));
-    });
-    $('txt').addEventListener('click', () => downloadFile(`${getSafeFilename()}_NB3繪圖指令.txt`, val('output'), 'text/plain;charset=utf-8'));
-    $('json').addEventListener('click', () => downloadFile(`${getSafeFilename()}_專案設定.json`, JSON.stringify(createSnapshot(), null, 2), 'application/json;charset=utf-8'));
-
-    $('save').addEventListener('click', () => {
-      try {
-        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(createSnapshot()));
-        notify('完整設定與驗收狀態已儲存於本機瀏覽器', 'good');
-      } catch (_) {
-        notify('瀏覽器限制本機儲存，請改用「專案 JSON」下載備份', 'warn');
-      }
-    });
-
-    $('load').addEventListener('click', () => {
-      try {
-        let raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-        if (!raw) {
-          for (const legacyKey of STORAGE_KEYS.LEGACY_SETTINGS) {
-            raw = localStorage.getItem(legacyKey);
-            if (raw) break;
-          }
-        }
-        if (!raw) {
-          notify('目前沒有已儲存的本機設定', 'warn');
-          return;
-        }
-        applySnapshot(JSON.parse(raw), null, true);
-        notify('已載入本機儲存的專案設定', 'good');
-      } catch (_) {
-        notify('讀取本機設定失敗，格式可能已損毀', 'warn');
-      }
-    });
-
-    $('import').addEventListener('click', () => $('importFile').click());
-    $('importFile').addEventListener('change', async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        applySnapshot(parsed, null, true);
-        notify('匯入專案 JSON 成功（參考圖片需重新選取）', 'good');
-      } catch (_) {
-        notify('JSON 匯入失敗：請確認為本工具匯出的設定檔', 'warn');
-      } finally {
-        e.target.value = '';
-      }
-    });
-
-    $('reset').addEventListener('click', resetAllState);
-
-    $('qaClear').addEventListener('click', () => {
-      document.querySelectorAll('[data-group="qa"]').forEach(cb => { cb.checked = false; });
-      syncUI();
-      notify('已清除全部驗收勾選');
-    });
-
-    $('qaPrompt').addEventListener('click', () => {
-      const qaCheckPrompt = '請先檢查我提供的圖片，不要直接重新生成。依以下十項標準逐項列出「符合／需修正／不確定」，並提供具體修正指令：\n' +
-        QA_OPTIONS.map((x, i) => `${i + 1}. ${x}`).join('\n') +
-        '\n只針對需要修正的地方提出精準建議，應保留已符合的其他內容。';
-      copyToClipboard(qaCheckPrompt, 'output', `已複製驗收檢查指令（${qaCheckPrompt.length} 字）`);
-    });
-
-    $('qaToFixBtn').addEventListener('click', () => applyUncheckedQAAsRevision(true));
-    $('v2FillUncheckedQaBtn').addEventListener('click', () => applyUncheckedQAAsRevision(false));
-
-    ['main', 'a', 'b'].forEach(key => {
-      $(`file-${key}`).addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (file) setPreview(key, file);
-      });
-      document.querySelector(`[data-remove="${key}"]`).addEventListener('click', () => removePreview(key));
-    });
-
-    $('v2SideCopyOpen').addEventListener('click', () => {
-      const txt = val('output');
-      copyAndLaunchUrl(txt, 'https://chatgpt.com/', 'ChatGPT', 'output', buildCopySummaryTag(txt));
-    });
-    $('nb3SideCopyGemini').addEventListener('click', () => {
-      const txt = val('output');
-      copyAndLaunchUrl(txt, 'https://gemini.google.com/', 'Gemini', 'output', buildCopySummaryTag(txt));
-    });
-
-    $('v2ToResults').addEventListener('click', () => {
-      goToTab(5);
-      $('sec-import-compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    $('v2JumpQaBtn').addEventListener('click', () => {
-      goToTab(4);
-      $('qaCounter').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-
-    $('v2PromoteToOldBtn').addEventListener('click', promoteActiveResultToOld);
-
-    $('v2ClearIssueBtn').addEventListener('click', () => {
-      $('v2Issue').value = '';
-      clearRevisionPreview();
-      $('v2Issue').focus();
-      notify('已清空本輪修改描述');
-    });
-
-    document.querySelectorAll('[data-fix-preset]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const preset = FIX_PRESETS[btn.dataset.fixPreset];
-        if (!preset) return;
-        $('nb3TargetObject').value = preset.targetObject;
-        $('nb3SelectMethod').value = preset.selectMethod;
-        $('nb3InpaintMode').value = preset.inpaintMode;
-        $('v2Issue').value = preset.issue;
-        $('v2Area').value = preset.area;
-        $('v2Strength').value = preset.strength;
-        generateRevision();
-      });
-    });
-
-    $('v2ResultFiles').addEventListener('change', async e => {
-      const files = Array.from(e.target.files || []);
-      let addedCount = 0;
-      for (const file of files) {
-        if (!file.type.startsWith('image/')) continue;
-        if (state.results.length >= RESULTS_LIMIT) {
-          notify(`最多同時匯入 ${RESULTS_LIMIT} 張成果圖，請先清空或雙擊移除舊圖`, 'warn');
-          break;
-        }
-        if (file.size > LARGE_FILE_BYTES) {
-          notify(`「${file.name}」檔案較大，載入預覽可能需要較多記憶體`, 'warn');
-        }
-        const dims = await readImageDimensions(file);
-        state.results.push({
-          id: `${Date.now()}-${Math.random()}`,
-          url: URL.createObjectURL(file),
-          name: file.name,
-          width: dims.width,
-          height: dims.height
-        });
-        state.activeResultIndex = state.results.length - 1;
-        addedCount++;
-      }
-      e.target.value = '';
-      if (addedCount > 0) {
-        renderGallery();
-        notify(`已匯入 ${addedCount} 張成果圖`, 'good');
-      }
-    });
-
-    $('v2OriginalFiles').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file || !file.type.startsWith('image/')) return;
-      if (file.size > LARGE_FILE_BYTES) {
-        notify(`「${file.name}」檔案較大，載入預覽可能需要較多記憶體`, 'warn');
-      }
-      if (state.customOld && state.customOld.ownsUrl !== false) {
-        revokeBlobUrl(state.customOld);
-      }
-      state.customOld = { url: URL.createObjectURL(file), name: file.name, ownsUrl: true };
-      syncCompareView();
-      notify(`已設定自訂對照原圖：${file.name}`, 'good');
-    });
-
-    $('v2ClearCustomOld').addEventListener('click', () => {
-      if (state.customOld && state.customOld.ownsUrl !== false) {
-        revokeBlobUrl(state.customOld);
-      }
-      state.customOld = null;
-      $('v2OriginalFiles').value = '';
-      syncCompareView();
-      notify('已清除自訂原圖，恢復使用第 1 頁主圖對照');
-    });
-
-    $('v2ClearResults').addEventListener('click', () => {
-      if (state.results.length && !confirm('確定清除所有匯入的成果圖預覽？（不會刪除裝置上的檔案）')) return;
-      clearAllResults();
-    });
-
-    $('v2CompareMode').addEventListener('change', syncCompareView);
-    $('v2CompareRange').addEventListener('input', e => {
-      $('v2CompareBoard').style.setProperty('--cut', `${e.target.value}%`);
-    });
-
-    $('v2BuildFix').addEventListener('click', generateRevision);
-    $('v2CopyFix').addEventListener('click', () => {
-      const fixTxt = val('v2FixOutput');
-      copyToClipboard(fixTxt, 'v2FixOutput', `已複製局部修正指令（${fixTxt.length} 字）`);
-    });
-    $('v2FixOpen').addEventListener('click', () => {
-      const fixTxt = val('v2FixOutput');
-      const targetUrl = val('targetEngine') === 'nb3' ? 'https://gemini.google.com/' : 'https://chatgpt.com/';
-      const targetName = val('targetEngine') === 'nb3' ? 'Gemini' : 'ChatGPT';
-      copyAndLaunchUrl(fixTxt, targetUrl, targetName, 'v2FixOutput', `已複製局部修正指令（${fixTxt.length} 字）`);
-    });
-
-    ['nb3TargetObject', 'nb3SelectMethod', 'nb3InpaintMode', 'v2Issue', 'v2Area', 'v2Strength', 'v2KeepPassed'].forEach(id => {
-      $(id).addEventListener('input', clearRevisionPreview);
-    });
-
-    $('v2SaveMain').addEventListener('click', () => saveHistoryRecord('完整指令'));
-    $('v2SaveFix').addEventListener('click', () => saveHistoryRecord('修正指令'));
-    $('v2HistorySearch').addEventListener('input', renderHistory);
-    $('v2HistoryFilter').addEventListener('change', renderHistory);
-
-    $('v2ExportHistory').addEventListener('click', () => {
-      downloadFile(
-        'NB3_高階繪圖工作室_v3.6_純文字版_指令歷史.json',
-        JSON.stringify({
-          app: 'Nano Banana 3 & 高階繪圖指令工作室（純文字預設版）',
-          version: '3.6-text',
-          exportedAt: new Date().toISOString(),
-          history: state.history
-        }, null, 2),
-        'application/json;charset=utf-8'
-      );
-    });
-
-    $('v2ClearHistory').addEventListener('click', () => {
-      if (!state.history.length) return;
-      if (!confirm('確定清空所有文字指令歷史紀錄？建議先匯出 JSON 備份。')) return;
-      state.history = [];
-      persistHistory();
-      renderHistory();
-      notify('已清空文字指令歷史');
-    });
-
-    window.addEventListener('beforeunload', () => {
-      Object.values(state.previews).forEach(revokeBlobUrl);
-      if (state.customOld && state.customOld.ownsUrl !== false) revokeBlobUrl(state.customOld);
-      state.results.forEach(revokeBlobUrl);
-    });
-  }
-
-  initOptionsAndDefaults();
-  loadStoredHistory();
-  bindEvents();
-  goToTab(0);
-  renderHistory();
-  renderGallery();
-  syncUI();
+var __sh={};
+['draw','edit','fusion','anim'].forEach(function(k){var r=document.getElementById('h_'+k).attachShadow({mode:'open'});r.appendChild(document.getElementById('t_'+k).content.cloneNode(true));__sh[k]=r});
+window.__mk=function(k){var r=__sh[k];return {getElementById:function(i){return r.getElementById(i)},querySelector:function(s){return r.querySelector(s)},querySelectorAll:function(s){return r.querySelectorAll(s)},addEventListener:function(a,b,c){r.addEventListener(a,b,c)},createRange:function(){return document.createRange()},execCommand:function(c){return document.execCommand(c)}}};
+function show(k){if(!__sh[k])k='draw';['draw','edit','fusion','anim'].forEach(function(x){document.getElementById('h_'+x).classList.toggle('on',x===k)});document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)})}
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{location.hash=b.dataset.t}catch(x){}show(b.dataset.t)});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+show(location.hash.slice(1));
+</script>
+<script>(function(document){
+
+var D=[
+{k:'style',t:'③ 藝術風格',m:0,o:[['寫實攝影','photorealistic photography'],['日系動畫','Japanese anime style'],['吉卜力水彩','Ghibli-inspired watercolor'],['3D 皮克斯風','Pixar-style 3D render'],['油畫','oil painting'],['水墨國畫','Chinese ink wash painting'],['像素藝術','pixel art'],['扁平插畫','flat vector illustration'],['賽博龐克','cyberpunk'],['浮世繪','ukiyo-e woodblock print'],['黏土動畫','claymation'],['手繪素描','pencil sketch']]},
+{k:'mood',t:'④ 氛圍情緒',m:1,o:[['溫馨','warm and cozy'],['夢幻','dreamy'],['神秘','mysterious'],['史詩壯闊','epic and grand'],['寧靜','serene'],['活潑歡樂','playful and joyful'],['憂鬱','melancholic'],['懷舊','nostalgic'],['療癒','healing and comforting'],['熱血','passionate and energetic'],['搞笑','humorous and whimsical'],['浪漫','romantic'],['緊張刺激','thrilling and suspenseful']]},
+{k:'color',t:'⑤ 色調',m:1,o:[['暖色調','warm tones'],['冷色調','cool tones'],['粉彩柔和','soft pastel colors'],['高對比鮮豔','vibrant high-contrast colors'],['黑白','black and white'],['復古褪色','muted vintage palette'],['霓虹','neon colors']]},
+{k:'light',t:'⑥ 光線',m:1,o:[['黃金時刻','golden hour light'],['柔和自然光','soft natural light'],['電影感打光','cinematic lighting'],['逆光剪影','backlit silhouette'],['夜晚月光','moonlight at night'],['霓虹燈光','neon glow'],['攝影棚燈光','studio lighting']]},
+{k:'comp',t:'⑦ 構圖／鏡頭',m:0,o:[['特寫','close-up shot'],['半身','medium shot'],['全景廣角','wide-angle shot'],['俯瞰','top-down aerial view'],['低角度仰拍','low-angle shot'],['淺景深','shallow depth of field'],['對稱構圖','symmetrical composition'],['等距視角','isometric view']]},
+{k:'ratio',t:'⑧ 圖片比例',m:0,o:[['正方形 1:1','square 1:1'],['直式 2:3','portrait 2:3'],['橫式 3:2','landscape 3:2'],['手機桌布 9:16','vertical 9:16'],['寬螢幕 16:9','widescreen 16:9']]}
+];
+var S={style:[],mood:[],color:[],light:[],comp:[],ratio:[]},lang='zh';
+var $=function(i){return document.getElementById(i)};
+var gh='';D.forEach(function(g){gh+='<div class="g"><span class="l">'+g.t+(g.m?' <small>（可複選）</small>':'')+'</span><div class="chips" data-k="'+g.k+'">'+g.o.map(function(o,i){return '<button class="chip" data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div></div>'});
+$('groups').innerHTML=gh;
+function def(k){return D.filter(function(g){return g.k===k})[0]}
+function sync(){document.querySelectorAll('.chips').forEach(function(c){var k=c.dataset.k;c.querySelectorAll('.chip').forEach(function(b){b.classList.toggle('on',S[k].indexOf(+b.dataset.i)>-1)})})}
+document.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var k=b.parentNode.dataset.k,i=+b.dataset.i,g=def(k),p=S[k].indexOf(i);
+if(p>-1)S[k].splice(p,1);else{if(!g.m)S[k]=[];S[k].push(i)}sync();render()});
+function pick(k,l){return S[k].map(function(i){return def(k).o[i][l]})}
+function render(){var v=function(i){return $(i).value.trim()},z=lang==='zh',L=z?0:1,s=v('subj');
+if(!s){$('out').textContent=z?'請先在左側填寫「主體」，指令會即時在這裡產生。':'Fill in the subject on the left and your prompt will appear here.';return}
+var j=z?'、':', ',t=[];
+if(z){t.push('請幫我畫一張圖：'+s+(v('scene')?'，場景是'+v('scene'):'')+'。');
+var a=[];if(S.style.length)a.push('藝術風格：'+pick('style',0));if(S.mood.length)a.push('氛圍：'+pick('mood',0).join(j));if(S.color.length)a.push('色調：'+pick('color',0).join(j));if(S.light.length)a.push('光線：'+pick('light',0));if(S.comp.length)a.push('構圖：'+pick('comp',0));
+if(a.length)t.push(a.join('；')+'。');
+if(v('extra'))t.push('補充細節：'+v('extra')+'。');if(v('neg'))t.push('請避免：'+v('neg')+'。');
+if(S.ratio.length)t.push('圖片比例：'+pick('ratio',0)+'。');t.push('請直接生成圖片，細節豐富、畫面乾淨。')}
+else{t.push('Create an image: '+s+(v('scene')?', set in '+v('scene'):'')+'.');
+var b=[];if(S.style.length)b.push('Style: '+pick('style',1));if(S.mood.length)b.push('Mood: '+pick('mood',1).join(j));if(S.color.length)b.push('Color palette: '+pick('color',1).join(j));if(S.light.length)b.push('Lighting: '+pick('light',1));if(S.comp.length)b.push('Composition: '+pick('comp',1));
+if(b.length)t.push(b.join('. ')+'.');
+if(v('extra'))t.push('Extra details: '+v('extra')+'.');if(v('neg'))t.push('Avoid: '+v('neg')+'.');
+if(S.ratio.length)t.push('Aspect ratio: '+pick('ratio',1)+'.');t.push('Generate the image directly, with rich detail and a clean result.')}
+$('out').textContent=t.join('\n')}
+document.querySelectorAll('textarea,input[type=text]').forEach(function(e){e.addEventListener('input',render)});
+$('lang').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+function note(m){$('msg').textContent=m}
+$('copy').onclick=function(){var t=$('out').textContent;
+function fb(){var r=document.createRange();r.selectNodeContents($('out'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');note('✅ 已複製！')}catch(x){note('請手動選取文字複製')}}
+try{navigator.clipboard.writeText(t).then(function(){note('✅ 已複製！去貼到 ChatGPT 吧')},fb)}catch(x){fb()}};
+function setAll(o){$('subj').value=o.s||'';$('scene').value=o.c||'';$('extra').value=o.e||'';$('neg').value=o.n||'';
+S={style:o.st||[],mood:o.m||[],color:o.co||[],light:o.l||[],comp:o.cp||[],ratio:o.r||[]};sync();render()}
+$('reset').onclick=function(){setAll({});note('已清除')};
+var P=[
+{t:'🐱 可愛動物',s:'一隻戴著飛行員護目鏡的橘貓，坐在老式飛機駕駛艙裡',c:'黃昏的雲海上方',st:[2],m:[0,1],co:[0],l:[0],cp:[1],r:[0],n:'模糊、多餘肢體'},
+{n:'🌆 賽博城市',s:'雨夜的台北街頭，騎樓下有賣小吃的攤販與穿雨衣的行人',c:'',st:[8],m:[2],co:[6],l:[5],cp:[2],r:[4],e:'招牌上有繁體中文霓虹字'},
+{n:'🏔️ 水墨山水',s:'雲霧繚繞的高山與一葉孤舟，岸邊有小亭',c:'',st:[5],m:[4],co:[5],l:[1],cp:[2],r:[1]},
+{t:'👤 人像攝影',s:'一位在咖啡店窗邊看書的年輕女子',c:'午後的老街咖啡館',st:[0],m:[0,7],co:[0],l:[1],cp:[5,1],r:[1],n:'塑膠感皮膚、多餘手指'},
+{t:'🎓 畢業紀念',s:'穿著畢業袍的同學們在校門口開心拋帽子慶祝',c:'陽光燦爛的校園',st:[1],m:[0,7],co:[0],l:[0],cp:[2],r:[2]},
+{t:'🎤 社團海報',s:'熱音社成員在舞台上演出的活動海報',e:'海報標題寫「熱音社成果發表會」',st:[7],m:[5],co:[3],l:[5],cp:[1],r:[1]},
+{t:'🎮 遊戲角色',s:'一位手持長劍的少年勇者角色設定圖，正面全身',st:[6],m:[5],co:[3],cp:[6],r:[0]},
+{t:'🧑‍🚀 太空探險',s:'少年太空人在陌生星球上發現發光植物',c:'外星球的紫色天空',st:[3],m:[1,2],co:[6],l:[2],cp:[2],r:[4]},
+{t:'🍜 美食插畫',s:'一桌熱騰騰的台灣小吃，有滷肉飯、珍珠奶茶和蚵仔煎',st:[7],m:[0],co:[0],l:[1],cp:[3],r:[0]},
+{t:'🌸 日系校園',s:'放學後在櫻花樹下並肩走路的兩位同學',st:[1],m:[1,0],co:[2],l:[0],cp:[1],r:[4]},
+{t:'🦸 少年英雄',s:'披著自製披風的高中生英雄，站在屋頂守護城市',st:[3],m:[3],co:[3],l:[3],cp:[4],r:[1]},
+{t:'🐉 奇幻小龍',s:'一隻住在圖書館、守護古書的可愛小龍',st:[2],m:[1,2],co:[0],l:[1],cp:[1],r:[0]},
+{t:'📚 讀書加油',s:'深夜書桌前努力讀書的少年，旁邊有熱牛奶和小檯燈',st:[2],m:[0,4],co:[0],l:[1],cp:[1],r:[0]},
+{t:'🏖️ 夏日回憶',s:'夏天和朋友們在海邊騎腳踏車、一起吃西瓜',st:[2],m:[5,7],co:[3],l:[0],cp:[2],r:[2]}];
+var rb='';P.forEach(function(p,i){rb+='<button class="btn" data-p="'+i+'">'+(p.t||p.n)+'</button>'});$('presets').innerHTML=rb;
+$('presets').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;var p=P[+b.dataset.p];
+setAll({s:p.s,c:p.c,e:p.e,n:p.t?(p.n||''):'',st:p.st,m:p.m,co:p.co,l:p.l,cp:p.cp,r:p.r});note('已套用範本，可繼續修改')};
+$('rand').onclick=function(){var r=function(a){return Math.floor(Math.random()*a)},
+subs=['一隻抱著月亮睡覺的白狐狸','漂浮在天空的圖書館島嶼','在雨中撐傘的機器人','藏在森林裡的發光小屋','會說話的茶壺與茶杯們的下午茶派對','夜市裡的太空人','一座長滿花的廢棄火車站'];
+var o={s:subs[r(subs.length)],st:[r(12)],m:[r(8)],co:[r(7)],l:[r(7)],cp:[r(8)],r:[r(5)]};setAll(o);note('🎲 隨機靈感已套用')};
+var SJ={'🏫 校園生活':['社團教室裡，同學們一起排練話劇','放學後在操場邊吃冰的三個好朋友','圖書館角落專心讀書的少年，桌上堆滿筆記','校慶園遊會，穿著班服的同學們熱鬧擺攤','下課後在走廊上說笑的同學們'],'🧙 奇幻冒險':['騎著小龍飛越雲端的少年冒險家','魔法學院的學生在練習施放魔法','拿著發光地圖探索神祕森林的少女','守護古老城堡的小騎士與他的狐狸夥伴','在星空下召喚星座精靈的小法師'],'🚀 科幻未來':['在太空站窗邊眺望地球的少年太空人','和小型機器人夥伴一起修理飛行車的少女','2150 年的未來學校，全息投影黑板','在外星球上種植花園的探險隊','穿著機甲戰衣的校園守護者'],'🐾 萌寵動物':['抱著書本的柴犬同學','戴著畢業帽的小企鵝','睡在筆記本上的小貓','撐著樹葉傘的小刺蝟','正在彈吉他的小熊貓'],'⚽ 運動熱血':['籃球場上準備投三分球的少年','在雨中比賽的足球隊員們','清晨河堤上慢跑的高中生','羽球比賽中飛身殺球的瞬間','滑板少年在天橋上做出空中轉體'],'🎨 興趣創作':['在房間裡畫插畫的少女，牆上貼滿作品','車庫裡組樂團練習的高中生','電競比賽中專注的選手們','在舞蹈教室練習街舞的少年少女','烘焙社同學們在做蛋糕']};
+var SC=['教室窗邊，午後陽光灑進來','夏日的海邊與漂亮的雲','櫻花盛開的校園小路','熱鬧的夜市','星空下的山頂露營','漂浮在天空的島嶼','溫馨的少年房間，有書桌與燈','雨後的城市街道與彩虹','奇幻的發光森林','太空站的觀景窗前','復古日式車站月台','巷弄裡的小咖啡館'];
+var curT=Object.keys(SJ)[0];
+function drawSJ(){$('subjTabs').innerHTML=Object.keys(SJ).map(function(k){return '<button data-t="'+k+'"'+(k===curT?' class="on"':'')+'>'+k+'</button>'}).join('');
+$('subjRef').innerHTML=SJ[curT].map(function(s,i){return '<button class="ref" data-f="subj" data-s="'+i+'">'+s+'</button>'}).join('')}
+$('sceneRef').innerHTML=SC.map(function(s,i){return '<button class="ref" data-f="scene" data-s="'+i+'">'+s+'</button>'}).join('');
+drawSJ();
+$('subjTabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;curT=b.dataset.t;drawSJ()};
+document.addEventListener('click',function(e){var b=e.target.closest('.ref');if(!b)return;var f=b.dataset.f,i=+b.dataset.s;
+$(f).value=f==='subj'?SJ[curT][i]:SC[i];render();note('已帶入，可以再自行修改或搭配下方風格選項')});
+/* ===== 300 快速主題 + 300 青少年靈感類別（各 300 內容） ===== */
+function rnd(a){return Math.floor(Math.random()*a)}
+function sample(n,k){var s=[];while(s.length<k){var x=rnd(n);if(s.indexOf(x)<0)s.push(x)}return s}
+var AC=['一位少年','一位少女','三個好朋友','一對雙胞胎同學','戴眼鏡的書呆子','學生會長','剛轉學來的新同學','一群社團夥伴','班上的搞笑擔當','一位害羞的少年'];
+var PL=['教室','操場','海邊','夜市','公園','屋頂','圖書館','車站','社區巷口','山坡上'];
+var FL=['搞笑','溫馨','熱血','感人','神秘','夢幻','友情','挑戰','節慶','未來感','懷舊','療癒','冒險','安靜','驚喜'];
+var TP=[['🏫','校園日常','準備上台報告|分組做科展|偷偷傳紙條|認真打掃教室|在福利社排隊|趴在桌上午睡|互相借抄筆記|布置教室佈告欄|緊張等待成績|分享營養午餐'],
+['🎒','上學路上','騎單車趕上課|撐傘走在雨中|等公車聊天|一起買早餐|追著遲到的鐘聲跑|在轉角遇見貓咪|分享耳機聽歌|搭捷運看窗外|牽著腳踏車慢慢走|互相拍照留念'],
+['⚽','運動熱血','投出關鍵三分球|衝刺最後一百公尺|接力賽交棒|揮出致勝一擊|練習空翻|為隊友加油|綁緊鞋帶準備比賽|在場邊喝水休息|慶祝拿下冠軍|不放棄地重新站起來'],
+['🎵','音樂舞台','彈著木吉他|敲著爵士鼓|練習合唱|在舞台上跳舞|寫下第一首歌|拉著小提琴|調整麥克風|在街頭表演|看樂譜發呆|戴著耳機沉浸音樂'],
+['🎨','美術創作','畫一幅大型壁畫|捏黏土作品|拍攝底片照片|設計社團海報|在素描本塗鴉|用水彩畫風景|製作手作飾品|剪貼手帳|展示自己的作品|畫分鏡漫畫'],
+['🍰','美食烘焙','揉麵團做麵包|裝飾生日蛋糕|煮一鍋熱湯|包水餃|調製珍珠奶茶|分享便當|烤餅乾|切水果拼盤|開心大吃小吃|擺攤賣自製點心'],
+['🧙','奇幻魔法','練習發光咒語|騎著掃帚飛行|與小龍成為朋友|翻開會說話的魔法書|煉製彩色藥水|探索古老城堡|召喚星星精靈|穿過神秘傳送門|與森林精靈對話|守護魔法水晶'],
+['🚀','科幻未來','駕駛小型飛船|修理機器人|操作全息投影|探索外星森林|穿著太空裝漫步|研究時光機|與外星朋友交流|看著兩個月亮|搭乘空中列車|啟動防護罩'],
+['🐾','動物夥伴','餵流浪貓吃飯|與柴犬賽跑|照顧受傷的小鳥|訓練聰明的鸚鵡|替小狗洗澡|與海豚一起游泳|觀察松鼠|牽著羊駝散步|養了一隻小烏龜|與熊貓玩耍'],
+['🎮','電玩遊戲','打通最後一關|組隊參加比賽|設計自己的遊戲|沉迷掌機|收集稀有道具|挑戰最終首領|玩桌遊|直播遊戲實況|與朋友合作闖關|拿到最高分'],
+['📚','讀書學習','熬夜準備考試|專心自習|教同學解題|整理筆記|背英文單字|寫實驗報告|讀一本冒險小說|為模擬考加油|討論功課|寫下夢想清單'],
+['🎬','影視拍攝','拍攝微電影|扛著攝影機|剪輯影片|寫劇本|扮演主角|站在綠幕前|檢查鏡頭畫面|喊「開麥拉」|拍攝紀錄片|在片場休息'],
+['🌿','自然戶外','搭帳篷露營|爬山看日出|在溪邊玩水|觀察星空|騎單車環島|野餐|撿拾美麗貝殼|划獨木舟|放風箏|守著營火聊天'],
+['🤖','機器人科技','組裝機器人|編寫程式碼|測試無人機|操作3D列印機|設計智慧小發明|調整機械手臂|參加機器人競賽|與AI聊天|修理舊電腦|發明環保裝置'],
+['🕵️','推理冒險','拿放大鏡找線索|破解神祕密碼|追查失蹤的書|調查鬼屋傳說|解開藏寶圖|潛入舊倉庫|分析腳印|守在窗邊觀察|翻閱泛黃日記|拼湊事件真相'],
+['🌸','日系動漫','在櫻花雨中奔跑|看祭典煙火|穿著浴衣散步|在鐵道旁等待|變身成魔法少女|看夕陽|揮手道別|共撐一把傘|對著海許願|寫下告白信'],
+['🎉','節慶活動','逛園遊會|交換聖誕禮物|放天燈許願|參加畢業典禮|裝飾萬聖節南瓜|提著燈籠遊行|發紅包拜年|慶祝同學生日|辦校慶表演|等待跨年倒數'],
+['🏙️','城市生活','看城市夜景|穿梭霓虹街頭|在便利商店買宵夜|搭乘最後一班捷運|在咖啡館寫作業|在街頭拍照|追著公車跑|躲雨|逛書店|俯瞰整座城市'],
+['🔬','科學探索','觀察顯微鏡|做火山爆發實驗|架設天文望遠鏡|種植太空蔬菜|研究小昆蟲|測量風速|製作水火箭|分析星象|調配化學溶液|記錄實驗結果'],
+['💪','勵志夢想','對著夕陽大喊夢想|跌倒後再站起來|一步步爬上階梯|為夢想努力練習|收到錄取通知|互相擊掌鼓勵|在黑板寫下目標|拿起行李出發|仰望星空許願|迎著朝陽奔跑']];
+var TA=TP.map(function(t){return t[2].split('|')});
+function cname(c){var t=TP[Math.floor(c/15)];return t[0]+t[1]+'·'+FL[c%15]}
+function ctext(c,n){var f=c%15;return AC[n%10]+'在'+PL[(Math.floor(n/100)*3+f)%10]+TA[Math.floor(c/15)][Math.floor(n/10)%10]+'，氣氛'+FL[f]}
+var cats=sample(300,10),pk={},cc=cats[0];
+function draw2(){if(!pk[cc])pk[cc]=sample(300,5);
+$('subjTabs').innerHTML=cats.map(function(c){return '<button data-c="'+c+'"'+(c===cc?' class="on"':'')+'>'+cname(c)+'</button>'}).join('')+'<button data-r="1">🔀 換10類</button>';
+$('subjRef').innerHTML=pk[cc].map(function(n){return '<button class="rf" data-n="'+n+'">'+ctext(cc,n)+'</button>'}).join('')+'<button class="btn" id="rr" style="padding:3px 10px;font-size:12.5px">🔄 換5個</button>'}
+$('subjTabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.r){cats=sample(300,10);cc=cats[0];pk={}}else cc=+b.dataset.c;draw2()};
+$('subjRef').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='rr'){pk[cc]=sample(300,5);draw2();return}
+if(b.dataset.n!==undefined){$('subj').value=ctext(cc,+b.dataset.n);render();note('已帶入，可再自行修改')}};
+draw2();
+var SB=[['🐱','橘貓飛行員','一隻戴著飛行員護目鏡的橘貓坐在飛機駕駛艙'],['🐶','柴犬同學','一隻背著書包走進教室的柴犬'],['🐧','畢業企鵝','戴著畢業帽的小企鵝'],['🦊','月亮狐狸','一隻抱著月亮睡覺的白狐狸'],['🐼','熊貓樂手','一隻彈著吉他的小熊貓'],['🐉','圖書館小龍','住在圖書館裡守護古書的小龍'],['🧙','魔法學徒','在魔法學院練習咒語的學生'],['🤖','機器人夥伴','陪少年修理單車的小機器人'],['🚀','少年太空人','在太空站窗邊看地球的少年太空人'],['🦸','少年英雄','披著自製披風站在屋頂的高中生'],['🏀','籃球少年','準備投三分球的籃球少年'],['⚽','足球隊員','在雨中奔跑的足球隊員'],['🛹','滑板少年','在天橋上做空中轉體的滑板少年'],['🎸','車庫樂團','在車庫裡排練的高中樂團'],['💃','街舞社','在教室練習街舞的社團成員'],['🎨','插畫少女','在房間裡畫插畫的少女'],['📚','夜讀少年','深夜在檯燈下讀書的少年'],['🍰','烘焙社','在廚房裡做蛋糕的烘焙社同學'],['🍜','台灣小吃','一桌熱騰騰的台灣小吃'],['🎮','電競選手','專注比賽的電競選手們'],['🌸','櫻花同學','在櫻花樹下並肩走路的兩位同學'],['🚲','單車夥伴','一群騎單車環島的好朋友'],['⛺','星空露營','在星空下露營的朋友們'],['🏖️','海邊夏日','在海邊吃西瓜的朋友們'],['🎭','話劇社','在舞台上演出的話劇社'],['📷','攝影少女','拿著底片相機拍街景的少女'],['🔬','科展小組','在實驗室做科展的學生們'],['🕵️','推理少年','拿著放大鏡調查校園謎團的少年'],['🏰','小騎士','與狐狸夥伴守護城堡的小騎士'],['🌈','追彩虹','雨後在街上追彩虹的孩子們']];
+var BU=[['日系動畫',1,[0,1],[2],[0],[1],4],['吉卜力水彩',2,[8,4],[0],[1],[2],2],['3D 皮克斯',3,[9],[3],[6],[1],0],['寫實攝影',0,[0],[0],[2],[5],1],['像素藝術',6,[10],[3],[6],[6],0],['扁平插畫',7,[5,8],[2],[1],[3],0],['賽博龐克',8,[12],[6],[5],[2],4],['水墨國畫',5,[4],[5],[1],[2],1],['黏土動畫',10,[10,0],[0],[6],[1],0],['油畫',4,[11],[5],[0],[2],2]];
+var th=sample(300,10);
+function drawTh(){$('presets').innerHTML=th.map(function(i){var s=SB[i%30],b=BU[Math.floor(i/30)];return '<button class="btn" data-p="'+i+'">'+s[0]+s[1]+'·'+b[0]+'</button>'}).join('')+'<button class="btn" data-r="1">🔀 換一批</button>'}
+$('presets').onclick=function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.r){th=sample(300,10);drawTh();return}
+var i=+x.dataset.p,s=SB[i%30],b=BU[Math.floor(i/30)];setAll({s:s[2],c:SC[(i*7)%12],st:[b[1]],m:b[2],co:b[3],l:b[4],cp:b[5],r:[b[6]]});note('已套用主題，可繼續修改')};
+/* ===== 300 藝術風格 + 300 場景靈感 ===== */
+var MD=[['油畫','oil painting'],['水彩','watercolor painting'],['水墨','Chinese ink wash painting'],['鉛筆素描','pencil sketch'],['粉彩畫','pastel drawing'],['版畫','woodblock print'],['壓克力畫','acrylic painting'],['蜡筆畫','crayon drawing'],['彩色鉛筆畫','colored pencil drawing'],['數位插畫','digital illustration'],['像素畫','pixel art'],['低多邊形','low poly 3D art'],['黏土動畫','claymation'],['紙雕','paper cut art'],['刺繡','embroidery art'],['彩繪玻璃','stained glass art'],['馬賽克','mosaic art'],['剪影畫','silhouette art'],['3D 渲染','3D render'],['漫畫','comic book art'],['日系動畫','anime style'],['浮世繪','ukiyo-e print'],['噴漆塗鴉','graffiti spray paint art'],['海報設計','poster design'],['卡通','cartoon style'],['攝影','photography'],['針織毛線','knitted yarn art'],['樂高積木','LEGO brick style'],['摘紙','origami paper art'],['向量插畫','vector illustration']];
+var TR=[['柔和粉彩','soft pastel'],['復古懷舊','vintage retro'],['夢幻童話','dreamy fairytale'],['極簡','minimalist'],['魔幻奇幻','fantasy'],['暗黑氛圍','dark moody'],['霓虹未來','neon futuristic'],['可愛萌系','kawaii cute'],['華麗細膩','ornate highly detailed'],['日系清新','fresh Japanese']];
+var st0=D[0].o.length;
+for(var q=0;q<300;q++)D[0].o.push([TR[Math.floor(q/30)][0]+MD[q%30][0],TR[Math.floor(q/30)][1]+' '+MD[q%30][1]]);
+var stEl=document.querySelector('.chips[data-k="style"]'),stShow=sample(300,10).map(function(x){return x+st0});
+function drawSt(){var L=S.style.filter(function(i){return stShow.indexOf(i)<0}).concat(stShow);
+stEl.innerHTML=L.map(function(i){return '<button class="chip" data-i="'+i+'">'+D[0].o[i][0]+'</button>'}).join('')+'<button class="rf" data-sr="1">🔀 換10種（共300種）</button>'}
+var _sy=sync;sync=function(){drawSt();_sy()};
+stEl.addEventListener('click',function(e){if(e.target.closest('[data-sr]')){stShow=sample(300,10).map(function(x){return x+st0});sync()}});
+sync();
+var PLc=['教室窗邊','校園操場','學校圖書館','屋頂天台','海邊沙灘','熱鬧夜市','老街巷弄','捷運月台','公園長椅','山頂步道','森林小徑','安靜湖畔','稻田小路','街角咖啡館','舊書店','遊樂園','溫泉小鎮','鄉間火車站','城市天橋','河堤自行車道','太空站','海底世界','雲端天空島','魔法森林','古老城堡','未來都市','沙漠綠洲','雪山小屋','花海','海邊燈塔'];
+var PF=['黃昏的','清晨薄霧中的','下著雨的','星空下的','飄著雪的','櫻花紛飛的','陽光燦爛的','霓虹閃爍的','夢幻彩霞中的','微風吹拂的'];
+var scN=sample(300,10);
+function scT(i){return PF[Math.floor(i/30)]+PLc[i%30]}
+function drawSc(){$('sceneRef').innerHTML=scN.map(function(i){return '<button class="rf" data-i="'+i+'">'+scT(i)+'</button>'}).join('')+'<button class="btn" data-sr="1" style="padding:3px 10px;font-size:12.5px">🔄 換10個</button>'}
+$('sceneRef').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.sr){scN=sample(300,10);drawSc();return}$('scene').value=scT(+b.dataset.i);render();note('已帶入場景，可再自行修改')};
+drawSc();
+document.querySelectorAll('.rl')[2].textContent='💡 場景靈感（共 300 個，每次開啟隨機顯示 10 個）';
+drawTh();
+document.querySelector('.rl').textContent='✨ 快速主題（共 300 個，每次開啟隨機顯示 10 個）';
+render();
+
+})(window.__mk("draw"));</script>
+<script>(function(document){
+
+var $=function(i){return document.getElementById(i)};
+// [id,icon,中,英,[[key,標籤,提示,chips[[zh,en]]]...],中文模板,英文模板]
+var OPS=[
+['bg','🌄','換背景','Change background',[['a','新背景','例如：海邊日落',[['海邊日落','a sunset beach'],['純白攝影棚背景','a pure white studio background'],['森林','a forest'],['城市夜景','a city night view'],['教室','a classroom'],['太空','outer space'],['櫻花樹下','under cherry blossom trees']]]],'把背景換成「{a}」，主體邊緣自然乾淨，光線與新背景一致。','Replace the background with {a}; keep the subject edges clean and match the lighting to the new background.'],
+['rm','🧹','移除物件／人物','Remove objects',[['a','要移除的內容','例如：背景路人、電線、浮水印',[['背景路人','background passers-by'],['電線','power lines'],['垃圾與雜物','trash and clutter'],['浮水印','the watermark']]]],'移除「{a}」，並用自然的背景內容補齊，不留痕跡。','Remove {a} and fill the area naturally with matching background, leaving no trace.'],
+['add','➕','新增物件','Add objects',[['a','要新增的內容','例如：一隻戴帽子的小狗'],['b','位置','例如：右下角的長椅旁']],'在{b:畫面中適當的位置}加入{a}，大小、透視與光影要與原圖協調。','Add {a} at {b:a suitable spot in the scene}; match size, perspective and lighting to the original.'],
+['st','🎨','換藝術風格','Change art style',[['a','目標風格','例如：吉卜力水彩',[['吉卜力水彩','Ghibli-inspired watercolor'],['日系動畫','Japanese anime style'],['3D 皮克斯','Pixar-style 3D'],['油畫','oil painting'],['水墨國畫','Chinese ink wash painting'],['像素畫','pixel art'],['黏土動畫','claymation'],['賽博龐克','cyberpunk']]]],'把整張圖轉換成「{a}」風格，保留原本的人物與構圖。','Convert the whole image to {a} style while keeping the original characters and composition.'],
+['co','🌈','調整色調／光線','Color and lighting',[['a','目標色調','例如：電影感調色',[['溫暖黃金時刻','warm golden hour tones'],['冷色調','cool tones'],['黑白','black and white'],['復古底片','a vintage film look'],['提亮清透','brighter and clearer'],['電影感調色','cinematic color grading'],['霓虹夜景','neon night lighting']]]],'調整整體色調與光線為「{a}」，保持自然，不要過曝或失真。','Adjust the overall color and lighting to {a}; keep it natural, with no overexposure or distortion.'],
+['pt','🧑','人像修飾','Portrait retouching',[['a','修飾項目','例如：自然美肌去瑕疵',[['自然美肌去瑕疵','natural skin retouching and blemish removal'],['換髮色','change the hair color'],['換髮型','change the hairstyle'],['換服裝','change the outfit'],['自然微笑表情','a natural smile'],['加上眼鏡','add glasses']]],['b','細節說明','例如：改成栗棕色短髮']],'人像調整：{a}；{b:細節維持自然}。保持本人五官特徵與辨識度，不要過度修圖。','Portrait edit: {a}; {b:keep details natural}. Preserve the person’s facial identity and do not over-retouch.'],
+['rt','🛠️','修復／提升畫質','Restore and enhance',[['a','處理項目','例如：老照片修復並上色',[['老照片修復並上色','restore the old photo and colorize it'],['去除雜訊與模糊','remove noise and blur'],['修補破損與折痕','repair scratches and creases'],['提升解析度與銳利度','enhance resolution and sharpness']]]],'畫質處理：{a}。盡量還原真實細節，不要改變人物長相。','Quality work: {a}. Recover true details and do not change anyone’s appearance.'],
+['op','📐','擴圖（向外延伸）','Extend the canvas',[['a','目標比例','例如：16:9',[['16:9','16:9'],['9:16','9:16'],['1:1','1:1'],['3:2','3:2'],['2:3','2:3']]],['b','延伸內容','例如：左右延伸成更寬的海灘']],'擴圖：把畫面延伸成 {a} 比例，{b:自然延伸背景內容}，與原圖無縫銜接。','Extend the canvas to a {a} aspect ratio, {b:naturally continuing the background}, blending seamlessly with the original.'],
+['tx','🔤','加入文字','Add text',[['a','文字內容','例如：夏日回憶'],['b','位置與樣式','例如：置中上方、白色粗體、帶陰影']],'在圖上加入文字「{a}」，位置與樣式：{b:置於下方、清晰易讀}。文字請完全照抄，不要出現錯字。','Add the text “{a}” to the image. Position and style: {b:at the bottom, clear and readable}. Copy the text exactly with no typos.'],
+['lc','🎯','局部修改','Local edit',[['a','要改的區域','例如：左邊那位同學的帽子'],['b','改成什麼','例如：紅色棒球帽']],'局部修改：把{a}改成{b}，其餘部分保持不變。','Local edit: change {a} into {b} and leave everything else unchanged.'],
+['cu','✂️','去背／商品圖','Cutout and product shot',[['a','輸出形式','例如：純白背景商品圖',[['透明背景','a transparent background'],['純白背景商品圖','a pure white background product photo'],['證件照白底','a white-background ID photo'],['灰色漸層攝影棚','a gray gradient studio background']]]],'主體去背並輸出為「{a}」，邊緣乾淨，保留髮絲與陰影等細節。','Cut out the subject and output it on {a}; keep clean edges and details such as hair strands and shadows.']
+];
+var KP=[['人物臉部與五官','facial features'],['整體構圖','overall composition'],['背景','background'],['原有色彩','original colors'],['圖中文字','existing text'],['人物姿勢','pose'],['圖片比例','aspect ratio'],['服裝','clothing']];
+var PR=[
+['🪪 證件照白底',{cu:{a:'證件照白底'},pt:{a:'自然美肌去瑕疵'}},[0,5],30],
+['📷 老照片修復上色',{rt:{a:'老照片修復並上色'}},[0,1,5],50],
+['🛍️ 商品白底主圖',{cu:{a:'純白背景商品圖'},co:{a:'提亮清透'}},[1,6],40],
+['🌅 換海邊日落背景',{bg:{a:'海邊日落'},co:{a:'溫暖黃金時刻'}},[0,5,7],60],
+['🧹 移除路人雜物',{rm:{a:'背景路人'}},[0,1,3],30],
+['🎨 變吉卜力水彩',{st:{a:'吉卜力水彩'}},[0,1,5],80],
+['📐 擴圖成 16:9',{op:{a:'16:9',b:'左右自然延伸背景'}},[0,1,3],50],
+['🔤 加標題文字',{tx:{a:'夏日回憶',b:'置中上方、白色粗體、帶陰影'}},[1,3],40],
+['🎬 電影感調色',{co:{a:'電影感調色'}},[0,1,2],50],
+['🧒 頭貼卡通化',{st:{a:'3D 皮克斯'}},[0],70]
+];
+var act={},val={},keep=[],lang='zh',EN={};
+OPS.forEach(function(o){o[4].forEach(function(f){(f[3]||[]).forEach(function(c){EN[c[0]]=c[1]})})});
+$('ops').innerHTML=OPS.map(function(o){return '<div class="op" id="op_'+o[0]+'"><button class="oh" data-o="'+o[0]+'"><span>'+o[1]+' '+o[2]+'</span><span>＋</span></button><div class="ob">'+o[4].map(function(f){return '<div class="fl">'+f[1]+'</div><input type="text" id="i_'+o[0]+f[0]+'" data-o="'+o[0]+'" data-k="'+f[0]+'" placeholder="'+f[2]+'">'+(f[3]?'<div class="chips">'+f[3].map(function(c){return '<button class="chip" data-o="'+o[0]+'" data-k="'+f[0]+'" data-v="'+c[0]+'">'+c[0]+'</button>'}).join('')+'</div>':'')}).join('')+'</div></div>'}).join('');
+$('kp').innerHTML=KP.map(function(k,i){return '<button class="chip" data-i="'+i+'">'+k[0]+'</button>'}).join('');
+$('pre').innerHTML=PR.map(function(p,i){return '<button class="btn" data-p="'+i+'">'+p[0]+'</button>'}).join('');
+function ui(){OPS.forEach(function(o){$('op_'+o[0]).classList.toggle('on',!!act[o[0]])});
+document.querySelectorAll('#ops .chip').forEach(function(c){c.classList.toggle('on',(val[c.dataset.o+c.dataset.k]||'')===c.dataset.v)});
+document.querySelectorAll('#kp .chip').forEach(function(c){c.classList.toggle('on',keep.indexOf(+c.dataset.i)>-1)});gen()}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.classList.contains('oh')){var id=b.dataset.o;act[id]=!act[id];ui();return}
+if(b.dataset.v!==undefined&&b.dataset.o){var k=b.dataset.o+b.dataset.k;val[k]=val[k]===b.dataset.v?'':b.dataset.v;$('i_'+k).value=val[k];act[b.dataset.o]=true;ui();return}
+if(b.dataset.i!==undefined&&b.parentNode.id==='kp'){var i=+b.dataset.i,p=keep.indexOf(i);if(p>-1)keep.splice(p,1);else keep.push(i);ui();return}
+if(b.dataset.p!==undefined){var pr=PR[+b.dataset.p];reset(true);Object.keys(pr[1]).forEach(function(id){act[id]=true;Object.keys(pr[1][id]).forEach(function(k){val[id+k]=pr[1][id][k];$('i_'+id+k).value=pr[1][id][k]})});keep=pr[2].slice();$('sl').value=pr[3];ui();$('ms').textContent='已套用範本，可再增減項目或修改文字。'}});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.o&&t.dataset.k){val[t.dataset.o+t.dataset.k]=t.value;if(t.value.trim())act[t.dataset.o]=true;ui()}else if(t.id==='sl'||t.id==='ex'||t.id==='ng')gen()});
+$('lg').onclick=function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});gen()};
+function reset(keepUi){act={};val={};keep=[];document.querySelectorAll('#ops input').forEach(function(i){i.value=''});if(!keepUi){$('ex').value='';$('ng').value='';$('sl').value=50;ui()}}
+$('rs').onclick=function(){reset();$('ms').textContent='已清除。'};
+var url=0;$('fi').onchange=function(){var f=this.files[0],p=$('pv');if(url)URL.revokeObjectURL(url);if(f){url=URL.createObjectURL(f);p.src=url;p.style.display='block'}else{url=0;p.style.display='none'}};
+function fill(t,id,z){return t.replace(/\{(\w)(?::([^}]*))?\}/g,function(m,k,d){var x=(val[id+k]||'').trim();if(!x)return d||'';return z?x:(EN[x]||x)})}
+function gen(){var z=lang==='zh',L=[],w=[],s=+$('sl').value;$('sv').textContent=s;
+OPS.forEach(function(o){if(!act[o[0]])return;if(!(val[o[0]+'a']||'').trim()){w.push(z?o[2]:o[3]);return}L.push(fill(o[z?5:6],o[0],z))});
+if(!L.length){$('out').textContent=z?'請先在左側點開至少一項修改並填寫內容，指令會即時顯示在這裡。'+(w.length?'\n\n⚠ 尚未填寫：'+w.join('、'):''):'Open at least one edit on the left and fill it in.'+(w.length?'\n\nStill empty: '+w.join(', '):'');return}
+var t=[z?'請以我上傳的這張圖片為基礎進行編輯，不要重新創作一張全新的圖：':'Edit the image I uploaded, using it as the base. Do not create a brand-new image:'];
+L.forEach(function(x,i){t.push((i+1)+'. '+x)});
+if(keep.length)t.push(z?'請務必保持不變：'+keep.map(function(i){return KP[i][0]}).join('、')+'。':'Keep unchanged: '+keep.map(function(i){return KP[i][1]}).join(', ')+'.');
+var d=s<35?(z?'輕微微調':'subtle tweaks'):s<70?(z?'中等幅度':'moderate'):(z?'大幅改造':'major transformation');
+t.push(z?'修改幅度：'+d+'。':'Edit strength: '+d+'.');
+if($('ex').value.trim())t.push((z?'補充要求：':'Extra requirements: ')+$('ex').value.trim()+(z?'。':'.'));
+if($('ng').value.trim())t.push((z?'請避免：':'Avoid: ')+$('ng').value.trim()+(z?'。':'.'));
+t.push(z?'請直接輸出編輯後的圖片，並保持原圖的畫質與清晰度。':'Output the edited image directly and keep the original quality and sharpness.');
+$('out').textContent=t.join('\n')+(w.length?'\n\n⚠ 以下項目尚未填寫，已略過：'+w.join(z?'、':', '):'')}
+$('cp').onclick=function(){var t=$('out').textContent,m=$('ms');function ok(){m.textContent='✅ 已複製！記得在 ChatGPT 先附上原圖再貼上。'}
+function fb(){var r=document.createRange();r.selectNodeContents($('out'));var q=getSelection();q.removeAllRanges();q.addRange(r);try{document.execCommand('copy');ok()}catch(x){m.textContent='請手動選取文字複製'}}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}};
+/* ===== 數量擴充：300 快速主題、各項目選項池（每次隨機顯示 10 個） ===== */
+function sample(n,k){var s=[];while(s.length<k){var x=Math.floor(Math.random()*n);if(s.indexOf(x)<0)s.push(x)}return s}
+function P(s){return s.split('|').map(function(x){return x.split(':')})}
+function X(f,a,b){var r=[];a.forEach(function(x){b.forEach(function(y){r.push(f(x,y))})});return r}
+var PO={};
+PO.bga=X(function(p,a){return [a[0]+p[0],'a '+a[1]+' '+p[1]]},P('海邊:beach|森林:forest|城市街道:city street|校園操場:school playground|教室:classroom|圖書館:library|咖啡館:cafe|山頂:mountain summit|湖畔:lakeside|花海:flower field|日式庭園:Japanese garden|老街:old street|夜市:night market|屋頂天台:rooftop|火車站:train station|雲端天空:sky above the clouds|太空站:space station|海底世界:underwater world|魔法城堡:magical castle|沙漠:desert'),P('黃昏的:golden-hour|清晨薄霧中的:misty morning|下雨的:rainy|星空下的:starry-night|飄雪的:snowy'));
+PO.rma=X(function(o,q){return [q[0]+o[0],o[1]+' '+q[1]]},P('路人:passers-by|汽車:cars|機車:scooters|腳踏車:bicycles|電線:power lines|電線桿:utility poles|垃圾桶:trash cans|招牌:signs|廣告看板:billboards|行李:luggage|雜物:clutter|盆栽:potted plants|椅子:chairs|紙屑:litter|飛鳥:birds|雲朵:clouds|路燈:street lamps|路障:barriers|旗幟:flags|護欄:railings|陬生人:strangers|樹枝:branches|攝影器材:camera gear|帳篷:tents|玻璃反光:glass reflections'),P('背景中的:in the background|角落的:in the corner|遠處的:in the distance|前景的:in the foreground'));
+PO.adda=X(function(n,a){return [a[0]+n[0],'a '+a[1]+' '+n[1]]},P('小狗:puppy|小貓:kitten|蝴蝶:butterfly|氣球:balloon|花束:bouquet|雨傘:umbrella|風箏:kite|相機:camera|咖啡杯:coffee cup|書本:book|燈籠:lantern|星星:star|彩虹:rainbow|小鳥:bird|帽子:hat|圍巾:scarf|蛋糕:cake|長椅:bench|腳踏車:bicycle|機器人:robot'),P('可愛的:cute|發光的:glowing|復古的:vintage|迷你的:tiny|彩色的:colorful'));
+PO.sta=X(function(m,t){return [t[0]+m[0],t[1]+' '+m[1]]},P('油畫:oil painting|水彩:watercolor painting|水墨畫:Chinese ink wash painting|鉛筆素描:pencil sketch|像素畫:pixel art|黏土動畫:claymation|漫畫:comic book art|日系動畫:anime style|3D 渲染:3D render|浮世繪:ukiyo-e print'),P('柔和粉彩:soft pastel|復古懷舊:vintage retro|夢幻童話:dreamy fairytale|極簡:minimalist|魔幻奇幻:fantasy|暗黑氛圍:dark moody|霓虹未來:neon futuristic|可愛萌系:kawaii cute|華麗細膩:ornate highly detailed|日系清新:fresh Japanese'));
+PO.coa=X(function(l,t){return [l[0]+'（'+t[0]+'光線）',l[1]+' with '+t[1]+' lighting']},P('暖色調:warm tones|冷色調:cool tones|復古底片:a vintage film look|電影感調色:cinematic color grading|黑白:black and white|霓虹色調:neon tones|粉彩色調:pastel tones|高對比:high contrast|低飽和:muted low saturation|夢幻柔光:dreamy soft glow'),P('清晨:sunrise|黃昏:sunset|夜晚:night|陰天:overcast|正午:midday'));
+PO.pta=P('自然美肌去瑕疵:natural skin retouching and blemish removal|去黑眼圈:remove dark circles|淡妝:light makeup|眼神更明亮:brighter eyes|去除油光:remove facial shine|膚色均勻:even skin tone|唇色自然:natural lip color|睫毛更自然:more natural eyelashes|眉形整齊:neat eyebrows|臉部立體光影:subtle facial contouring light')
+.concat(P('栗棕色:chestnut brown|黑色:black|金色:blonde|銀灰色:silver gray|粉紅色:pink|藍色:blue|紅棕色:auburn|紫色:purple|深藍黑:deep blue-black|淺金色:light blonde').map(function(x){return ['換成'+x[0]+'頭髮','change the hair color to '+x[1]]}))
+.concat(P('短髮:short hair|長直髮:long straight hair|捲髮:curly hair|馬尾:a ponytail|丸子頭:a bun|雙馬尾:twin tails|編髮:braided hair|鮑伯頭:a bob cut|波浪長髮:long wavy hair|瀏海造型:bangs').map(function(x){return ['換成'+x[0],'change the hairstyle to '+x[1]]}))
+.concat(P('學生制服:a school uniform|西裝:a suit|運動服:sportswear|和服:a kimono|T恤牛仔褲:a T-shirt and jeans|洋裝:a dress|毛衣:a sweater|夾克:a jacket|畢業袍:a graduation gown|白襯衫:a white shirt').map(function(x){return ['服裝換成'+x[0],'change the outfit to '+x[1]]}))
+.concat(P('自然微笑:a natural smile|開懷大笑:a big laugh|戴眼鏡:glasses|戴帽子:a hat|戴耳機:headphones|戴圍巾:a scarf|戴墨鏡:sunglasses|戴耳環:earrings|戴髮飾:a hair accessory|戴棒球帽:a baseball cap').map(function(x){return ['加入／調整：'+x[0],'add or adjust: '+x[1]]}));
+PO.rta=X(function(t,g){return [t[0]+'（'+g[0]+'）',t[1]+' ('+g[1]+')']},P('老照片修復並上色:restore the old photo and colorize it|去除雜訊:remove noise|去除模糊:deblur|修補摺痕與刮痕:repair creases and scratches|提升解析度:upscale the resolution|提高銳利度:enhance sharpness|修復褪色:restore faded colors|修補破損缺角:repair torn or missing corners|去除霧霾:remove haze|修正曝光:fix exposure'),P('人像照:portrait photo|風景照:landscape photo|建築照:architecture photo|文件掃描:scanned document|食物照:food photo'));
+var ALOC=P('畫面右下角:the bottom right corner|人物旁邊:next to the person|前景草地上:on the grass in the foreground|背景遠處:far in the background|畫面左上方的天空:in the sky at the upper left');
+var EXT=P('左右自然延伸背景:extend the background naturally to left and right|向上延伸更多天空:extend more sky upward|向下延伸更多地面:extend more ground downward|四周均勻延伸:extend evenly in all directions|向左延伸更寬的場景:extend a wider scene to the left|向右延伸更寬的場景:extend a wider scene to the right');
+var TXS=P('置中上方、白色粗體、帶陰影:top center, bold white, with shadow|左下角、手寫字體:bottom left, handwritten font|置中下方、細黑體:bottom center, thin black sans-serif|右上角、霓虹發光字:top right, glowing neon text|正中央、大標題、復古字體:center, large title, retro font|底部橫幅、白底黑字:bottom banner, black text on white');
+var TXT='夏日回憶|Happy Birthday|畢業快樂|Good Morning|我們的旅行|生日快樂|Best Friends|加油！|Summer Vibes|週末愉快|New Year 2027|謝謝你|Merry Christmas|青春|Dream Big|日常小確幸|Hello Taipei|我愛台灣|Cheers!|Time to Shine|第一名|Congratulations|晚安|一起去冒險|Memory Lane|Enjoy Life|笑一個|Team Spirit|最棒的一天|Welcome'.split('|');
+var RAT=['16:9','9:16','1:1','3:2','2:3'];
+Object.keys(PO).forEach(function(k){PO[k].forEach(function(x){EN[x[0]]=x[1]})});
+[ALOC,EXT,TXS].forEach(function(a){a.forEach(function(x){EN[x[0]]=x[1]})});
+var PK=['bga','rma','adda','sta','coa','pta','rta'],SH={};
+PK.forEach(function(key){var id=key.slice(0,-1),inp=$('i_'+id+'a'),old=inp.nextElementSibling;if(old&&old.classList.contains('chips'))old.remove();inp.insertAdjacentHTML('afterend','<div class="chips" id="ch_'+key+'"></div>');SH[key]=sample(PO[key].length,10)});
+function drawPool(key){var id=key.slice(0,-1),pool=PO[key],cur=val[id+'a']||'',L=SH[key].map(function(i){return pool[i][0]});
+if(cur&&EN[cur]&&L.indexOf(cur)<0)L.unshift(cur);
+$('ch_'+key).innerHTML=L.map(function(z){return '<button class="chip'+(z===cur?' on':'')+'" data-o="'+id+'" data-k="a" data-v="'+z+'">'+z+'</button>'}).join('')+'<button class="btn" data-rr="'+key+'" style="padding:3px 10px;font-size:12.5px">🔀 換10個（共'+pool.length+'）</button>'}
+var _ui=ui;ui=function(){PK.forEach(drawPool);_ui()};
+$('ops').addEventListener('click',function(e){var b=e.target.closest('[data-rr]');if(!b)return;SH[b.dataset.rr]=sample(PO[b.dataset.rr].length,10);ui()});
+var KN=[['🌄','換背景'],['🧹','移除'],['➕','新增'],['🎨','換風格'],['🌈','調色'],['🧑','人像'],['🛠️','修復'],['📐','擴圖'],['🔤','加文字'],['🌄🌈','背景＋調色']];
+function TH(i){var k=i%10,v=Math.floor(i/10),o={},kp=[0,5],s=60,l;
+if(k===0){l=PO.bga[v*3][0];o.bg={a:l};kp=[0,5,7]}
+else if(k===1){l=PO.rma[v*3][0];o.rm={a:l};kp=[0,1,3];s=30}
+else if(k===2){l=PO.adda[v*3][0];o.add={a:l,b:ALOC[v%5][0]};kp=[0,1,3];s=40}
+else if(k===3){l=PO.sta[v*3][0];o.st={a:l};kp=[0,1,5];s=80}
+else if(k===4){l=PO.coa[v][0];o.co={a:l};kp=[0,1,2];s=50}
+else if(k===5){l=PO.pta[v][0];o.pt={a:l};kp=[0,3];s=30}
+else if(k===6){l=PO.rta[v][0];o.rt={a:l};kp=[0,1,5];s=50}
+else if(k===7){l=RAT[v%5]+'・'+EXT[Math.floor(v/5)][0];o.op={a:RAT[v%5],b:EXT[Math.floor(v/5)][0]};kp=[0,1,3];s=50}
+else if(k===8){l='「'+TXT[v]+'」';o.tx={a:TXT[v],b:TXS[v%6][0]};kp=[1,3];s=40}
+else{l=PO.bga[v*3+1][0]+'＋調色';o.bg={a:PO.bga[v*3+1][0]};o.co={a:PO.coa[(v*7)%50][0]};kp=[0,5,7];s=60}
+return {lab:KN[k][0]+KN[k][1]+'·'+l,o:o,kp:kp,s:s}}
+var ts=sample(300,10);
+function drawT(){$('pre').innerHTML=ts.map(function(i){return '<button class="btn" data-t="'+i+'">'+TH(i).lab+'</button>'}).join('')+'<button class="btn" data-tr="1">🔀 換一批</button>'}
+$('pre').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.tr){ts=sample(300,10);drawT();return}
+if(b.dataset.t===undefined)return;var t=TH(+b.dataset.t);reset(true);Object.keys(t.o).forEach(function(id){act[id]=true;Object.keys(t.o[id]).forEach(function(k){val[id+k]=t.o[id][k];$('i_'+id+k).value=t.o[id][k]})});keep=t.kp.slice();$('sl').value=t.s;ui();$('ms').textContent='已套用主題，可再增減項目或修改文字。'};
+drawT();
+Array.prototype.forEach.call(document.querySelectorAll('.card .l'),function(x){if(x.textContent.indexOf('快速範本')>-1)x.innerHTML='✨ 快速主題 <small>（共 300 個，每次開啟隨機顯示 10 個）</small>'});
+ui();
+
+})(window.__mk("edit"));</script>
+<script>(function(document){
+
+(function(){
+var F=function(i){return document.getElementById(i)},fl='zh',urls={};
+var AS=[['色彩配色','color palette'],['筆觸與線條','brushwork and line quality'],['材質與質感','texture and material feel'],['光影與氛圍','lighting and atmosphere'],['構圖與鏡頭','composition and camera angle'],['人物比例與造型','character proportions and design'],['背景處理方式','background treatment'],['陰影與高光','shadows and highlights'],['色彩飽和度與對比','color saturation and contrast'],['細節繁簡程度','level of detail'],['畫面氛圍與情緒','mood and emotional tone'],['顆粒與噪點質感','grain and noise texture'],['邊緣與輪廓處理','edge and outline treatment'],['裝飾元素與圖案','decorative elements and patterns'],['空間景深與透視','depth and perspective']],on=[0,1,3];
+F('fAs').innerHTML=AS.map(function(a,i){return '<button class="fc'+(on.indexOf(i)>-1?' on':'')+'" data-i="'+i+'">'+a[0]+'</button>'}).join('');
+F('fAs').onclick=function(e){var b=e.target.closest('.fc');if(!b)return;var i=+b.dataset.i,p=on.indexOf(i);if(p>-1)on.splice(p,1);else on.push(i);b.classList.toggle('on');gen()};
+['fM','fA','fB'].forEach(function(id){F(id).onchange=function(){var f=this.files[0],im=F(id+'p');if(urls[id])URL.revokeObjectURL(urls[id]);if(f){urls[id]=URL.createObjectURL(f);im.src=urls[id];im.style.display='block'}else{urls[id]=0;im.style.display='none'}gen()}});
+['fAn','fBn','fX','fN','fS','fRt','fR2'].forEach(function(id){F(id).addEventListener('input',gen);F(id).addEventListener('change',gen)});
+F('fL').onclick=function(e){var b=e.target.closest('button');if(!b)return;fl=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});gen()};
+function gen(){var v=function(i){return F(i).value.trim()},z=fl==='zh',hM=!!urls.fM,hA=!!urls.fA,hB=!!urls.fB,s=+F('fS').value,r=+F('fRt').value;
+F('fBw').style.display=hB?'block':'none';F('fSv').textContent=s+(s>100?'（強化區 +'+(s-100)+'）':'');F('fRv').textContent=r+'% A ／ '+(100-r)+'% B';
+if(!hM||!hA){F('fO').textContent=z?'請先上傳「主圖」與「風格圖 A」，指令會在這裡產生（風格圖 B 可不填）。':'Upload the main image and style image A to generate the prompt (style image B is optional).';return}
+var as=on.map(function(i){return AS[i][z?0:1]}).join(z?'、':', ')||(z?'整體視覺風格':'overall visual style'),nA=v('fAn'),nB=v('fBn'),t=[],
+w=s<35?(z?'輕微':'subtle'):s<70?(z?'中等':'moderate'):s<=100?(z?'強烈':'strong'):s<=150?(z?'極強，超越一般強度':'very strong, beyond the normal level'):(z?'極致強化，風格特徵要非常誇張、鮮明，幾乎完全風格化':'maximum, extremely exaggerated and vivid, almost fully stylized');
+if(z){t.push('請根據我依序上傳的 '+(hB?3:2)+' 張圖片，生成一張全新的融合圖片：');
+t.push('1. 第 1 張【主圖】：保留主要主體、人物／物件與基本構圖。');
+t.push('2. 第 2 張【風格圖 A】'+(nA?'（'+nA+'）':'')+'：學習它的'+as+'。');
+if(hB){t.push('3. 第 3 張【風格圖 B】'+(nB?'（'+nB+'）':'')+'：同樣學習它的'+as+'。');t.push('融合比例：風格 A 約 '+r+'%、風格 B 約 '+(100-r)+'%，自然混合成一種和諧的新風格，不要只是拼貼或左右並排。')}
+t.push('整體風格化程度：'+w+'（'+s+'%）。');
+if(v('fX'))t.push('補充要求：'+v('fX')+'。');if(v('fN'))t.push('請避免：'+v('fN')+'。');
+if(F('fR2').value)t.push('圖片比例：'+F('fR2').value+'。');
+t.push('請直接生成圖片，不要直接複製原圖，也不要加入浮水印。')}
+else{t.push('Using the '+(hB?3:2)+' images I upload in order, create one brand-new fused image:');
+t.push('1. Image 1 is the MAIN image: keep its main subject, characters/objects and basic composition.');
+t.push('2. Image 2 is STYLE image A'+(nA?' ('+nA+')':'')+': learn its '+as+'.');
+if(hB){t.push('3. Image 3 is STYLE image B'+(nB?' ('+nB+')':'')+': also learn its '+as+'.');t.push('Blend ratio: about '+r+'% style A and '+(100-r)+'% style B, merged naturally into one harmonious new style, not a collage or side-by-side layout.')}
+t.push('Overall stylization strength: '+w+' ('+s+'%).');
+if(v('fX'))t.push('Extra requirements: '+v('fX')+'.');if(v('fN'))t.push('Avoid: '+v('fN')+'.');
+if(F('fR2').value)t.push('Aspect ratio: '+F('fR2').value+'.');
+t.push('Generate the image directly; do not simply copy the original images and add no watermark.')}
+F('fO').textContent=t.join('\n')}
+F('fCopy').onclick=function(){var t=F('fO').textContent,m=F('fMsg');function fb(){var r=document.createRange();r.selectNodeContents(F('fO'));var q=getSelection();q.removeAllRanges();q.addRange(r);try{document.execCommand('copy');m.textContent='✅ 已複製！記得先在 ChatGPT 依序上傳圖片再貼上。'}catch(x){m.textContent='請手動選取文字複製'}}
+try{navigator.clipboard.writeText(t).then(function(){m.textContent='✅ 已複製！記得先在 ChatGPT 依序上傳圖片再貼上。'},fb)}catch(x){fb()}};
+gen();
+})();
+
+})(window.__mk("fusion"));</script>
+<script>(function(document){
+
+var $=function(i){return document.getElementById(i)};
+var FM=[['分鏡腳本','storyboard','逐鏡頭規劃畫面、運鏡、動作'],['影片提示詞','video','貼到 Sora 等 AI 影片工具'],['序列幀圖','sprite','Sprite Sheet，可做成 GIF'],['程式動畫','code','單一檔案，瀏覽器直接開'],['角色設定表','char','三視圖、表情、色票、動作表']];
+var G={
+style:[['2D 手繪動畫','2D hand-drawn animation'],['日系動畫','Japanese anime style'],['3D 皮克斯風','Pixar-style 3D animation'],['像素動畫','pixel art animation'],['黏土定格','claymation stop-motion'],['剪紙動畫','paper cut-out animation'],['扁平動態圖形','flat motion graphics'],['水彩動畫','watercolor animation'],['賽博龐克','cyberpunk animation'],['吉卜力風','Ghibli-inspired animation'],['火柴人','stick figure animation'],['Q 版萌系','chibi kawaii animation']],
+ratio:[['16:9 橫式','16:9'],['9:16 直式','9:16'],['1:1 正方形','1:1'],['4:3','4:3']],
+cam:[['固定機位','static shot'],['慢慢推近','slow push-in'],['拉遠','pull-out'],['橫搖','pan'],['跟拍','tracking shot'],['俯瞰','top-down view'],['環繞','orbit'],['手持晃動','handheld shake']],
+mot:[['緩慢柔和','slow and smooth'],['快節奏','fast-paced'],['Q 彈有彈性','bouncy squash-and-stretch'],['彈跳','hopping'],['漸入漸出','ease-in-out'],['戲劇性停頓','dramatic pauses'],['流暢連貫','fluid and continuous']],
+mood:[['輕快歡樂','cheerful'],['溫馨','warm'],['史詩壯闊','epic'],['神秘','mysterious'],['搞笑','comedic'],['夢幻','dreamy'],['緊張','tense'],['療癒','soothing']]};
+var MU={style:0,ratio:0,cam:1,mot:1,mood:1};
+var TECH=[['單一 HTML 檔（CSS 動畫）','a single HTML file using CSS animations'],['單一 HTML 檔（Canvas＋JavaScript）','a single HTML file using Canvas and JavaScript'],['SVG 動畫（SMIL／CSS）','an animated SVG using SMIL/CSS'],['單一 HTML 檔（Web Animations API）','a single HTML file using the Web Animations API']];
+var TOP=['一隻小貓追著蝴蝶跑過花田','一顆小種子長成大樹的過程','機器人學會跳舞','雨天裡兩個孩子共撐一把傘','太空人在月球上種花','一杯咖啡的蒸氣變成城市夜景','企鵝在冰面上滑行','書本打開後世界跑出來','校園社團招生宣傳動畫','Logo 開場動畫（光點聚合成標誌）','生日快樂祝福動畫','倒數 10 秒的跨年動畫'];
+var S={fm:0,tech:0,style:[1],ratio:[0],cam:[],mot:[],mood:[]},lang='zh';
+var PR=[['🐱 小貓追蝴蝶',0,2,[0],[2],2,[0],[2,1],[0],8],['🌱 種子長成大樹',1,0,[9],[0],20,[1,2],[0,4],[1,5],6],['🤖 機器人跳舞',2,3,[6],[0],8,[0],[2,6],[0],6],['🚀 月球種花',4,1,[2],[0],12,[1,6],[0],[5,1],6],['🎬 Logo 開場',9,3,[6],[0],5,[0],[4,6],[2],6],['🎂 生日祝福',10,3,[11],[1],8,[0],[2],[0,1],6],['🎓 社團招生',8,0,[1],[1],30,[4,3],[1],[0,2],8],['🐧 企鵝滑冰',6,1,[4],[0],10,[4],[3,2],[0,4],6]];
+function chips(id,arr,key,multi){$(id).innerHTML=arr.map(function(a,i){return '<button class="chip" data-g="'+key+'" data-i="'+i+'">'+a[0]+'</button>'}).join('')}
+Object.keys(G).forEach(function(k){chips('g_'+k,G[k],k)});chips('tc',TECH,'tech');
+$('tpc').innerHTML=TOP.slice(0,6).map(function(t,i){return '<button class="chip" data-t="'+i+'">'+t+'</button>'}).join('');
+$('fm').innerHTML=FM.map(function(f,i){return '<button data-f="'+i+'"><b>'+f[0]+'</b><span>'+f[2]+'</span></button>'}).join('');
+$('pre').innerHTML=PR.map(function(p,i){return '<button class="btn" data-p="'+i+'">'+p[0]+'</button>'}).join('');
+function ui(){document.querySelectorAll('#fm button').forEach(function(b){b.classList.toggle('on',+b.dataset.f===S.fm)});
+document.querySelectorAll('.chip[data-g]').forEach(function(c){var g=c.dataset.g,i=+c.dataset.i;c.classList.toggle('on',g==='tech'?S.tech===i:S[g].indexOf(i)>-1)});
+$('tw').style.display=S.fm===3?'block':'none';$('sw').style.display=(S.fm===0||S.fm===2)?'block':'none';$('imw').style.display=S.fm===0?'inline-flex':'none';
+$('sl').textContent=S.fm===2?'序列幀格數':'鏡頭數';gen()}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+if(d.f!==undefined){S.fm=+d.f;ui();return}
+if(d.t!==undefined){$('tp').value=TOP[+d.t];ui();return}
+if(d.g){var i=+d.i;if(d.g==='tech')S.tech=i;else if(MU[d.g]){var p=S[d.g].indexOf(i);if(p>-1)S[d.g].splice(p,1);else S[d.g].push(i)}else S[d.g]=[i];ui();return}
+if(d.p!==undefined){var q=PR[+d.p];$('tp').value=TOP[q[1]];S={fm:q[2],tech:q[2]===3&&q[0].indexOf('Logo')>-1?1:0,style:q[3].slice(),ratio:q[4].slice(),cam:q[6].slice(),mot:q[7].slice(),mood:q[8].slice()};$('du').value=q[5];$('sc').value=q[9];$('lp').checked=false;ui();$('ms').textContent='已套用範本，可再調整各項設定。'}});
+document.addEventListener('input',function(e){var t=e.target;if(['tp','du','sc','fp','ex','ng','lp','au','im'].indexOf(t.id)>-1)gen()});
+$('lg').onclick=function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.v;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});gen()};
+function rnd(n){return Math.floor(Math.random()*n)}
+$('rd').onclick=function(){$('tp').value=TOP[rnd(TOP.length)];S.style=[rnd(12)];S.ratio=[rnd(4)];S.cam=[rnd(8)];S.mot=[rnd(7)];S.mood=[rnd(8)];S.fm=rnd(5);S.tech=rnd(4);$('du').value=3+rnd(20);ui();$('ms').textContent='🎲 已套用隨機靈感。'};
+$('rs').onclick=function(){$('tp').value='';$('ex').value='';$('ng').value='';$('lp').checked=false;$('au').checked=false;$('im').checked=false;$('du').value=10;$('sc').value=6;S={fm:0,tech:0,style:[1],ratio:[0],cam:[],mot:[],mood:[]};ui()};
+function gen(){var z=lang==='zh',L=z?0:1,j=z?'、':', ',v=function(i){return $(i).value.trim()},T=v('tp'),d=+$('du').value,n=+$('sc').value,fps=$('fp').value;
+$('dv').textContent=d+' 秒';$('sv').textContent=n;
+if(!T){$('out').textContent=z?'請先在左側填寫「動畫主題」，指令會即時顯示在這裡。':'Enter an animation topic on the left and the prompt appears here.';return}
+var st=G.style[S.style[0]][L],ra=G.ratio[S.ratio[0]][1],pk=function(k){return S[k].map(function(i){return G[k][i][L]}).join(j)},
+cam=pk('cam'),mot=pk('mot'),mood=pk('mood'),lp=$('lp').checked,au=$('au').checked,im=$('im').checked,t=[];
+var ex=v('ex'),ng=v('ng');
+if(z){
+if(S.fm===0){t.push('請幫我設計一支約 '+d+' 秒的動畫分鏡腳本，主題：'+T+'。');
+t.push('請分成 '+n+' 個鏡頭，用表格列出：鏡號、時間長度、畫面描述、運鏡、角色動作'+(au?'、音效／配樂':'')+'、轉場。');
+t.push('動畫風格：'+st+'；畫面比例：'+ra+'；幀率：'+fps+' fps。');
+if(cam)t.push('鏡頭語言：'+cam+'。');if(mot)t.push('動作節奏：'+mot+'。');if(mood)t.push('整體氛圍：'+mood+'。');
+if(lp)t.push('結尾要能銜接開頭，形成無縫循環。');
+if(im)t.push('請同時為每個鏡頭各畫一張分鏡草圖，角色與場景在所有圖中保持一致。');
+t.push('最後附上一段可直接給繪圖／影片工具使用的整體風格提示詞。')}
+else if(S.fm===1){t.push('請為我撰寫可直接貼到 AI 影片生成工具（如 Sora）的影片提示詞，並提供「精簡版」與「詳細版」各一份。');
+t.push('內容：'+T+'。長度約 '+d+' 秒，畫面比例 '+ra+'，'+fps+' fps，風格：'+st+'。');
+if(cam)t.push('鏡頭運動：'+cam+'。');if(mot)t.push('動作節奏：'+mot+'。');if(mood)t.push('氛圍：'+mood+'。');
+t.push('提示詞需包含：主體、場景、動作、鏡頭運動、光線、風格，以及依秒數排列的時間順序（第幾秒發生什麼）。');
+if(lp)t.push('畫面要能無縫循環。');if(au)t.push('請加入音效與配樂的描述。')}
+else if(S.fm===2){t.push('請生成一張「序列幀 Sprite Sheet」圖片：主題為「'+T+'」。');
+t.push('共 '+n+' 格，整齊排成網格，每格大小一致、背景乾淨單色。同一角色在每格依序做出連續動作，連起來可成為 '+fps+' fps、約 '+d+' 秒'+(lp?'的無縫循環':'')+'的動畫。');
+t.push('風格：'+st+'；整體比例：'+ra+'。');if(mot)t.push('動作節奏：'+mot+'。');if(mood)t.push('氛圍：'+mood+'。');
+t.push('每格角色的大小與位置必須一致，不要加入文字或格線標號。')}
+else if(S.fm===3){t.push('請幫我寫一個可以直接用瀏覽器開啟的動畫，使用'+TECH[S.tech][0]+'。主題：'+T+'。');
+t.push('長度約 '+d+' 秒，'+(lp?'無限循環播放':'播放一次後停止，並提供「重播」按鈕')+'；風格：'+st+'；尺寸比例：'+ra+'。');
+if(mot)t.push('動作節奏：'+mot+'（請用適當的 easing 曲線表現）。');if(mood)t.push('氛圍：'+mood+'。');if(cam)t.push('鏡頭感：'+cam+'。');
+t.push('需求：程式碼附簡短註解；開頭放可調整的參數（顏色、速度、大小）；不依賴外部圖檔或套件；支援手機與桌機。完成後簡單說明如何修改速度與顏色。')}
+else{t.push('請設計動畫角色設定表：主題「'+T+'」，風格：'+st+'。');
+t.push('內容包含：1) 角色三視圖（正面、側面、背面）與表情表；2) 色票（附色碼）；3) 基本動作表（待機、走路、跑步、跳躍、開心、驚訝）；4) 角色個性與動作特色。');
+if(mot)t.push('動作特色：'+mot+'。');if(mood)t.push('氣質：'+mood+'。');t.push('背景乾淨、排版整齊，角色在所有圖中保持一致。')}
+if(ex)t.push('補充要求：'+ex+'。');if(ng)t.push('請避免：'+ng+'。')}
+else{
+if(S.fm===0){t.push('Design an animation storyboard of about '+d+' seconds. Topic: '+T+'.');
+t.push('Break it into '+n+' shots and list them in a table: shot number, duration, visual description, camera move, character action'+(au?', sound/music':'')+', transition.');
+t.push('Animation style: '+st+'; aspect ratio: '+ra+'; frame rate: '+fps+' fps.');
+if(cam)t.push('Camera: '+cam+'.');if(mot)t.push('Motion feel: '+mot+'.');if(mood)t.push('Mood: '+mood+'.');
+if(lp)t.push('The ending should connect to the beginning for a seamless loop.');
+if(im)t.push('Also draw one storyboard sketch per shot, keeping characters and scenes consistent.');
+t.push('Finish with one overall style prompt I can give to an image or video tool.')}
+else if(S.fm===1){t.push('Write a prompt I can paste into an AI video generator (such as Sora). Give both a short version and a detailed version.');
+t.push('Content: '+T+'. About '+d+' seconds, aspect ratio '+ra+', '+fps+' fps, style: '+st+'.');
+if(cam)t.push('Camera movement: '+cam+'.');if(mot)t.push('Motion feel: '+mot+'.');if(mood)t.push('Mood: '+mood+'.');
+t.push('Include subject, setting, action, camera movement, lighting, style and a second-by-second timeline of what happens.');
+if(lp)t.push('Make it loop seamlessly.');if(au)t.push('Describe the sound effects and music too.')}
+else if(S.fm===2){t.push('Generate one sprite sheet image of: '+T+'.');
+t.push(n+' frames in a neat grid, equal cell size, clean solid background. The same character performs a continuous action across the frames so that played at '+fps+' fps it forms an animation of about '+d+' seconds'+(lp?', looping seamlessly':'')+'.');
+t.push('Style: '+st+'; overall aspect ratio: '+ra+'.');if(mot)t.push('Motion feel: '+mot+'.');if(mood)t.push('Mood: '+mood+'.');
+t.push('Keep the character size and position identical in every cell, with no text or frame numbers.')}
+else if(S.fm===3){t.push('Write an animation I can open directly in a browser, as '+TECH[S.tech][1]+'. Topic: '+T+'.');
+t.push('About '+d+' seconds, '+(lp?'playing in an endless loop':'playing once and then stopping, with a Replay button')+'; style: '+st+'; aspect ratio: '+ra+'.');
+if(mot)t.push('Motion feel: '+mot+' (use suitable easing curves).');if(mood)t.push('Mood: '+mood+'.');if(cam)t.push('Camera feel: '+cam+'.');
+t.push('Requirements: short code comments; adjustable parameters (colors, speed, size) at the top; no external images or libraries; works on mobile and desktop. Briefly explain how to change speed and colors.')}
+else{t.push('Design an animation character sheet. Topic: '+T+'. Style: '+st+'.');
+t.push('Include: 1) front, side and back views plus an expression sheet; 2) a color palette with hex codes; 3) a basic action sheet (idle, walk, run, jump, happy, surprised); 4) personality and movement traits.');
+if(mot)t.push('Movement traits: '+mot+'.');if(mood)t.push('Personality feel: '+mood+'.');t.push('Clean background and neat layout, with the character consistent across all views.')}
+if(ex)t.push('Extra requirements: '+ex+'.');if(ng)t.push('Avoid: '+ng+'.')}
+$('out').textContent=t.join('\n')}
+$('cp').onclick=function(){var t=$('out').textContent,m=$('ms');function ok(){m.textContent='✅ 已複製！貼到 ChatGPT 送出即可。'}
+function fb(){var r=document.createRange();r.selectNodeContents($('out'));var q=getSelection();q.removeAllRanges();q.addRange(r);try{document.execCommand('copy');ok()}catch(x){m.textContent='請手動選取文字複製'}}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}};
+/* ===== 擴充：300 快速範本、100 動畫主題、100 動畫風格（每次隨機顯示 10 個） ===== */
+function sample(n,k){var s=[];while(s.length<k){var x=Math.floor(Math.random()*n);if(s.indexOf(x)<0)s.push(x)}return s}
+var CH=['小貓','小狗','機器人','小企鵝','小狐狸','小女孩','小男孩','小恐龍','太空人','小熊'];
+var AK=['在雨中跳舞','追著氣球跑','發現一個神秘盒子','飛上天空','學會騎腳踏車','搭乘火車旅行','在星空下許願','和朋友一起慶祝','種下一顆種子','尋找回家的路'];
+var TP100=[];CH.forEach(function(c){AK.forEach(function(a){TP100.push(c+a)})});
+var tsh=sample(100,10);
+function drawTp(){$('tpc').innerHTML=tsh.map(function(i){return '<button class="chip" data-tp="'+i+'">'+TP100[i]+'</button>'}).join('')+'<button class="btn" data-rr="tp" style="padding:3px 10px;font-size:12.5px">🔀 換10個（共100）</button>'}
+$('tpc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.rr){tsh=sample(100,10);drawTp();return}if(b.dataset.tp!==undefined){$('tp').value=TP100[+b.dataset.tp];gen()}});
+var MDa=[['2D 手繪動畫','2D hand-drawn animation'],['日系動畫','Japanese anime'],['3D 動畫','3D animation'],['像素動畫','pixel art animation'],['黏土定格','claymation stop-motion'],['剪紙動畫','paper cut-out animation'],['扁平動態圖形','flat motion graphics'],['水彩動畫','watercolor animation'],['火柴人動畫','stick figure animation'],['粉筆黑板動畫','chalkboard animation']];
+var TRa=[['復古懷舊','vintage retro'],['夢幻童話','dreamy fairytale'],['柔和粉彩','soft pastel'],['霓虹未來','neon futuristic'],['暗黑氛圍','dark moody'],['可愛萌系','kawaii cute'],['極簡','minimalist'],['華麗細膩','ornate highly detailed'],['日系清新','fresh Japanese'],['熱血動感','energetic dynamic']];
+var st0=G.style.length;
+TRa.forEach(function(t){MDa.forEach(function(m){G.style.push([t[0]+m[0],t[1]+' '+m[1]])})});
+var ssh=sample(100,10).map(function(x){return x+st0});
+function drawSt(){var L=S.style.filter(function(i){return ssh.indexOf(i)<0}).concat(ssh);
+$('g_style').innerHTML=L.map(function(i){return '<button class="chip" data-g="style" data-i="'+i+'">'+G.style[i][0]+'</button>'}).join('')+'<button class="btn" data-rr="st" style="padding:3px 10px;font-size:12.5px">🔀 換10個（共100種）</button>'}
+$('g_style').addEventListener('click',function(e){if(e.target.closest('[data-rr]')){ssh=sample(100,10).map(function(x){return x+st0});ui()}});
+var _u=ui;ui=function(){drawSt();_u()};
+var FE=['🎞️','🎥','🧩','💻','🧍'],DUR=[3,5,8,10,12,15,20,30];
+function TH(i){var f=i%5,v=Math.floor(i/5);return {lab:FE[f]+FM[f][0]+'·'+TP100[(v*7+f*13)%100],tp:TP100[(v*7+f*13)%100],fm:f,st:st0+(v*11+f*3)%100,ra:v%4,du:DUR[v%8],cam:[v%8,(v+3)%8],mot:[v%7,(v+2)%7],mood:[v%8],sc:4+v%9,lp:v%3===0,tech:v%4}}
+var ts=sample(300,10);
+function drawT(){$('pre').innerHTML=ts.map(function(i){return '<button class="btn" data-q="'+i+'">'+TH(i).lab+'</button>'}).join('')+'<button class="btn" data-qr="1">🔀 換一批</button>'}
+$('pre').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.qr){ts=sample(300,10);drawT();return}
+if(b.dataset.q===undefined)return;var t=TH(+b.dataset.q);$('tp').value=t.tp;S={fm:t.fm,tech:t.tech,style:[t.st],ratio:[t.ra],cam:t.cam,mot:t.mot,mood:t.mood};$('du').value=t.du;$('sc').value=t.sc;$('lp').checked=t.lp;ui();$('ms').textContent='已套用範本，可再調整各項設定。'};
+Array.prototype.forEach.call(document.querySelectorAll('.card .l'),function(x){var s=x.textContent;if(s.indexOf('快速範本')>-1)x.innerHTML='✨ 快速範本 <small>（共 300 個，每次開啟隨機顯示 10 個）</small>';else if(s.indexOf('①')>-1)x.innerHTML='① 動畫主題／內容 <small>（必填；下方 100 個靈感每次隨機顯示 10 個）</small>';else if(s.indexOf('③')>-1)x.innerHTML='③ 動畫風格 <small>（共 100 種，每次隨機顯示 10 種）</small>'});
+drawTp();drawT();
+ui();
+
+})(window.__mk("anim"));</script>
+<script>
+(function(){
+var CSS=':host{--bg:#151514;--card:#1f1f1d;--tx:#eeede8;--mu:#9a9a95;--bd:#34332f;--ac:#ff7a45;--acx:#fff;--chip:#242422}'
++'.wrap{display:none}.x-shell{max-width:1100px;margin:0 auto;padding:14px 12px 40px}'
++'.x-bar{height:10px;border-radius:999px;background:#2b2b29;margin:0 0 18px;overflow:hidden}.x-bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:999px;transition:width .25s}'
++'.x-lay{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}.x-steps{display:flex;flex-direction:column;gap:8px}'
++'.x-st{text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:14px 16px;font:inherit;font-weight:600;cursor:pointer}'
++'.x-st.on{border-color:var(--ac);background:rgba(255,122,69,.16)}'
++'.x-panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;min-width:0}'
++'.x-pt{font-size:22px;margin:0 0 4px}.x-ps{margin:0 0 18px;color:var(--mu);font-size:14px}'
++'.solo>.g>.l:first-child{display:none}.x-body{display:none}.x-body.on{display:block}'
++'.x-panel .card{background:none;border:0;padding:0;margin:0 0 6px}.x-panel .side{position:static}'
++'.x-panel textarea,.x-panel input[type=text],.x-panel select{background:var(--bg);border-radius:14px;padding:13px 15px}'
++'.x-panel .chip,.x-panel .fc,.x-panel .btn{padding-top:6px;padding-bottom:6px}'
++'.x-pv{margin-top:18px;padding:10px 14px;border:1px dashed var(--bd);border-radius:14px;color:var(--mu);font-size:13px;cursor:pointer;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
++'.x-pv.off{display:none}.x-nav{display:flex;justify-content:space-between;margin-top:18px}'
++'.x-btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}.x-btn.nx{background:var(--ac);border-color:var(--ac);color:#fff}.x-btn[disabled]{opacity:.35;cursor:default}'
++'@media(max-width:760px){.x-lay{grid-template-columns:1fr}.x-steps{flex-direction:row;overflow-x:auto;padding-bottom:4px}.x-st{white-space:nowrap}}';
+function G(r,i){return r.getElementById(i).closest('.g')}
+function C(r,i){return r.getElementById(i).closest('.card')}
+function Q(r,s){return r.querySelector(s)}
+function GP(r,i){if(!r._gs)r._gs=[].slice.call(r.getElementById('groups').children);return r._gs[i]}
+var SPEC={
+draw:{out:'out',steps:[
+['快速主題','點一下套用整組設定，再依喜好微調',function(r){return [Q(r,'.rl'),r.getElementById('presets')]}],
+['主體與場景','先把畫面內容說清楚，越具體越好',function(r){return [G(r,'subj'),G(r,'scene')]}],
+['藝術風格','選一種想要的畫風',function(r){return [GP(r,0)]}],
+['氛圍情緒','可複選，決定畫面的感覺',function(r){return [GP(r,1)]}],
+['色調','可複選',function(r){return [GP(r,2)]}],
+['光線','可複選',function(r){return [GP(r,3)]}],
+['構圖／鏡頭','決定視角與景別',function(r){return [GP(r,4)]}],
+['圖片比例','選擇輸出尺寸',function(r){return [GP(r,5)]}],
+['補充與避免','加入特別要求，並排除不想要的內容',function(r){return [G(r,'extra'),G(r,'neg')]}],
+['輸出指令','複製後貼進 ChatGPT 或 Gemini',function(r){return [Q(r,'.side')]}]]},
+edit:{out:'out',steps:[
+['上傳原圖','選擇要修改的圖片（只在瀏覽器預覽）',function(r){return [C(r,'fi')]}],
+['快速主題','點一下套用，再依需求調整',function(r){return [C(r,'pre')]}],
+['選擇修改','可同時選多項，點標題展開',function(r){return [C(r,'ops')]}],
+['保持不變與幅度','設定要保留的內容與修改強度',function(r){return [C(r,'kp')]}],
+['輸出指令','複製後貼進 ChatGPT 並附上原圖',function(r){return [Q(r,'.side')]}]]},
+fusion:{out:'fO',steps:[
+['上傳圖片','主圖＋1～2 張風格圖（只在瀏覽器預覽）',function(r){return [Q(r,'.fgrid')]}],
+['風格特徵與強度','選擇要學習的特徵與風格化強度',function(r){return [G(r,'fAs'),G(r,'fS'),r.getElementById('fBw')]}],
+['輸出設定','比例、補充要求與避免項目',function(r){return [G(r,'fR2'),G(r,'fX'),G(r,'fN')]}],
+['輸出指令','依序上傳圖片後貼上指令',function(r){return [r.getElementById('fL').parentNode]}]]},
+anim:{out:'out',steps:[
+['快速範本','點一下套用整組設定',function(r){return [C(r,'pre')]}],
+['主題與產出','決定動畫內容與要 ChatGPT／Gemini 產出什麼',function(r){return [C(r,'tp')]}],
+['風格・比例・長度','畫風、比例、時長與幀率',function(r){return [C(r,'g_style')]}],
+['鏡頭・節奏・氛圍','運鏡、動作節奏與整體氛圍',function(r){return [C(r,'g_cam')]}],
+['輸出指令','複製後直接貼上',function(r){return [Q(r,'.side')]}]]}};
+Object.keys(SPEC).forEach(function(k){
+var r=__sh[k],sp=SPEC[k],pane=Q(r,'.pane'),N=sp.steps.length,cur=0;
+var st=document.createElement('style');st.textContent=CSS;r.appendChild(st);
+var sh=document.createElement('div');sh.className='x-shell';
+sh.innerHTML='<div class="x-bar"><i></i></div><div class="x-lay"><nav class="x-steps"></nav><section class="x-panel"><h2 class="x-pt"></h2><p class="x-ps"></p><div class="x-pb"></div><div class="x-pv" title="點一下前往輸出指令"></div><div class="x-nav"><button class="x-btn pv0">← 上一步</button><button class="x-btn nx">下一步 →</button></div></section></div>';
+var nav=Q(sh,'.x-steps'),pb=Q(sh,'.x-pb'),bodies=[];
+sp.steps.forEach(function(s,i){var b=document.createElement('button');b.className='x-st';b.textContent=(i+1)+' '+s[0];b.onclick=function(){go(i)};nav.appendChild(b);
+var d=document.createElement('div');d.className='x-body'+(k==='draw'&&i>=2&&i<=7?' solo':'');s[2](r).forEach(function(n){if(n)d.appendChild(n)});pb.appendChild(d);bodies.push(d)});
+pane.insertBefore(sh,pane.firstChild);
+var out=r.getElementById(sp.out),pv=Q(sh,'.x-pv');
+function upd(){pv.textContent='📋 目前指令預覽（點一下前往輸出）\n'+out.textContent}
+new MutationObserver(upd).observe(out,{childList:true,characterData:true,subtree:true});
+function go(i){cur=Math.max(0,Math.min(N-1,i));
+nav.querySelectorAll('.x-st').forEach(function(b,j){b.classList.toggle('on',j===cur)});
+bodies.forEach(function(b,j){b.classList.toggle('on',j===cur)});
+Q(sh,'.x-pt').textContent=(cur+1)+' '+sp.steps[cur][0];Q(sh,'.x-ps').textContent=sp.steps[cur][1];
+Q(sh,'.x-bar i').style.width=((cur+1)/N*100)+'%';
+pv.classList.toggle('off',cur===N-1);
+Q(sh,'.pv0').disabled=cur===0;Q(sh,'.nx').disabled=cur===N-1}
+Q(sh,'.pv0').onclick=function(){go(cur-1)};Q(sh,'.nx').onclick=function(){go(cur+1)};pv.onclick=function(){go(N-1)};
+upd();go(0)});
 })();
 </script>
-</body></html>
+</body>
+</html>
