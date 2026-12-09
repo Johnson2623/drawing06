@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c30">
-<title>Nano Banana 3 & ChatGPT 高階繪圖指令工作室 v3.6</title>
+<title>Nano Banana 3 & ChatGPT 高階繪圖指令工作室 v3.6（純文字預設版）</title>
 <style>
 :root{--bg:#0b1424;--surface:#14233a;--surface2:#1b2d47;--stroke:#334961;--text:#f2f6ff;--muted:#adc0d7;--accent:#76d1ff;--accent2:#b1a0ff;--good:#87e2b8;--warn:#f7cf80;--r:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -5%,#233f65 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.shell{max-width:1280px;margin:auto;padding:18px 20px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.top h1{font-size:clamp(21px,3vw,30px);margin:0}.top p{margin:4px 0 0;color:var(--muted);font-size:13px}.pill{display:inline-flex;border:1px solid var(--stroke);padding:5px 10px;border-radius:99px;color:var(--accent);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.83fr);gap:18px;align-items:start}.panel{background:rgba(20,35,58,.93);border:1px solid var(--stroke);border-radius:var(--r);padding:17px;box-shadow:0 14px 40px #0002}.sticky{position:sticky;top:15px}
 .tabs-wrap{position:relative;margin-bottom:12px}
@@ -12,7 +12,7 @@
 .prompt{width:100%;min-height:290px;max-height:42vh;font-size:13px;line-height:1.65;white-space:pre-wrap;border:1px solid #45617e;border-radius:12px;background:#091a2f;color:#eaf4ff;padding:14px;resize:vertical}
 .status{font-size:12px;color:var(--muted);margin-top:8px;min-height:21px}.counter{font-size:12px;color:var(--accent)}.progress{background:#233951;height:9px;border-radius:20px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,#58d2cb,#9ae3a9);width:0;transition:width .2s}.qa-list{display:grid;gap:7px}.qa-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:9px;border:1px solid #40546b;border-radius:9px;background:#102138}.qa-item label{cursor:pointer}.qa-item input{flex-shrink:0}.foot{margin-top:14px;font-size:12px;color:var(--muted)}.righttitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.inlinehelp{background:#1d354d;padding:9px 12px;border-left:3px solid var(--accent);border-radius:7px;color:#d1e5f4;font-size:12px;margin:12px 0}.workflow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.workflow span{padding:6px 9px;background:#1a3349;border-radius:20px;font-size:11px;color:#d5eaff}hr{border:0;border-top:1px solid var(--stroke);margin:17px 0}details{border:1px solid var(--stroke);border-radius:10px;padding:11px;margin-top:10px}summary{cursor:pointer;color:#d7ecff;font-weight:650;font-size:13px}details p{font-size:12px;color:var(--muted);margin:8px 0 0}.hide{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#274960;color:white;border:1px solid #76d1ff;border-radius:100px;padding:10px 18px;z-index:20;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}@media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.assetgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:12px}.top{align-items:start}.prompt{max-height:none}}@media(max-width:560px){.panel{padding:12px}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.assetgrid{grid-template-columns:1fr}.asset{display:grid;grid-template-columns:1fr 115px;column-gap:12px;align-items:start}.asset label,.asset small,.asset input,.asset button{grid-column:1}.asset .preview{grid-column:2;grid-row:1/5;margin:0;aspect-ratio:1}.top h1{font-size:21px}.top .pill{display:none}.btn{flex:1 1 calc(50% - 4px);min-height:42px}.btn.danger{flex:1 1 100%;margin-top:2px}.prompt{min-height:260px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-/* v3.6 精修樣式：用途／輸出內容自動連動、複製摘要提示、防搶捲動與歷史預覽同步 */
+/* v3.6 精修樣式 */
 .layout,.panel,.v2-block,.linked-bar,.step{min-width:0}
 .fileline input[type=file]{min-width:0}
 .linked-bar{margin:11px 0;padding:11px;border-radius:13px;background:#152c46;border:1px solid #456c90}
@@ -60,12 +60,12 @@
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div><h1>🍌 Nano Banana 3 & 高階繪圖指令工作室</h1><p>整合架構 v3.6 · 用途與輸出內容自動連動 · 複製摘要提示 · 防搶捲動與歷史預覽同步</p></div><span class="pill">NB3 精修版 v3.6</span></header>
+<header class="top"><div><h1>🍌 Nano Banana 3 & 高階繪圖指令工作室</h1><p>整合架構 v3.6（純文字生圖預設版）· 預設「全新圖片」與「3:4 直式比例」· 无需上傳參考圖即可直接生圖</p></div><span class="pill">NB3 純文字預設版</span></header>
 <div class="layout"><section class="panel">
 <div class="tabs-wrap"><nav class="tabs" aria-label="製作設定分頁" id="tabs">
 <button class="tab" data-tab="0" aria-selected="true">① 專案與圖片</button><button class="tab" data-tab="1" aria-selected="false">② 角色與保留</button><button class="tab" data-tab="2" aria-selected="false">③ 風格融合</button><button class="tab" data-tab="3" aria-selected="false">④ 構圖色碼字體</button><button class="tab" data-tab="4" aria-selected="false">⑤ 輸出與圖層</button><button class="tab" data-tab="5" aria-selected="false">⑥ 成果與物件修正</button></nav></div>
 
-<div class="step active" data-step="0"><h2>專案設定與參考圖</h2><p class="hint">圖片只在本機預覽，不會自動上傳至任何伺服器。建議先套用下方場景預設，再依序上傳參考圖。</p>
+<div class="step active" data-step="0"><h2>專案設定與參考圖</h2><p class="hint">目前已預設為「全新圖片（純文字生圖）」與「3:4 直式比例」，無需上傳圖片即可直接複製指令生圖；若需參考圖融合亦可隨時切換模式。</p>
 
 <div class="preset-box" aria-label="常見用途與比例快速預設">
   <div class="preset-box-head">
@@ -101,29 +101,29 @@
   <div class="ratio-bar" aria-label="快速切換畫面比例">
     <span class="mini">畫面比例快選：</span>
     <button type="button" class="ratio-chip" data-quick-aspect="1:1">1:1 正方</button>
-    <button type="button" class="ratio-chip" data-quick-aspect="3:4">3:4 立繪</button>
+    <button type="button" class="ratio-chip active" data-quick-aspect="3:4">3:4 立繪</button>
     <button type="button" class="ratio-chip" data-quick-aspect="4:5">4:5 貼文</button>
-    <button type="button" class="ratio-chip active" data-quick-aspect="16:9">16:9 橫幅</button>
+    <button type="button" class="ratio-chip" data-quick-aspect="16:9">16:9 橫幅</button>
     <button type="button" class="ratio-chip" data-quick-aspect="9:16">9:16 手機</button>
     <button type="button" class="ratio-chip" data-quick-aspect="21:9">21:9 寬銀幕</button>
   </div>
 </div>
 
 <div class="grid2"><div class="field"><label for="project">專案名稱</label><input id="project" value="我的高階繪圖專案"></div><div class="field"><label for="targetEngine">目標引擎架構</label><select id="targetEngine"><option value="nb3" selected>Nano Banana 3（支援物件隔離／圖層／SVG／8K）</option><option value="general">通用高階繪圖模型（ChatGPT / Gemini 圖像）</option></select></div></div>
-<div class="grid2"><div class="field"><label for="mode">製作模式</label><select id="mode"><option value="新圖生成">全新圖片</option><option value="主圖局部修改">修改主要圖片</option><option value="主圖＋多風格融合" selected>主圖＋多風格融合</option><option value="同角色系列設計">同角色系列設計</option><option value="遊戲美術資產">遊戲美術資產</option><option value="Live2D 原畫規劃">Live2D 原畫規劃</option></select></div><div class="field"><label for="purpose">用途（自動連動構圖與輸出內容）</label><select id="purpose"><option>角色立繪</option><option>插畫海報</option><option>遊戲背景</option><option>漫畫分鏡</option><option>遊戲道具</option><option>技能特效</option><option>角色表情設定</option><option>角色三視圖</option><option>Sprite Sheet</option><option>Live2D 原畫</option><option>品牌海報與可編輯排版</option></select></div></div>
-<div class="field"><label for="goal">製作目標與核心描述</label><textarea id="goal" rows="3">保留主圖人物的辨識特徵，融合兩種畫風，產生風格一致、可用於遊戲設計的精緻角色插畫。</textarea></div>
-<div class="assetgrid"><div class="asset" id="asset-main"><label for="file-main">主圖（內容基準）</label><input type="file" id="file-main" accept="image/*"><small>角色、姿勢、構圖來源</small><div class="preview" id="preview-main"><span>未選擇主圖</span></div><button class="remove" type="button" data-remove="main">清除圖片</button></div><div class="asset" id="asset-a"><label for="file-a">風格參考 A</label><input type="file" id="file-a" accept="image/*"><small>主要風格、線條或造型</small><div class="preview" id="preview-a"><span>未選擇風格圖 A</span></div><button class="remove" type="button" data-remove="a">清除圖片</button></div><div class="asset" id="asset-b"><label for="file-b">風格參考 B</label><input type="file" id="file-b" accept="image/*"><small>輔助風格、色彩或光影</small><div class="preview" id="preview-b"><span>未選擇風格圖 B</span></div><button class="remove" type="button" data-remove="b">清除圖片</button></div></div>
+<div class="grid2"><div class="field"><label for="mode">製作模式</label><select id="mode"><option value="新圖生成" selected>全新圖片</option><option value="主圖局部修改">修改主要圖片</option><option value="主圖＋多風格融合">主圖＋多風格融合</option><option value="同角色系列設計">同角色系列設計</option><option value="遊戲美術資產">遊戲美術資產</option><option value="Live2D 原畫規劃">Live2D 原畫規劃</option></select></div><div class="field"><label for="purpose">用途（自動連動構圖與輸出內容）</label><select id="purpose"><option>角色立繪</option><option>插畫海報</option><option>遊戲背景</option><option>漫畫分鏡</option><option>遊戲道具</option><option>技能特效</option><option>角色表情設定</option><option>角色三視圖</option><option>Sprite Sheet</option><option>Live2D 原畫</option><option>品牌海報與可編輯排版</option></select></div></div>
+<div class="field"><label for="goal">製作目標與核心描述</label><textarea id="goal" rows="3">融合兩種畫風，創作風格一致、可用於遊戲設計的精緻角色插畫。</textarea></div>
+<div class="assetgrid"><div class="asset" id="asset-main"><label for="file-main">主圖（選填／內容基準）</label><input type="file" id="file-main" accept="image/*"><small>全新圖片模式下可留空</small><div class="preview" id="preview-main"><span>未選擇主圖</span></div><button class="remove" type="button" data-remove="main">清除圖片</button></div><div class="asset" id="asset-a"><label for="file-a">風格參考 A（選填）</label><input type="file" id="file-a" accept="image/*"><small>主要風格、線條或造型</small><div class="preview" id="preview-a"><span>未選擇風格圖 A</span></div><button class="remove" type="button" data-remove="a">清除圖片</button></div><div class="asset" id="asset-b"><label for="file-b">風格參考 B（選填）</label><input type="file" id="file-b" accept="image/*"><small>輔助風格、色彩或光影</small><div class="preview" id="preview-b"><span>未選擇風格圖 B</span></div><button class="remove" type="button" data-remove="b">清除圖片</button></div></div>
 <div id="mainUploadedTip" class="info-banner hide" role="note">
-  <span>🖼️ 已載入主圖！若您只想針對這張主圖做局部修改或單一畫風轉換，可一鍵調整模式：</span>
+  <span>🖼️ 已載入主圖！目前模式為「全新圖片」，若您希望以這張主圖為基準進行編輯或畫風融合，可一鍵切換：</span>
   <div class="actions" style="flex:0 0 auto">
     <button type="button" class="tinybtn" id="quickSwitchEditModeBtn">切為「主圖局部修改」</button>
     <button type="button" class="tinybtn" id="quickSwitchOneStyleBtn">切為「主圖＋一種風格」</button>
   </div>
 </div>
 <div id="assetWarning" class="warn-banner hide" role="alert"></div>
-<div class="inlinehelp">主圖決定「畫什麼」，風格圖決定「怎麼畫」。上傳至 AI 對話時，請依序放入：1.主圖 → 2.風格 A → 3.風格 B，再貼上完整指令。</div></div>
+<div class="inlinehelp">純文字生圖（全新圖片）無需上傳任何圖片，直接複製右側指令貼入 Gemini 或 ChatGPT 即可出圖；若切換為「主圖」相關模式，請依序上傳 1.主圖 → 2.風格 A → 3.風格 B。</div></div>
 
-<div class="step" data-step="1"><h2>角色 DNA 與硬性保留條件</h2><p class="hint">盡量具體地描述不能改變的特徵。若為純風景或無人物場景，可勾選下方「無人物場景」自動排除五官保留。</p>
+<div class="step" data-step="1"><h2>角色 DNA 與硬性保留條件</h2><p class="hint">盡量具體地描述畫面主體與細節特徵。若為純風景或無人物場景，可勾選下方「無人物場景」自動排除五官保留。</p>
 <div class="field">
   <label class="choice"><input id="noCharacterScene" type="checkbox">無人物／純場景模式（自動隱藏人物五官保留衝突，改以構圖與透視為準）</label>
 </div>
@@ -133,8 +133,8 @@
 <div class="field"><label for="forbid">禁止事項（負面約束）</label><textarea id="forbid" rows="3">不可增加人物，不可擅自改變五官、髮型與服裝結構；避免多餘手指、錯誤肢體、不自然透視及拼貼感。</textarea></div>
 <div class="field"><label for="priority">指令優先順序</label><select id="priority"><option>硬性保留 ＞ 內容正確 ＞ 風格表現 ＞ 裝飾細節</option><option>角色辨識 ＞ 美術風格 ＞ 光影特效</option><option>構圖與場景 ＞ 角色細節 ＞ 特效</option></select></div></div>
 
-<div class="step" data-step="2"><h2>多風格融合與參考圖分工</h2><p class="hint">比例代表視覺傾向，不能視為精確可重現的運算權重。若選擇「自訂畫風」，下方將自動顯示自訂畫風名稱欄位。</p>
-<div class="field"><label for="fusionMode">融合設定</label><select id="fusionMode"><option value="one">主圖＋一種風格</option><option value="two" selected>主圖＋兩種風格</option><option value="text">純文字風格融合（無風格圖）</option></select></div>
+<div class="step" data-step="2"><h2>多風格融合與參考圖分工</h2><p class="hint">目前已預設為「純文字風格融合（無風格圖）」，可透過文字指定雙畫風比例與分工，無需上傳風格參考圖。</p>
+<div class="field"><label for="fusionMode">融合設定</label><select id="fusionMode"><option value="one">主圖＋一種風格</option><option value="two">主圖＋兩種風格</option><option value="text" selected>純文字風格融合（無風格圖）</option></select></div>
 <div class="grid2">
   <div class="field">
     <label for="styleA">畫風 A</label>
@@ -177,7 +177,7 @@
   <button type="button" class="chip-btn" id="quickRedoProBtn">🍌 階段二：Redo with Pro 精修（完整質感／2K）</button>
   <button type="button" class="chip-btn" id="quickFinalBtn">✨ 最終定稿：4K 超清升頻輸出</button>
 </div>
-<div class="grid2"><div class="field"><label for="aspect">畫面比例</label><select id="aspect"><option>1:1</option><option>3:4</option><option>4:5</option><option selected>16:9</option><option>9:16</option><option>21:9</option></select></div><div class="field"><label for="background">背景輸出</label><select id="background"><option>保留原背景並調和畫風</option><option>透明背景（獨立去背素材）</option><option>純白背景</option><option>完整場景背景</option></select></div><div class="field"><label for="batch">輸出內容</label><select id="batch"><option>單張完成圖片</option><option>三視圖設定表</option><option>六表情設定表</option><option>四格動作參考表</option><option>背景分層示意圖</option></select></div><div class="field"><label for="stage">製作階段</label><select id="stage"><option>第一版：只確認造型與構圖</option><option>第二版：確定色彩與光影</option><option selected>最終版：整合與精修</option><option>檢查版：只分析問題不修改</option></select></div></div>
+<div class="grid2"><div class="field"><label for="aspect">畫面比例</label><select id="aspect"><option>1:1</option><option selected>3:4</option><option>4:5</option><option>16:9</option><option>9:16</option><option>21:9</option></select></div><div class="field"><label for="background">背景輸出</label><select id="background"><option>保留原背景並調和畫風</option><option>透明背景（獨立去背素材）</option><option>純白背景</option><option>完整場景背景</option></select></div><div class="field"><label for="batch">輸出內容</label><select id="batch"><option>單張完成圖片</option><option>三視圖設定表</option><option>六表情設定表</option><option>四格動作參考表</option><option>背景分層示意圖</option></select></div><div class="field"><label for="stage">製作階段</label><select id="stage"><option>第一版：只確認造型與構圖</option><option>第二版：確定色彩與光影</option><option selected>最終版：整合與精修</option><option>檢查版：只分析問題不修改</option></select></div></div>
 
 <div class="field">
   <label class="choice"><input id="includeSummary" type="checkbox" checked>在指令最上方附加「自然語言核心執行摘要」（推薦：讓 Nano Banana 快速抓準主次與角色鎖定）</label>
@@ -270,12 +270,12 @@
 
 <div class="bar" style="margin-top:14px"><button class="btn" id="prev" type="button">← 上一步</button><span class="mini" id="stepNum">第 1 / 6 步</span><button class="btn primary" id="next" type="button">下一步 →</button></div></section>
 <aside class="panel sticky"><div class="righttitle"><h2>📋 即時完整指令</h2><span class="counter" id="charCount">0 字</span></div><p class="hint">修改左側欄位時，預覽區會自動捲動至對應段落方便核對。</p>
-<div class="order-steps" aria-label="建議操作順序"><span>1️⃣ 上傳主圖</span><span>→</span><span>2️⃣ 上傳風格圖</span><span>→</span><span>3️⃣ 貼上指令</span><span>→</span><span>4️⃣ Redo with Pro</span></div>
+<div class="order-steps" aria-label="建議操作順序"><span>1️⃣ 填寫規格</span><span>→</span><span>2️⃣ 複製指令</span><span>→</span><span>3️⃣ 貼至 Gemini／ChatGPT</span><span>→</span><span>4️⃣ Redo with Pro</span></div>
 <textarea id="output" class="prompt" readonly aria-label="生成的完整繪圖指令"></textarea>
 
 <div class="linked-bar">
   <h3>🚀 一鍵複製並傳送</h3>
-  <p>複製上方完整指令並開啟對應平台（主圖與參考圖需在該平台手動上傳）。</p>
+  <p>複製上方完整指令並開啟對應平台（純文字生圖無需上傳參考圖，貼上即可生成）。</p>
   <div class="side-primary-grid">
     <button class="btn primary full-span" id="copy" type="button">📋 僅複製完整指令</button>
     <button class="btn" type="button" id="nb3SideCopyGemini">🍌 複製＋開 Gemini</button>
@@ -295,7 +295,7 @@
 <input id="importFile" type="file" accept="application/json,.json" hidden>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 
-<details><summary>Nano Banana 雙階段工作流與操作說明</summary><p>1. <strong>上傳順序：</strong>在 Gemini 或 ChatGPT 對話中，請先依「主圖 → 風格 A → 風格 B」順序上傳圖片，再貼上指令。<br>2. <strong>先快後精（NB2 → Redo with Pro）：</strong>第一輪先以「階段一：NB2 初稿構圖測試」確認站位與比例；滿意後於 Gemini 圖片右上角選單點擊「Redo with Pro」，或切換為「階段二：Redo with Pro 精修」強化細節。<br>3. <strong>防累積跑偏：</strong>連續修改 3～4 輪後若細節開始走樣，建議在第 6 步將目前成果設為「對照原圖」，重開新對話並上傳該圖繼續微調。</p></details><p class="foot">資料隱私：參考圖與生成成果只做本機預覽，重新整理頁面會消失；設定及文字歷史統一儲存在本機瀏覽器。</p></aside></div>
+<details><summary>Nano Banana 雙階段工作流與操作說明</summary><p>1. <strong>純文字生圖（免傳圖）：</strong>預設已設定為「全新圖片」與「3:4 直式」，直接複製指令貼進 Gemini 或 ChatGPT 即可生圖。<br>2. <strong>先快後精（NB2 → Redo with Pro）：</strong>第一輪先以「階段一：NB2 初稿構圖測試」確認站位與比例；滿意後於 Gemini 圖片右上角選單點擊「Redo with Pro」，或切換為「階段二：Redo with Pro 精修」強化細節。<br>3. <strong>防累積跑偏：</strong>連續修改 3～4 輪後若細節開始走樣，建議在第 6 步將目前成果設為「對照原圖」，重開新對話並上傳該圖繼續微調。</p></details><p class="foot">資料隱私：參考圖與生成成果只做本機預覽，重新整理頁面會消失；設定及文字歷史統一儲存在本機瀏覽器。</p></aside></div>
 </main><div class="toast" id="toast" role="status"></div>
 <script>
 (() => {
@@ -304,10 +304,10 @@
   const $ = id => document.getElementById(id);
 
   const STORAGE_KEYS = {
-    SETTINGS: 'highArtStudioSettingsV3_6',
-    HISTORY: 'highArtStudioHistoryV3_6',
-    LEGACY_SETTINGS: ['highArtStudioSettingsV3_5', 'highArtStudioSettingsV3_4', 'highArtStudioSettingsV3_3', 'highArtStudioSettingsV3_2', 'highArtStudioSettingsV3_1', 'highArtStudioSettingsV3_0', 'highArtStudioSettingsV2_1', 'highArtStudioSettingsV1'],
-    LEGACY_HISTORY: ['highArtStudioHistoryV3_5', 'highArtStudioHistoryV3_4', 'highArtStudioHistoryV3_3', 'highArtStudioHistoryV3_2', 'highArtStudioHistoryV3_1', 'highArtStudioHistoryV3_0', 'highArtStudioHistoryV2_1', 'highArtStudioV2History']
+    SETTINGS: 'highArtStudioSettingsV3_6_text',
+    HISTORY: 'highArtStudioHistoryV3_6_text',
+    LEGACY_SETTINGS: ['highArtStudioSettingsV3_6', 'highArtStudioSettingsV3_5', 'highArtStudioSettingsV3_4', 'highArtStudioSettingsV3_3', 'highArtStudioSettingsV3_2', 'highArtStudioSettingsV3_1', 'highArtStudioSettingsV3_0', 'highArtStudioSettingsV2_1', 'highArtStudioSettingsV1'],
+    LEGACY_HISTORY: ['highArtStudioHistoryV3_6', 'highArtStudioHistoryV3_5', 'highArtStudioHistoryV3_4', 'highArtStudioHistoryV3_3', 'highArtStudioHistoryV3_2', 'highArtStudioHistoryV3_1', 'highArtStudioHistoryV3_0', 'highArtStudioHistoryV2_1', 'highArtStudioV2History']
   };
   const RESULTS_LIMIT = 15;
   const HISTORY_LIMIT = 25;
@@ -432,10 +432,10 @@
       noCharacter: false,
       fields: {
         project: '遊戲角色立繪專案',
-        mode: '主圖＋多風格融合',
+        mode: '新圖生成',
         purpose: '角色立繪',
-        goal: '保留角色核心辨識特徵，繪製全身完整、光影立體的精緻遊戲角色立繪。',
-        fusionMode: 'two',
+        goal: '融合兩種畫風，繪製全身完整、光影立體的精緻遊戲角色立繪。',
+        fusionMode: 'text',
         composition: '全身正面',
         angle: '平視',
         aspect: '3:4',
@@ -474,7 +474,7 @@
         mode: '新圖生成',
         purpose: '遊戲道具',
         goal: '生成邊緣乾淨俐落、無白邊雜訊的獨立去背透明底素材，可直接用於遊戲與排版合成。',
-        fusionMode: 'one',
+        fusionMode: 'text',
         composition: '全身正面',
         angle: '3/4 視角',
         aspect: '1:1',
@@ -511,7 +511,7 @@
         mode: 'Live2D 原畫規劃',
         purpose: 'Live2D 原畫',
         goal: '繪製正面對稱站姿、四肢與髮絲分區清晰、便於後續 Live2D 拆圖綁定的角色原畫。',
-        fusionMode: 'one',
+        fusionMode: 'text',
         composition: '全身正面',
         angle: '正面',
         aspect: '3:4',
@@ -530,7 +530,7 @@
         mode: '同角色系列設計',
         purpose: '角色三視圖',
         goal: '同一張橫幅畫面中並列呈現角色正面、側面、背面完整全身三視圖，保持身高比例與服裝細節完全一致。',
-        fusionMode: 'one',
+        fusionMode: 'text',
         composition: '正側背三視圖',
         angle: '正交視圖',
         aspect: '16:9',
@@ -885,7 +885,7 @@
     const warnEl = $('assetWarning');
     const tipEl = $('mainUploadedTip');
 
-    const showQuickModeTip = hasMain && mode === '主圖＋多風格融合' && !hasA && !hasB;
+    const showQuickModeTip = hasMain && (mode === '新圖生成' || (mode === '主圖＋多風格融合' && !hasA && !hasB));
     tipEl.classList.toggle('hide', !showQuickModeTip);
 
     const warnings = [];
@@ -1376,7 +1376,7 @@
     } else {
       setInlineNote(
         copied
-          ? `${customSuccessMsg || '指令已複製'}並開啟 ${platformName}。請先依序上傳參考圖，再貼上指令送出。`
+          ? `${customSuccessMsg || '指令已複製'}並開啟 ${platformName}。請貼上指令送出即可生成圖片。`
           : `已開啟 ${platformName}；請手動複製指令後貼上。`
       );
     }
@@ -1384,8 +1384,8 @@
 
   function createSnapshot() {
     return {
-      app: 'Nano Banana 3 & 高階繪圖指令工作室',
-      version: '3.6',
+      app: 'Nano Banana 3 & 高階繪圖指令工作室（純文字預設版）',
+      version: '3.6-text',
       savedAt: new Date().toISOString(),
       fields: Object.fromEntries(FORM_FIELDS.map(id => [id, val(id)])),
       checkboxes: Object.fromEntries(CHECKBOX_IDS.map(id => [id, $(id).checked])),
@@ -1676,7 +1676,7 @@
 
     goToTab(0);
     syncUI();
-    notify('已完整重設所有設定、圖片預覽與暫存狀態', 'good');
+    notify('已完整重設為「全新圖片」與「3:4 直式」預設狀態', 'good');
   }
 
   function bindEvents() {
@@ -1999,10 +1999,10 @@
 
     $('v2ExportHistory').addEventListener('click', () => {
       downloadFile(
-        'NB3_高階繪圖工作室_v3.6_指令歷史.json',
+        'NB3_高階繪圖工作室_v3.6_純文字版_指令歷史.json',
         JSON.stringify({
-          app: 'Nano Banana 3 & 高階繪圖指令工作室',
-          version: '3.6',
+          app: 'Nano Banana 3 & 高階繪圖指令工作室（純文字預設版）',
+          version: '3.6-text',
           exportedAt: new Date().toISOString(),
           history: state.history
         }, null, 2),
